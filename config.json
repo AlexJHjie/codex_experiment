@@ -1,0 +1,6 @@
+{
+  "repair_timeout_seconds": 1200,
+  "attempts_per_case": 1,
+  "compile": false,
+  "replay": false
+}
