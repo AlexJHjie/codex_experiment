@@ -1,0 +1,19 @@
+diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
+index 640b951bf..2306a9b5b 100644
+--- a/net/bluetooth/hci_conn.c
++++ b/net/bluetooth/hci_conn.c
+@@ -2463,11 +2463,12 @@ void hci_conn_enter_active_mode(struct hci_conn *conn, __u8 force_active)
+ void hci_conn_hash_flush(struct hci_dev *hdev)
+ {
+ 	struct hci_conn_hash *h = &hdev->conn_hash;
+-	struct hci_conn *c, *n;
++	struct hci_conn *c;
+ 
+ 	BT_DBG("hdev %s", hdev->name);
+ 
+-	list_for_each_entry_safe(c, n, &h->list, list) {
++	while ((c = list_first_entry_or_null(&h->list, struct hci_conn,
++					     list))) {
+ 		c->state = BT_CLOSED;
+ 
+ 		hci_disconn_cfm(c, HCI_ERROR_LOCAL_HOST_TERM);

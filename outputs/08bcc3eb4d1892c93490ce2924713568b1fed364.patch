@@ -1,0 +1,30 @@
+diff --git a/fs/f2fs/dir.c b/fs/f2fs/dir.c
+index d635c58cf..09f22884e 100644
+--- a/fs/f2fs/dir.c
++++ b/fs/f2fs/dir.c
+@@ -833,21 +833,16 @@ int f2fs_do_add_link(struct inode *dir, const struct qstr *name,
+ int f2fs_do_tmpfile(struct inode *inode, struct inode *dir)
+ {
+ 	struct page *page;
+-	int err = 0;
+ 
+-	f2fs_down_write(&F2FS_I(inode)->i_sem);
+ 	page = f2fs_init_inode_metadata(inode, dir, NULL, NULL);
+-	if (IS_ERR(page)) {
+-		err = PTR_ERR(page);
+-		goto fail;
+-	}
++	if (IS_ERR(page))
++		return PTR_ERR(page);
++
+ 	f2fs_put_page(page, 1);
+ 
+ 	clear_inode_flag(inode, FI_NEW_INODE);
+ 	f2fs_update_time(F2FS_I_SB(inode), REQ_TIME);
+-fail:
+-	f2fs_up_write(&F2FS_I(inode)->i_sem);
+-	return err;
++	return 0;
+ }
+ 
+ void f2fs_drop_nlink(struct inode *dir, struct inode *inode)

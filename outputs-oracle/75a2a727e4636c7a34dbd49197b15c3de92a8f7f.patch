@@ -1,0 +1,17 @@
+diff --git a/mm/gup.c b/mm/gup.c
+index fe195d47d..b6daf71cf 100644
+--- a/mm/gup.c
++++ b/mm/gup.c
+@@ -1065,6 +1065,12 @@ static int check_vma_flags(struct vm_area_struct *vma, unsigned long gup_flags)
+ 		if (!(vm_flags & VM_WRITE)) {
+ 			if (!(gup_flags & FOLL_FORCE))
+ 				return -EFAULT;
++			/*
++			 * Hugetlb does not support forced write faults on
++			 * unwritable mappings.
++			 */
++			if (is_vm_hugetlb_page(vma))
++				return -EFAULT;
+ 			/*
+ 			 * We used to let the write,force case do COW in a
+ 			 * VM_MAYWRITE VM_SHARED !VM_WRITE vma, so ptrace could

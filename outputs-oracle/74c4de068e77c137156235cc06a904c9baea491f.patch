@@ -1,0 +1,30 @@
+diff --git a/fs/nilfs2/inode.c b/fs/nilfs2/inode.c
+index 1310d2d5f..dccea5e67 100644
+--- a/fs/nilfs2/inode.c
++++ b/fs/nilfs2/inode.c
+@@ -343,6 +343,7 @@ struct inode *nilfs_new_inode(struct inode *dir, umode_t mode)
+ 	ii = NILFS_I(inode);
+ 	ii->i_state = BIT(NILFS_I_NEW);
+ 	ii->i_root = root;
++	nilfs_get_root(root);
+ 
+ 	err = nilfs_ifile_create_inode(root->ifile, &ino, &bh);
+ 	if (unlikely(err))
+@@ -571,7 +572,7 @@ static int nilfs_iget_set(struct inode *inode, void *opaque)
+ 	inode->i_ino = args->ino;
+ 	NILFS_I(inode)->i_cno = args->cno;
+ 	NILFS_I(inode)->i_root = args->root;
+-	if (args->root && args->ino == NILFS_ROOT_INO)
++	if (args->root && args->ino != NILFS_IFILE_INO)
+ 		nilfs_get_root(args->root);
+ 
+ 	if (args->for_gc)
+@@ -908,7 +909,7 @@ static void nilfs_clear_inode(struct inode *inode)
+ 	if (!test_bit(NILFS_I_BTNC, &ii->i_state))
+ 		nilfs_detach_btree_node_cache(inode);
+ 
+-	if (ii->i_root && inode->i_ino == NILFS_ROOT_INO)
++	if (ii->i_root && inode->i_ino != NILFS_IFILE_INO)
+ 		nilfs_put_root(ii->i_root);
+ }
+ 

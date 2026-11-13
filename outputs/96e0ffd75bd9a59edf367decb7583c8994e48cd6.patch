@@ -1,0 +1,18 @@
+diff --git a/fs/ntfs3/super.c b/fs/ntfs3/super.c
+index 47012c9bf..f4ed5f5d3 100644
+--- a/fs/ntfs3/super.c
++++ b/fs/ntfs3/super.c
+@@ -1051,6 +1051,13 @@ static int ntfs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 
+ 	ni = ntfs_i(inode);
+ 
++	/* $MFT cannot contain more data than the volume itself. */
++	if (inode->i_size < 0 || (u64)inode->i_size > sbi->volume.size ||
++	    ni->i_valid > (u64)inode->i_size) {
++		err = -EINVAL;
++		goto put_inode_out;
++	}
++
+ 	sbi->mft.used = ni->i_valid >> sbi->record_bits;
+ 	tt = inode->i_size >> sbi->record_bits;
+ 	sbi->mft.next_free = MFT_REC_USER;

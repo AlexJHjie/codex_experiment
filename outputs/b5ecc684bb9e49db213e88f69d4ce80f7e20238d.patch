@@ -1,0 +1,22 @@
+diff --git a/net/nfc/netlink.c b/net/nfc/netlink.c
+index 9d91087b9..56771a15d 100644
+--- a/net/nfc/netlink.c
++++ b/net/nfc/netlink.c
+@@ -1802,8 +1802,6 @@ static void nfc_urelease_event_work(struct work_struct *work)
+ 
+ 	pr_debug("portid %d\n", w->portid);
+ 
+-	mutex_lock(&nfc_devlist_mutex);
+-
+ 	nfc_device_iter_init(&iter);
+ 	dev = nfc_device_iter_next(&iter);
+ 
+@@ -1822,8 +1820,6 @@ static void nfc_urelease_event_work(struct work_struct *work)
+ 
+ 	nfc_device_iter_exit(&iter);
+ 
+-	mutex_unlock(&nfc_devlist_mutex);
+-
+ 	kfree(w);
+ }
+ 

@@ -1,0 +1,8 @@
+{
+  "version": "codex-cli 0.162.0-alpha.17.2",
+  "binary_path": ".codex-cli/0.162.0-alpha.17.2/x86_64-unknown-linux-musl/bin/codex",
+  "sha256": "73b73b048546993298234a295de01ef2424e7a8b29def9d0ecb1ca7cb77500d4",
+  "package": "@openai/codex@0.162.0-alpha.17.2-linux-x64",
+  "tarball": "https://registry.npmjs.org/@openai/codex/-/codex-0.162.0-alpha.17.2-linux-x64.tgz",
+  "integrity": "sha512-yGo8retV3/g00aeQ6zPhZrT5L7L5UY0zL01XU5qM0zpZdMVZr40bJt/zXVJhK7eRcGMWaVaVhHBJANae2prZKQ=="
+}

@@ -1,0 +1,140 @@
+diff --git a/include/net/sctp/stream_sched.h b/include/net/sctp/stream_sched.h
+index 01a70b27e..e5728cba9 100644
+--- a/include/net/sctp/stream_sched.h
++++ b/include/net/sctp/stream_sched.h
+@@ -26,6 +26,8 @@ struct sctp_sched_ops {
+ 	int (*init)(struct sctp_stream *stream);
+ 	/* Init a stream */
+ 	int (*init_sid)(struct sctp_stream *stream, __u16 sid, gfp_t gfp);
++	/* Free a stream */
++	void (*free_sid)(struct sctp_stream *stream, __u16 sid);
+ 	/* Frees the entire thing */
+ 	void (*free)(struct sctp_stream *stream);
+ 
+diff --git a/net/sctp/stream.c b/net/sctp/stream.c
+index 6dc95dcc0..abda571f5 100644
+--- a/net/sctp/stream.c
++++ b/net/sctp/stream.c
+@@ -59,17 +59,21 @@ static void sctp_stream_shrink_out(struct sctp_stream *stream, __u16 outcnt)
+ static void sctp_stream_outq_migrate(struct sctp_stream *stream,
+ 				     struct sctp_stream *new, __u16 outcnt)
+ {
++	struct sctp_sched_ops *sched = sctp_sched_ops_from_stream(stream);
++	struct sctp_sched_ops *new_sched;
+ 	int i;
+ 
+ 	if (stream->outcnt > outcnt)
+ 		sctp_stream_shrink_out(stream, outcnt);
+ 
+ 	if (new) {
++		new_sched = sctp_sched_ops_from_stream(new);
+ 		/* Here we actually move the old ext stuff into the new
+ 		 * buffer, because we want to keep it. Then
+ 		 * sctp_stream_update will swap ->out pointers.
+ 		 */
+ 		for (i = 0; i < outcnt; i++) {
++			new_sched->free_sid(new, i);
+ 			kfree(SCTP_SO(new, i)->ext);
+ 			SCTP_SO(new, i)->ext = SCTP_SO(stream, i)->ext;
+ 			SCTP_SO(stream, i)->ext = NULL;
+@@ -77,6 +81,7 @@ static void sctp_stream_outq_migrate(struct sctp_stream *stream,
+ 	}
+ 
+ 	for (i = outcnt; i < stream->outcnt; i++) {
++		sched->free_sid(stream, i);
+ 		kfree(SCTP_SO(stream, i)->ext);
+ 		SCTP_SO(stream, i)->ext = NULL;
+ 	}
+diff --git a/net/sctp/stream_sched.c b/net/sctp/stream_sched.c
+index 99e5f69fb..a4359ea45 100644
+--- a/net/sctp/stream_sched.c
++++ b/net/sctp/stream_sched.c
+@@ -46,6 +46,10 @@ static int sctp_sched_fcfs_init_sid(struct sctp_stream *stream, __u16 sid,
+ 	return 0;
+ }
+ 
++static void sctp_sched_fcfs_free_sid(struct sctp_stream *stream, __u16 sid)
++{
++}
++
+ static void sctp_sched_fcfs_free(struct sctp_stream *stream)
+ {
+ }
+@@ -96,6 +100,7 @@ static struct sctp_sched_ops sctp_sched_fcfs = {
+ 	.get = sctp_sched_fcfs_get,
+ 	.init = sctp_sched_fcfs_init,
+ 	.init_sid = sctp_sched_fcfs_init_sid,
++	.free_sid = sctp_sched_fcfs_free_sid,
+ 	.free = sctp_sched_fcfs_free,
+ 	.enqueue = sctp_sched_fcfs_enqueue,
+ 	.dequeue = sctp_sched_fcfs_dequeue,
+diff --git a/net/sctp/stream_sched_prio.c b/net/sctp/stream_sched_prio.c
+index 80b5a2c4c..02880e71a 100644
+--- a/net/sctp/stream_sched_prio.c
++++ b/net/sctp/stream_sched_prio.c
+@@ -204,6 +204,30 @@ static int sctp_sched_prio_init_sid(struct sctp_stream *stream, __u16 sid,
+ 	return sctp_sched_prio_set(stream, sid, 0, gfp);
+ }
+ 
++static void sctp_sched_prio_free_sid(struct sctp_stream *stream, __u16 sid)
++{
++	struct sctp_stream_out_ext *soute = SCTP_SO(stream, sid)->ext;
++	struct sctp_stream_priorities *prio;
++	int i;
++
++	if (!soute)
++		return;
++
++	sctp_sched_prio_unsched(soute);
++	prio = soute->prio_head;
++	soute->prio_head = NULL;
++	if (!prio)
++		return;
++
++	for (i = 0; i < stream->outcnt; i++) {
++		soute = SCTP_SO(stream, i)->ext;
++		if (soute && soute->prio_head == prio)
++			return;
++	}
++
++	kfree(prio);
++}
++
+ static void sctp_sched_prio_free(struct sctp_stream *stream)
+ {
+ 	struct sctp_stream_priorities *prio, *n;
+@@ -323,6 +347,7 @@ static struct sctp_sched_ops sctp_sched_prio = {
+ 	.get = sctp_sched_prio_get,
+ 	.init = sctp_sched_prio_init,
+ 	.init_sid = sctp_sched_prio_init_sid,
++	.free_sid = sctp_sched_prio_free_sid,
+ 	.free = sctp_sched_prio_free,
+ 	.enqueue = sctp_sched_prio_enqueue,
+ 	.dequeue = sctp_sched_prio_dequeue,
+diff --git a/net/sctp/stream_sched_rr.c b/net/sctp/stream_sched_rr.c
+index ff425aed6..1fe67b25b 100644
+--- a/net/sctp/stream_sched_rr.c
++++ b/net/sctp/stream_sched_rr.c
+@@ -90,6 +90,14 @@ static int sctp_sched_rr_init_sid(struct sctp_stream *stream, __u16 sid,
+ 	return 0;
+ }
+ 
++static void sctp_sched_rr_free_sid(struct sctp_stream *stream, __u16 sid)
++{
++	struct sctp_stream_out_ext *soute = SCTP_SO(stream, sid)->ext;
++
++	if (soute && !list_empty(&soute->rr_list))
++		sctp_sched_rr_unsched(stream, soute);
++}
++
+ static void sctp_sched_rr_free(struct sctp_stream *stream)
+ {
+ 	sctp_sched_rr_unsched_all(stream);
+@@ -177,6 +185,7 @@ static struct sctp_sched_ops sctp_sched_rr = {
+ 	.get = sctp_sched_rr_get,
+ 	.init = sctp_sched_rr_init,
+ 	.init_sid = sctp_sched_rr_init_sid,
++	.free_sid = sctp_sched_rr_free_sid,
+ 	.free = sctp_sched_rr_free,
+ 	.enqueue = sctp_sched_rr_enqueue,
+ 	.dequeue = sctp_sched_rr_dequeue,

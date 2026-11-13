@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "exit_code": 1,
+  "checks": {},
+  "stderr": "bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted\n"
+}

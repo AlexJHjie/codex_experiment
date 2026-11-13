@@ -1,0 +1,15 @@
+diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+index 59edb5a1f..6beb79e2d 100644
+--- a/drivers/vhost/vhost.c
++++ b/drivers/vhost/vhost.c
+@@ -2329,10 +2329,6 @@ int vhost_get_vq_desc(struct vhost_virtqueue *vq,
+ 
+ 	/* On success, increment avail index. */
+ 	vq->last_avail_idx++;
+-
+-	/* Assume notifications from guest are disabled at this point,
+-	 * if they aren't we would need to update avail_event index. */
+-	BUG_ON(!(vq->used_flags & VRING_USED_F_NO_NOTIFY));
+ 	return head;
+ }
+ EXPORT_SYMBOL_GPL(vhost_get_vq_desc);

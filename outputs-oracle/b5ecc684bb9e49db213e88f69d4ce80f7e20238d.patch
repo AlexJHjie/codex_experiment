@@ -1,0 +1,24 @@
+diff --git a/drivers/nfc/virtual_ncidev.c b/drivers/nfc/virtual_ncidev.c
+index 85c06dbb2..6b9fe3ed7 100644
+--- a/drivers/nfc/virtual_ncidev.c
++++ b/drivers/nfc/virtual_ncidev.c
+@@ -142,15 +142,17 @@ static int virtual_ncidev_open(struct inode *inode, struct file *file)
+ 		mutex_unlock(&nci_mutex);
+ 		return -ENOMEM;
+ 	}
++	state = virtual_ncidev_enabled;
++	mutex_unlock(&nci_mutex);
+ 
+ 	ret = nci_register_device(ndev);
+ 	if (ret < 0) {
+ 		nci_free_device(ndev);
++		mutex_lock(&nci_mutex);
++		state = virtual_ncidev_disabled;
+ 		mutex_unlock(&nci_mutex);
+ 		return ret;
+ 	}
+-	state = virtual_ncidev_enabled;
+-	mutex_unlock(&nci_mutex);
+ 
+ 	return 0;
+ }

@@ -1,0 +1,19 @@
+diff --git a/drivers/hid/uhid.c b/drivers/hid/uhid.c
+index 3c5507313..67bc40c44 100644
+--- a/drivers/hid/uhid.c
++++ b/drivers/hid/uhid.c
+@@ -535,6 +535,14 @@ static int uhid_dev_create(struct uhid_device *uhid,
+ {
+ 	struct uhid_create_req orig;
+ 
++	/*
++	 * UHID_CREATE contains a userspace pointer, so it cannot be handled
++	 * safely when write() is called from kernel context (for example by
++	 * the splice code). Use UHID_CREATE2 for such writes instead.
++	 */
++	if (uaccess_kernel())
++		return -EOPNOTSUPP;
++
+ 	orig = ev->u.create;
+ 
+ 	if (orig.rd_size <= 0 || orig.rd_size > HID_MAX_DESCRIPTOR_SIZE)

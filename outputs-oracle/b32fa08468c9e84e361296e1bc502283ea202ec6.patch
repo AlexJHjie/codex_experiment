@@ -1,0 +1,17 @@
+diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
+index 46943a18a..9bee8c835 100644
+--- a/net/packet/af_packet.c
++++ b/net/packet/af_packet.c
+@@ -4487,8 +4487,11 @@ static int packet_set_ring(struct sock *sk, union tpacket_req_u *req_u,
+ 	spin_unlock(&po->bind_lock);
+ 	if (pg_vec && (po->tp_version > TPACKET_V2)) {
+ 		/* Because we don't support block-based V3 on tx-ring */
+-		if (!tx_ring)
++		if (!tx_ring) {
+ 			prb_shutdown_retire_blk_timer(po, rb_queue);
++			/* Avoid a stale V3 pointer being used as a V1/V2 map. */
++			rb->prb_bdqc.pkbdq = NULL;
++		}
+ 	}
+ 
+ out_free_pg_vec:

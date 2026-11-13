@@ -1,0 +1,14 @@
+diff --git a/mm/mmap.c b/mm/mmap.c
+index 51e70fa98..dcf7b2587 100644
+--- a/mm/mmap.c
++++ b/mm/mmap.c
+@@ -2556,9 +2556,6 @@ do_vmi_align_munmap(struct vma_iterator *vmi, struct vm_area_struct *vma,
+ 	__mt_destroy(&mt_detach);
+ 	if (unlock)
+ 		mmap_read_unlock(mm);
+-
+-
+-	validate_mm(mm);
+ 	return 0;
+ 
+ clear_tree_failed:

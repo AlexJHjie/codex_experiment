@@ -1,0 +1,17 @@
+diff --git a/drivers/usb/gadget/legacy/raw_gadget.c b/drivers/usb/gadget/legacy/raw_gadget.c
+index e01e366d8..2111ce59c 100644
+--- a/drivers/usb/gadget/legacy/raw_gadget.c
++++ b/drivers/usb/gadget/legacy/raw_gadget.c
+@@ -564,8 +564,11 @@ static int raw_ioctl_event_fetch(struct raw_dev *dev, unsigned long value)
+ 		return -ENODEV;
+ 	}
+ 	length = min(arg.length, event->length);
+-	if (copy_to_user((void __user *)value, event, sizeof(*event) + length))
++	if (copy_to_user((void __user *)value, event, sizeof(*event) + length)) {
++		kfree(event);
+ 		return -EFAULT;
++	}
++	kfree(event);
+ 
+ 	return 0;
+ }

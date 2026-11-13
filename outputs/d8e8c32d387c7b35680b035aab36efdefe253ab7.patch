@@ -1,0 +1,14 @@
+diff --git a/fs/btrfs/block-group.c b/fs/btrfs/block-group.c
+index deebc8ddb..1e5577e76 100644
+--- a/fs/btrfs/block-group.c
++++ b/fs/btrfs/block-group.c
+@@ -3532,7 +3532,8 @@ static struct btrfs_block_group *do_chunk_alloc(struct btrfs_trans_handle *trans
+ 		sys_bg = btrfs_create_chunk(trans, sys_flags);
+ 		if (IS_ERR(sys_bg)) {
+ 			ret = PTR_ERR(sys_bg);
+-			btrfs_abort_transaction(trans, ret);
++			if (ret != -ENOSPC)
++				btrfs_abort_transaction(trans, ret);
+ 			goto out;
+ 		}
+ 

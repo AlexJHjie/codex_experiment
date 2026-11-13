@@ -1,0 +1,14 @@
+diff --git a/drivers/media/common/videobuf2/videobuf2-core.c b/drivers/media/common/videobuf2/videobuf2-core.c
+index 5653e8eeb..5d2e1407e 100644
+--- a/drivers/media/common/videobuf2/videobuf2-core.c
++++ b/drivers/media/common/videobuf2/videobuf2-core.c
+@@ -2313,8 +2313,8 @@ static int __vb2_cleanup_fileio(struct vb2_queue *q)
+ 	struct vb2_fileio_data *fileio = q->fileio;
+ 
+ 	if (fileio) {
+-		vb2_core_streamoff(q, q->type);
+ 		q->fileio = NULL;
++		vb2_core_streamoff(q, q->type);
+ 		fileio->count = 0;
+ 		vb2_core_reqbufs(q, fileio->memory, &fileio->count);
+ 		kfree(fileio);

@@ -1,0 +1,13 @@
+diff --git a/fs/ext4/mballoc.c b/fs/ext4/mballoc.c
+index 9dad93059..775300b78 100644
+--- a/fs/ext4/mballoc.c
++++ b/fs/ext4/mballoc.c
+@@ -4282,7 +4282,7 @@ static void ext4_mb_use_inode_pa(struct ext4_allocation_context *ac,
+ 	start = pa->pa_pstart + (ac->ac_o_ex.fe_logical - pa->pa_lstart);
+ 	end = min(pa->pa_pstart + EXT4_C2B(sbi, pa->pa_len),
+ 		  start + EXT4_C2B(sbi, ac->ac_o_ex.fe_len));
+-	len = EXT4_NUM_B2C(sbi, end - start);
++	len = min_t(int, EXT4_NUM_B2C(sbi, end - start), pa->pa_free);
+ 	ext4_get_group_no_and_offset(ac->ac_sb, start, &ac->ac_b_ex.fe_group,
+ 					&ac->ac_b_ex.fe_start);
+ 	ac->ac_b_ex.fe_len = len;

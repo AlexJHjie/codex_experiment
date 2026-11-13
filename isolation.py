@@ -1,5 +1,6 @@
 """Outer mount/PID isolation plus the native Codex command sandbox."""
 import json
+import hashlib
 import os
 from pathlib import Path
 import shutil
@@ -16,19 +17,22 @@ DISABLED_FEATURES = (
 
 
 def codex_path():
-    candidates = []
-    if os.environ.get('CODEX_CLI_PATH'):
-        candidates.append(Path(os.environ['CODEX_CLI_PATH']))
-    if path := shutil.which('codex'):
-        candidates.append(Path(path))
-    home = Path.home()
-    for root in (home/'.vscode-server/extensions', home/'.vscode/extensions'):
-        candidates.extend(sorted(root.glob('openai.chatgpt-*/bin/*/codex'), reverse=True))
-    for candidate in candidates:
-        resolved = candidate.expanduser().resolve()
-        if resolved.is_file() and os.access(resolved, os.X_OK):
-            return resolved
-    raise RuntimeError('Codex CLI is not installed or discoverable; set CODEX_CLI_PATH')
+    root = Path(__file__).resolve().parent
+    lock = json.loads((root/'cli-lock.json').read_text())
+    resolved = Path(os.environ.get('CODEX_CLI_PATH') or root/lock['binary_path']).expanduser().resolve()
+    if not resolved.is_file() or not os.access(resolved, os.X_OK):
+        raise RuntimeError('Pinned Codex CLI is missing or not executable: '+str(resolved))
+    digest = hashlib.sha256()
+    with resolved.open('rb') as binary:
+        for chunk in iter(lambda: binary.read(1024 * 1024), b''):
+            digest.update(chunk)
+    if digest.hexdigest() != lock['sha256']:
+        raise RuntimeError('Codex CLI SHA-256 differs from cli-lock.json; refusing another build')
+    version = subprocess.check_output([str(resolved), '--version'], text=True,
+                                      stderr=subprocess.PIPE, timeout=15).strip()
+    if version != lock['version']:
+        raise RuntimeError('Codex CLI version differs from cli-lock.json: '+version)
+    return resolved
 
 
 def configuration(port, *, model, reasoning_effort):
@@ -89,6 +93,10 @@ def outer_command(source, inputs, control, inner, *, cli=None):
                  '/etc/nsswitch.conf', '/etc/passwd']:
         if Path(path).exists():
             args += ['--ro-bind', path, path]
+    # Keep the npm package's bin/ and codex-resources/ sibling layout intact.
+    resources = cli.parent.parent/'codex-resources'
+    if resources.is_dir():
+        args += ['--ro-bind', str(resources), '/opt/codex-resources']
     args += ['--ro-bind', str(cli.parent), '/opt/codex',
              '--proc', '/proc', '--dev', '/dev', '--tmpfs', '/tmp', '--tmpfs', '/run',
              '--dir', home_path, '--bind', str(control), original_codex_home,

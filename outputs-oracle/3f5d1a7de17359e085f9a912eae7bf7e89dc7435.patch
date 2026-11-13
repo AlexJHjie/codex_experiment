@@ -1,0 +1,27 @@
+diff --git a/kernel/watch_queue.c b/kernel/watch_queue.c
+index bb9962b33..2169381cb 100644
+--- a/kernel/watch_queue.c
++++ b/kernel/watch_queue.c
+@@ -487,13 +487,17 @@ int add_watch_to_object(struct watch *watch, struct watch_list *wlist)
+ 		return -EAGAIN;
+ 	}
+ 
+-	if (lock_wqueue(wqueue)) {
+-		kref_get(&wqueue->usage);
+-		kref_get(&watch->usage);
+-		hlist_add_head(&watch->queue_node, &wqueue->watches);
+-		unlock_wqueue(wqueue);
++	if (!lock_wqueue(wqueue)) {
++		atomic_dec(&watch->cred->user->nr_watches);
++		put_cred(watch->cred);
++		return -EPIPE;
+ 	}
+ 
++	kref_get(&wqueue->usage);
++	kref_get(&watch->usage);
++	hlist_add_head(&watch->queue_node, &wqueue->watches);
++	unlock_wqueue(wqueue);
++
+ 	hlist_add_head(&watch->list_node, &wlist->watchers);
+ 	return 0;
+ }

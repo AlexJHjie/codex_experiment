@@ -1,0 +1,28 @@
+diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
+index 677f9cfa9..813aca972 100644
+--- a/net/packet/af_packet.c
++++ b/net/packet/af_packet.c
+@@ -2857,6 +2857,11 @@ static int tpacket_snd(struct packet_sock *po, struct msghdr *msg)
+ 				tp_len = -EINVAL;
+ 				goto tpacket_error;
+ 			}
++			if (skb_is_gso(skb) &&
++			    !pskb_may_pull(skb, skb_network_offset(skb))) {
++				tp_len = -EINVAL;
++				goto tpacket_error;
++			}
+ 			virtio_net_hdr_set_proto(skb, vnet_hdr);
+ 		}
+ 
+@@ -3064,6 +3069,11 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
+ 		err = virtio_net_hdr_to_skb(skb, &vnet_hdr, vio_le());
+ 		if (err)
+ 			goto out_free;
++		if (skb_is_gso(skb) &&
++		    !pskb_may_pull(skb, skb_network_offset(skb))) {
++			err = -EINVAL;
++			goto out_free;
++		}
+ 		len += sizeof(vnet_hdr);
+ 		virtio_net_hdr_set_proto(skb, &vnet_hdr);
+ 	}

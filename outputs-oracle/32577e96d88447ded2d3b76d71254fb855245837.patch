@@ -1,0 +1,18 @@
+diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
+index 19cd4a4b1..3c4430a24 100644
+--- a/drivers/tty/vt/vt.c
++++ b/drivers/tty/vt/vt.c
+@@ -1220,8 +1220,12 @@ static int vc_do_resize(struct tty_struct *tty, struct vc_data *vc,
+ 	new_row_size = new_cols << 1;
+ 	new_screen_size = new_row_size * new_rows;
+ 
+-	if (new_cols == vc->vc_cols && new_rows == vc->vc_rows)
++	if (new_cols == vc->vc_cols && new_rows == vc->vc_rows) {
++		/* VT_RESIZEX may have changed the scan or font dimensions. */
++		if (user)
++			return resize_screen(vc, new_cols, new_rows, user);
+ 		return 0;
++	}
+ 
+ 	if (new_screen_size > KMALLOC_MAX_SIZE || !new_screen_size)
+ 		return -EINVAL;

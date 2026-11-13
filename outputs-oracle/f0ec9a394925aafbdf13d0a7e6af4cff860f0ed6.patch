@@ -1,0 +1,18 @@
+diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
+index af9d7f2ff..3dcdb6870 100644
+--- a/net/bluetooth/hci_event.c
++++ b/net/bluetooth/hci_event.c
+@@ -2588,6 +2588,13 @@ static void hci_conn_complete_evt(struct hci_dev *hdev, struct sk_buff *skb)
+ 		}
+ 	}
+ 
++	/* A connection complete event may be received more than once.  The
++	 * connection device is registered by the first successful event and
++	 * must not be added to the device hierarchy again.
++	 */
++	if (device_is_registered(&conn->dev))
++		goto unlock;
++
+ 	if (!ev->status) {
+ 		conn->handle = __le16_to_cpu(ev->handle);
+ 

@@ -1,0 +1,98 @@
+diff --git a/fs/fcntl.c b/fs/fcntl.c
+index 19ac5baad..8ccee13d8 100644
+--- a/fs/fcntl.c
++++ b/fs/fcntl.c
+@@ -148,12 +148,13 @@ void f_delown(struct file *filp)
+ 
+ pid_t f_getown(struct file *filp)
+ {
++	unsigned long flags;
+ 	pid_t pid;
+-	read_lock(&filp->f_owner.lock);
++	read_lock_irqsave(&filp->f_owner.lock, flags);
+ 	pid = pid_vnr(filp->f_owner.pid);
+ 	if (filp->f_owner.pid_type == PIDTYPE_PGID)
+ 		pid = -pid;
+-	read_unlock(&filp->f_owner.lock);
++	read_unlock_irqrestore(&filp->f_owner.lock, flags);
+ 	return pid;
+ }
+ 
+@@ -201,9 +202,10 @@ static int f_getown_ex(struct file *filp, unsigned long arg)
+ {
+ 	struct f_owner_ex __user *owner_p = (void __user *)arg;
+ 	struct f_owner_ex owner;
++	unsigned long flags;
+ 	int ret = 0;
+ 
+-	read_lock(&filp->f_owner.lock);
++	read_lock_irqsave(&filp->f_owner.lock, flags);
+ 	owner.pid = pid_vnr(filp->f_owner.pid);
+ 	switch (filp->f_owner.pid_type) {
+ 	case PIDTYPE_PID:
+@@ -223,7 +225,7 @@ static int f_getown_ex(struct file *filp, unsigned long arg)
+ 		ret = -EINVAL;
+ 		break;
+ 	}
+-	read_unlock(&filp->f_owner.lock);
++	read_unlock_irqrestore(&filp->f_owner.lock, flags);
+ 
+ 	if (!ret) {
+ 		ret = copy_to_user(owner_p, &owner, sizeof(owner));
+@@ -239,12 +241,13 @@ static int f_getowner_uids(struct file *filp, unsigned long arg)
+ 	struct user_namespace *user_ns = current_user_ns();
+ 	uid_t __user *dst = (void __user *)arg;
+ 	uid_t src[2];
++	unsigned long flags;
+ 	int err;
+ 
+-	read_lock(&filp->f_owner.lock);
++	read_lock_irqsave(&filp->f_owner.lock, flags);
+ 	src[0] = from_kuid(user_ns, filp->f_owner.uid);
+ 	src[1] = from_kuid(user_ns, filp->f_owner.euid);
+-	read_unlock(&filp->f_owner.lock);
++	read_unlock_irqrestore(&filp->f_owner.lock, flags);
+ 
+ 	err  = put_user(src[0], &dst[0]);
+ 	err |= put_user(src[1], &dst[1]);
+@@ -782,8 +785,9 @@ void send_sigio(struct fown_struct *fown, int fd, int band)
+ 	struct task_struct *p;
+ 	enum pid_type type;
+ 	struct pid *pid;
++	unsigned long flags;
+ 	
+-	read_lock(&fown->lock);
++	read_lock_irqsave(&fown->lock, flags);
+ 
+ 	type = fown->pid_type;
+ 	pid = fown->pid;
+@@ -804,7 +808,7 @@ void send_sigio(struct fown_struct *fown, int fd, int band)
+ 		read_unlock(&tasklist_lock);
+ 	}
+  out_unlock_fown:
+-	read_unlock(&fown->lock);
++	read_unlock_irqrestore(&fown->lock, flags);
+ }
+ 
+ static void send_sigurg_to_task(struct task_struct *p,
+@@ -819,9 +823,10 @@ int send_sigurg(struct fown_struct *fown)
+ 	struct task_struct *p;
+ 	enum pid_type type;
+ 	struct pid *pid;
++	unsigned long flags;
+ 	int ret = 0;
+ 	
+-	read_lock(&fown->lock);
++	read_lock_irqsave(&fown->lock, flags);
+ 
+ 	type = fown->pid_type;
+ 	pid = fown->pid;
+@@ -844,7 +849,7 @@ int send_sigurg(struct fown_struct *fown)
+ 		read_unlock(&tasklist_lock);
+ 	}
+  out_unlock_fown:
+-	read_unlock(&fown->lock);
++	read_unlock_irqrestore(&fown->lock, flags);
+ 	return ret;
+ }
+ 

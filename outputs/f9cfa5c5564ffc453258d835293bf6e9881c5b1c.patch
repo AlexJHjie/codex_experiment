@@ -1,0 +1,26 @@
+diff --git a/net/sctp/stream.c b/net/sctp/stream.c
+index 2936ed17b..730da3983 100644
+--- a/net/sctp/stream.c
++++ b/net/sctp/stream.c
+@@ -220,17 +220,19 @@ int sctp_stream_init(struct sctp_stream *stream, __u16 outcnt, __u16 incnt,
+ 	/* Filter out chunks queued on streams that won't exist anymore */
+ 	sched->unsched_all(stream);
+ 	sctp_stream_outq_migrate(stream, NULL, outcnt);
+-	sched->sched_all(stream);
+ 
+ 	ret = sctp_stream_alloc_out(stream, outcnt, gfp);
+-	if (ret)
++	if (ret) {
++		sched->sched_all(stream);
+ 		goto out;
++	}
+ 
+ 	stream->outcnt = outcnt;
+ 	for (i = 0; i < stream->outcnt; i++)
+ 		SCTP_SO(stream, i)->state = SCTP_STREAM_OPEN;
+ 
+ 	sched->init(stream);
++	sched->sched_all(stream);
+ 
+ in:
+ 	sctp_stream_interleave_init(stream);

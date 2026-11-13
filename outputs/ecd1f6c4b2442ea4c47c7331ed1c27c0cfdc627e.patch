@@ -1,0 +1,55 @@
+diff --git a/fs/ext4/extents_status.c b/fs/ext4/extents_status.c
+index cd0a86185..d885f428a 100644
+--- a/fs/ext4/extents_status.c
++++ b/fs/ext4/extents_status.c
+@@ -1987,6 +1987,7 @@ int ext4_es_insert_delayed_block(struct inode *inode, ext4_lblk_t lblk,
+ {
+ 	struct extent_status newes;
+ 	int err = 0;
++	bool inserted_pending = false;
+ 
+ 	if (EXT4_SB(inode->i_sb)->s_mount_state & EXT4_FC_REPLAY)
+ 		return 0;
+@@ -2003,21 +2004,37 @@ int ext4_es_insert_delayed_block(struct inode *inode, ext4_lblk_t lblk,
+ 
+ 	write_lock(&EXT4_I(inode)->i_es_lock);
+ 
++	/*
++	 * A delayed block in an already allocated cluster has no space
++	 * reservation of its own.  Make sure the pending reservation which
++	 * records that fact exists before exposing the delayed extent.
++	 */
++	if (allocated &&
++	    !__get_pending(inode, EXT4_B2C(EXT4_SB(inode->i_sb), lblk))) {
++		err = __insert_pending(inode, lblk);
++		if (err)
++			goto out;
++		inserted_pending = true;
++	}
++
+ 	err = __es_remove_extent(inode, lblk, lblk, NULL);
+ 	if (err != 0)
+-		goto error;
++		goto remove_pending;
+ retry:
+ 	err = __es_insert_extent(inode, &newes);
+ 	if (err == -ENOMEM && __es_shrink(EXT4_SB(inode->i_sb),
+ 					  128, EXT4_I(inode)))
+ 		goto retry;
+ 	if (err != 0)
+-		goto error;
++		goto remove_pending;
+ 
+-	if (allocated)
+-		__insert_pending(inode, lblk);
++	goto out;
+ 
+-error:
++remove_pending:
++	if (inserted_pending)
++		__remove_pending(inode, lblk);
++
++out:
+ 	write_unlock(&EXT4_I(inode)->i_es_lock);
+ 
+ 	ext4_es_print_tree(inode);

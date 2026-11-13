@@ -1,0 +1,41 @@
+diff --git a/lib/maple_tree.c b/lib/maple_tree.c
+index bfffbb7ca..abcbfafe7 100644
+--- a/lib/maple_tree.c
++++ b/lib/maple_tree.c
+@@ -7156,7 +7156,7 @@ static void mas_validate_limits(struct ma_state *mas)
+ static void mt_validate_nulls(struct maple_tree *mt)
+ {
+ 	void *entry, *last = (void *)1;
+-	unsigned char offset = 0;
++	unsigned char offset = 0, end;
+ 	void __rcu **slots;
+ 	MA_STATE(mas, mt, 0, 0);
+ 
+@@ -7168,6 +7168,9 @@ static void mt_validate_nulls(struct maple_tree *mt)
+ 		mas_descend(&mas);
+ 
+ 	slots = ma_slots(mte_to_node(mas.node), mte_node_type(mas.node));
++	end = mas_data_end(&mas);
++	if (MAS_WARN_ON(&mas, end >= mt_slot_count(mas.node)))
++		end = mt_slot_count(mas.node) - 1;
+ 	do {
+ 		entry = mas_slot(&mas, slots, offset);
+ 		if (!last && !entry) {
+@@ -7176,13 +7179,16 @@ static void mt_validate_nulls(struct maple_tree *mt)
+ 		}
+ 		MT_BUG_ON(mt, !last && !entry);
+ 		last = entry;
+-		if (offset == mas_data_end(&mas)) {
++		if (offset == end) {
+ 			mas_next_node(&mas, mas_mn(&mas), ULONG_MAX);
+ 			if (mas_is_none(&mas))
+ 				return;
+ 			offset = 0;
+ 			slots = ma_slots(mte_to_node(mas.node),
+ 					 mte_node_type(mas.node));
++			end = mas_data_end(&mas);
++			if (MAS_WARN_ON(&mas, end >= mt_slot_count(mas.node)))
++				end = mt_slot_count(mas.node) - 1;
+ 		} else {
+ 			offset++;
+ 		}

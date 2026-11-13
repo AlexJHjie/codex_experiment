@@ -1,0 +1,15 @@
+diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
+index 2ac1cd8d2..2a5eacfaa 100644
+--- a/io_uring/io_uring.c
++++ b/io_uring/io_uring.c
+@@ -2751,9 +2751,9 @@ static __cold void io_ring_ctx_free(struct io_ring_ctx *ctx)
+ 	io_mem_free(ctx->rings);
+ 	io_mem_free(ctx->sq_sqes);
+ 
++	io_req_caches_free(ctx);
+ 	percpu_ref_exit(&ctx->refs);
+ 	free_uid(ctx->user);
+-	io_req_caches_free(ctx);
+ 	if (ctx->hash_map)
+ 		io_wq_put_hash(ctx->hash_map);
+ 	kfree(ctx->cancel_table.hbs);

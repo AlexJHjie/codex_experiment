@@ -1,0 +1,35 @@
+diff --git a/drivers/media/usb/dvb-usb/cinergyT2-core.c b/drivers/media/usb/dvb-usb/cinergyT2-core.c
+index 969a7ec71..a25b254ba 100644
+--- a/drivers/media/usb/dvb-usb/cinergyT2-core.c
++++ b/drivers/media/usb/dvb-usb/cinergyT2-core.c
+@@ -72,20 +72,27 @@ static int cinergyt2_frontend_attach(struct dvb_usb_adapter *adap)
+ 	int ret;
+ 
+ 	adap->fe_adap[0].fe = cinergyt2_fe_attach(adap->dev);
++	if (!adap->fe_adap[0].fe)
++		return -ENOMEM;
+ 
+ 	mutex_lock(&d->data_mutex);
+ 	st->data[0] = CINERGYT2_EP1_GET_FIRMWARE_VERSION;
+ 
+ 	ret = dvb_usb_generic_rw(d, st->data, 1, st->data, 3, 0);
+-	if (ret < 0) {
++	if (ret < 0)
+ 		deb_rc("cinergyt2_power_ctrl() Failed to retrieve sleep state info\n");
+-	}
+ 	mutex_unlock(&d->data_mutex);
+ 
++	if (ret < 0) {
++		dvb_frontend_detach(adap->fe_adap[0].fe);
++		adap->fe_adap[0].fe = NULL;
++		return ret;
++	}
++
+ 	/* Copy this pointer as we are gonna need it in the release phase */
+ 	cinergyt2_usb_device = adap->dev;
+ 
+-	return ret;
++	return 0;
+ }
+ 
+ static struct rc_map_table rc_map_cinergyt2_table[] = {

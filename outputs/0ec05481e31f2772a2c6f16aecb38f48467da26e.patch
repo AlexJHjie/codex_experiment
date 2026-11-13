@@ -1,0 +1,13 @@
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 1971ca325..6dd419550 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -5650,7 +5650,7 @@ static void adjust_subprog_starts(struct bpf_verifier_env *env, u32 off, u32 len
+ 		return;
+ 	/* NOTE: fake 'exit' subprog should be updated as well. */
+ 	for (i = 0; i <= env->subprog_cnt; i++) {
+-		if (env->subprog_info[i].start < off)
++		if (env->subprog_info[i].start <= off)
+ 			continue;
+ 		env->subprog_info[i].start += len - 1;
+ 	}

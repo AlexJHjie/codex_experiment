@@ -1,0 +1,12 @@
+diff --git a/net/sched/act_pedit.c b/net/sched/act_pedit.c
+index fb93d4c1f..8f410ed37 100644
+--- a/net/sched/act_pedit.c
++++ b/net/sched/act_pedit.c
+@@ -294,6 +294,7 @@ static int tcf_pedit_init(struct net *net, struct nlattr *nla,
+ put_chain:
+ 	if (goto_ch)
+ 		tcf_chain_put_by_act(goto_ch);
++	kfree(nparms->tcfp_keys);
+ out_free_ex:
+ 	kfree(nparms->tcfp_keys_ex);
+ out_free:

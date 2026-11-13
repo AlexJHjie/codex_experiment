@@ -1,0 +1,18 @@
+diff --git a/fs/erofs/inode.c b/fs/erofs/inode.c
+index 95a403720..e39ab5402 100644
+--- a/fs/erofs/inode.c
++++ b/fs/erofs/inode.c
+@@ -168,6 +168,13 @@ static void *erofs_read_inode(struct erofs_buf *buf,
+ 		goto err_out;
+ 	}
+ 
++	if (inode->i_size < 0) {
++		erofs_err(inode->i_sb, "invalid i_size %lld of nid %llu",
++			  inode->i_size, vi->nid);
++		err = -EFSCORRUPTED;
++		goto err_out;
++	}
++
+ 	if (vi->datalayout == EROFS_INODE_CHUNK_BASED) {
+ 		if (vi->chunkformat & ~EROFS_CHUNK_FORMAT_ALL) {
+ 			erofs_err(inode->i_sb,

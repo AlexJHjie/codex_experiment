@@ -1,0 +1,21 @@
+diff --git a/mm/ksm.c b/mm/ksm.c
+index ad591b779..28f03ed2d 100644
+--- a/mm/ksm.c
++++ b/mm/ksm.c
+@@ -988,6 +988,8 @@ static int unmerge_and_remove_all_rmap_items(void)
+ 
+ 		mm = mm_slot->slot.mm;
+ 		mmap_read_lock(mm);
++		if (ksm_test_exit(mm))
++			goto mm_exiting;
+ 		for_each_vma(vmi, vma) {
+ 			if (ksm_test_exit(mm))
+ 				break;
+@@ -999,6 +1001,7 @@ static int unmerge_and_remove_all_rmap_items(void)
+ 				goto error;
+ 		}
+ 
++mm_exiting:
+ 		remove_trailing_rmap_items(&mm_slot->rmap_list);
+ 		mmap_read_unlock(mm);
+ 

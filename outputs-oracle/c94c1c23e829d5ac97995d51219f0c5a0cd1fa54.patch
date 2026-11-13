@@ -1,0 +1,58 @@
+diff --git a/drivers/net/can/usb/mcba_usb.c b/drivers/net/can/usb/mcba_usb.c
+index df54eb7d4..3a498508a 100644
+--- a/drivers/net/can/usb/mcba_usb.c
++++ b/drivers/net/can/usb/mcba_usb.c
+@@ -77,6 +77,8 @@ struct mcba_priv {
+ 	struct net_device *netdev;
+ 	struct usb_anchor tx_submitted;
+ 	struct usb_anchor rx_submitted;
++	u8 *rxbuf[MCBA_MAX_RX_URBS];
++	dma_addr_t rxbuf_dma[MCBA_MAX_RX_URBS];
+ 	struct can_berr_counter bec;
+ 	bool usb_ka_first_pass;
+ 	bool can_ka_first_pass;
+@@ -613,7 +615,10 @@ static void mcba_usb_read_bulk_callback(struct urb *urb)
+ 			  urb->transfer_buffer, MCBA_USB_RX_BUFF_SIZE,
+ 			  mcba_usb_read_bulk_callback, priv);
+ 
++	usb_anchor_urb(urb, &priv->rx_submitted);
+ 	retval = usb_submit_urb(urb, GFP_ATOMIC);
++	if (retval)
++		usb_unanchor_urb(urb);
+ 
+ 	if (retval == -ENODEV)
+ 		netif_device_detach(netdev);
+@@ -666,6 +671,9 @@ static int mcba_usb_start(struct mcba_priv *priv)
+ 			break;
+ 		}
+ 
++		priv->rxbuf[i] = buf;
++		priv->rxbuf_dma[i] = urb->transfer_dma;
++
+ 		/* Drop reference, USB core will take care of freeing it */
+ 		usb_free_urb(urb);
+ 	}
+@@ -708,7 +716,15 @@ static int mcba_usb_open(struct net_device *netdev)
+ 
+ static void mcba_urb_unlink(struct mcba_priv *priv)
+ {
++	int i;
++
+ 	usb_kill_anchored_urbs(&priv->rx_submitted);
++	for (i = 0; i < MCBA_MAX_RX_URBS; i++) {
++		usb_free_coherent(priv->udev, MCBA_USB_RX_BUFF_SIZE,
++				  priv->rxbuf[i], priv->rxbuf_dma[i]);
++		priv->rxbuf[i] = NULL;
++	}
++
+ 	usb_kill_anchored_urbs(&priv->tx_submitted);
+ }
+ 
+@@ -849,6 +865,7 @@ static int mcba_usb_probe(struct usb_interface *intf,
+ 			netif_device_detach(priv->netdev);
+ 
+ 		netdev_warn(netdev, "couldn't start device: %d\n", err);
++		mcba_urb_unlink(priv);
+ 
+ 		goto cleanup_unregister_candev;
+ 	}

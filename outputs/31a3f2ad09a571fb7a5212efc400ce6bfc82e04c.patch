@@ -1,0 +1,17 @@
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 5f79d265d..6e5d0e271 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -4910,6 +4910,12 @@ struct inode *__ext4_iget(struct super_block *sb, unsigned long ino,
+ 				 ei->i_file_acl);
+ 		ret = -EFSCORRUPTED;
+ 		goto bad_inode;
++	} else if (ext4_test_inode_flag(inode, EXT4_INODE_INLINE_DATA) &&
++		   ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS)) {
++		ext4_error_inode(inode, function, line, 0,
++				 "iget: both inline data and extents flags set");
++		ret = -EFSCORRUPTED;
++		goto bad_inode;
+ 	} else if (!ext4_has_inline_data(inode)) {
+ 		/* validate the block references in the inode */
+ 		if (!(EXT4_SB(sb)->s_mount_state & EXT4_FC_REPLAY) &&

@@ -1,0 +1,102 @@
+diff --git a/net/qrtr/ns.c b/net/qrtr/ns.c
+index d8252fdab..bb381219f 100644
+--- a/net/qrtr/ns.c
++++ b/net/qrtr/ns.c
+@@ -6,6 +6,7 @@
+  */
+ 
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/qrtr.h>
+ #include <linux/workqueue.h>
+ #include <net/sock.h>
+@@ -23,6 +24,7 @@ static struct {
+ 	struct list_head lookups;
+ 	struct workqueue_struct *workqueue;
+ 	struct work_struct work;
++	struct mutex lock;
+ 	int local_node;
+ } qrtr_ns;
+ 
+@@ -201,7 +203,8 @@ static int announce_servers(struct sockaddr_qrtr *sq)
+ 
+ 	/* Announce the list of servers registered in this node */
+ 	radix_tree_for_each_slot(slot, &node->servers, &iter, 0) {
+-		srv = radix_tree_deref_slot(slot);
++		srv = rcu_dereference_protected(*slot,
++					lockdep_is_held(&qrtr_ns.lock));
+ 
+ 		ret = service_announce_new(sq, srv);
+ 		if (ret < 0) {
+@@ -346,7 +349,8 @@ static int ctrl_cmd_bye(struct sockaddr_qrtr *from)
+ 
+ 	/* Advertise removal of this client to all servers of remote node */
+ 	radix_tree_for_each_slot(slot, &node->servers, &iter, 0) {
+-		srv = radix_tree_deref_slot(slot);
++		srv = rcu_dereference_protected(*slot,
++					lockdep_is_held(&qrtr_ns.lock));
+ 		server_del(node, srv->port);
+ 	}
+ 
+@@ -360,7 +364,8 @@ static int ctrl_cmd_bye(struct sockaddr_qrtr *from)
+ 	pkt.client.node = cpu_to_le32(from->sq_node);
+ 
+ 	radix_tree_for_each_slot(slot, &local_node->servers, &iter, 0) {
+-		srv = radix_tree_deref_slot(slot);
++		srv = rcu_dereference_protected(*slot,
++					lockdep_is_held(&qrtr_ns.lock));
+ 
+ 		sq.sq_family = AF_QIPCRTR;
+ 		sq.sq_node = srv->node;
+@@ -435,7 +440,8 @@ static int ctrl_cmd_del_client(struct sockaddr_qrtr *from,
+ 	pkt.client.port = cpu_to_le32(port);
+ 
+ 	radix_tree_for_each_slot(slot, &local_node->servers, &iter, 0) {
+-		srv = radix_tree_deref_slot(slot);
++		srv = rcu_dereference_protected(*slot,
++					lockdep_is_held(&qrtr_ns.lock));
+ 
+ 		sq.sq_family = AF_QIPCRTR;
+ 		sq.sq_node = srv->node;
+@@ -555,13 +561,15 @@ static int ctrl_cmd_new_lookup(struct sockaddr_qrtr *from,
+ 	filter.instance = instance;
+ 
+ 	radix_tree_for_each_slot(node_slot, &nodes, &node_iter, 0) {
+-		node = radix_tree_deref_slot(node_slot);
++		node = rcu_dereference_protected(*node_slot,
++					 lockdep_is_held(&qrtr_ns.lock));
+ 
+ 		radix_tree_for_each_slot(srv_slot, &node->servers,
+ 					 &srv_iter, 0) {
+ 			struct qrtr_server *srv;
+ 
+-			srv = radix_tree_deref_slot(srv_slot);
++			srv = rcu_dereference_protected(*srv_slot,
++						lockdep_is_held(&qrtr_ns.lock));
+ 			if (!server_match(srv, &filter))
+ 				continue;
+ 
+@@ -640,6 +648,7 @@ static void qrtr_ns_worker(struct work_struct *work)
+ 					      sq.sq_node, sq.sq_port);
+ 
+ 		ret = 0;
++		mutex_lock(&qrtr_ns.lock);
+ 		switch (cmd) {
+ 		case QRTR_TYPE_HELLO:
+ 			ret = ctrl_cmd_hello(&sq);
+@@ -681,6 +690,7 @@ static void qrtr_ns_worker(struct work_struct *work)
+ 				    le32_to_cpu(pkt->server.instance));
+ 			break;
+ 		}
++		mutex_unlock(&qrtr_ns.lock);
+ 
+ 		if (ret < 0)
+ 			pr_err("failed while handling packet from %d:%d",
+@@ -702,6 +712,7 @@ void qrtr_ns_init(void)
+ 
+ 	INIT_LIST_HEAD(&qrtr_ns.lookups);
+ 	INIT_WORK(&qrtr_ns.work, qrtr_ns_worker);
++	mutex_init(&qrtr_ns.lock);
+ 
+ 	ret = sock_create_kern(&init_net, AF_QIPCRTR, SOCK_DGRAM,
+ 			       PF_QIPCRTR, &qrtr_ns.sock);

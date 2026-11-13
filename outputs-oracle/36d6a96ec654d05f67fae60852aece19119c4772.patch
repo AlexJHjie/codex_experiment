@@ -1,0 +1,16 @@
+diff --git a/net/nfc/llcp_sock.c b/net/nfc/llcp_sock.c
+index 6cfd30fc0..5ac417ac4 100644
+--- a/net/nfc/llcp_sock.c
++++ b/net/nfc/llcp_sock.c
+@@ -793,6 +793,11 @@ static int llcp_sock_sendmsg(struct socket *sock, struct msghdr *msg,
+ 		DECLARE_SOCKADDR(struct sockaddr_nfc_llcp *, addr,
+ 				 msg->msg_name);
+ 
++		if (sk->sk_state != LLCP_BOUND) {
++			release_sock(sk);
++			return -ENOTCONN;
++		}
++
+ 		if (msg->msg_namelen < sizeof(*addr)) {
+ 			release_sock(sk);
+ 			return -EINVAL;

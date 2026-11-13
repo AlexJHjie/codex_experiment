@@ -1,0 +1,44 @@
+diff --git a/drivers/net/can/usb/mcba_usb.c b/drivers/net/can/usb/mcba_usb.c
+index df54eb7d4..dc8f9452a 100644
+--- a/drivers/net/can/usb/mcba_usb.c
++++ b/drivers/net/can/usb/mcba_usb.c
+@@ -574,7 +574,7 @@ static void mcba_usb_read_bulk_callback(struct urb *urb)
+ 	netdev = priv->netdev;
+ 
+ 	if (!netif_device_present(netdev))
+-		return;
++		goto free_buffer;
+ 
+ 	switch (urb->status) {
+ 	case 0: /* success */
+@@ -584,7 +584,7 @@ static void mcba_usb_read_bulk_callback(struct urb *urb)
+ 	case -EPIPE:
+ 	case -EPROTO:
+ 	case -ESHUTDOWN:
+-		return;
++		goto free_buffer;
+ 
+ 	default:
+ 		netdev_info(netdev, "Rx URB aborted (%d)\n", urb->status);
+@@ -620,6 +620,13 @@ static void mcba_usb_read_bulk_callback(struct urb *urb)
+ 	else if (retval)
+ 		netdev_err(netdev, "failed resubmitting read bulk urb: %d\n",
+ 			   retval);
++
++	if (!retval)
++		return;
++
++free_buffer:
++	usb_free_coherent(urb->dev, urb->transfer_buffer_length,
++			  urb->transfer_buffer, urb->transfer_dma);
+ }
+ 
+ /* Start USB device */
+@@ -849,6 +856,7 @@ static int mcba_usb_probe(struct usb_interface *intf,
+ 			netif_device_detach(priv->netdev);
+ 
+ 		netdev_warn(netdev, "couldn't start device: %d\n", err);
++		mcba_urb_unlink(priv);
+ 
+ 		goto cleanup_unregister_candev;
+ 	}

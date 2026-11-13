@@ -1,0 +1,14 @@
+diff --git a/fs/nilfs2/sufile.c b/fs/nilfs2/sufile.c
+index dc359b56f..9eb15b13e 100644
+--- a/fs/nilfs2/sufile.c
++++ b/fs/nilfs2/sufile.c
+@@ -779,6 +779,9 @@ int nilfs_sufile_resize(struct inode *sufile, __u64 newnsegs)
+ 			goto out_header;
+ 
+ 		sui->ncleansegs -= nsegs - newnsegs;
++		/* Avoid allocating segments in the truncated range. */
++		sui->allocmin = 0;
++		sui->allocmax = newnsegs - 1;
+ 	}
+ 
+ 	kaddr = kmap_atomic(header_bh->b_page);

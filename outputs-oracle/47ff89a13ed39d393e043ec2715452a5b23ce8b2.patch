@@ -1,0 +1,20 @@
+diff --git a/mm/migrate.c b/mm/migrate.c
+index 37865f85d..2d33b79c0 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -1189,6 +1189,15 @@ static int migrate_folio_unmap(new_page_t get_new_page, free_page_t put_new_page
+ 		}
+ 		if (!force)
+ 			goto out;
++		/*
++		 * We have locked some folios and are going to wait for
++		 * writeback.  The writeback path may be waiting to lock one
++		 * of those folios, so move and unlock them before waiting.
++		 */
++		if (avoid_force_lock) {
++			rc = -EDEADLOCK;
++			goto out;
++		}
+ 		folio_wait_writeback(src);
+ 	}
+ 

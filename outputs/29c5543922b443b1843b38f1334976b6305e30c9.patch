@@ -1,0 +1,23 @@
+diff --git a/drivers/media/usb/dvb-usb/m920x.c b/drivers/media/usb/dvb-usb/m920x.c
+index 4bb5b8259..041a4bd95 100644
+--- a/drivers/media/usb/dvb-usb/m920x.c
++++ b/drivers/media/usb/dvb-usb/m920x.c
+@@ -879,10 +879,16 @@ static int m920x_probe(struct usb_interface *intf,
+ 
+  found:
+ 	if ((ret = m920x_init_ep(intf)) < 0)
+-		return ret;
++		goto error;
+ 
+ 	if (d && (ret = m920x_init(d, rc_init_seq)) != 0)
+-		return ret;
++		goto error;
++
++	return ret;
++
++error:
++	if (d)
++		dvb_usb_device_exit(intf);
+ 
+ 	return ret;
+ }

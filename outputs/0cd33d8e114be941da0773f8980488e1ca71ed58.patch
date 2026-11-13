@@ -1,0 +1,21 @@
+diff --git a/net/rxrpc/recvmsg.c b/net/rxrpc/recvmsg.c
+index eaf19ebaa..61b6649fa 100644
+--- a/net/rxrpc/recvmsg.c
++++ b/net/rxrpc/recvmsg.c
+@@ -596,6 +596,7 @@ int rxrpc_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
+ 	}
+ error_no_call:
+ 	release_sock(&rx->sk);
++error_no_call_unlocked:
+ 	trace_rxrpc_recvmsg(call, rxrpc_recvmsg_return, 0, 0, 0, ret);
+ 	return ret;
+ 
+@@ -604,7 +605,7 @@ int rxrpc_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
+ wait_error:
+ 	finish_wait(sk_sleep(&rx->sk), &wait);
+ 	call = NULL;
+-	goto error_no_call;
++	goto error_no_call_unlocked;
+ }
+ 
+ /**

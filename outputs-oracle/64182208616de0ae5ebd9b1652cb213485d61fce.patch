@@ -1,0 +1,73 @@
+diff --git a/drivers/nfc/st-nci/se.c b/drivers/nfc/st-nci/se.c
+index ec87dd21e..5918598f5 100644
+--- a/drivers/nfc/st-nci/se.c
++++ b/drivers/nfc/st-nci/se.c
+@@ -660,6 +660,7 @@ int st_nci_se_io(struct nci_dev *ndev, u32 se_idx,
+ 		       se_io_cb_t cb, void *cb_context)
+ {
+ 	struct st_nci_info *info = nci_get_drvdata(ndev);
++	int r;
+ 
+ 	switch (se_idx) {
+ 	case ST_NCI_ESE_HOST_ID:
+@@ -668,9 +669,14 @@ int st_nci_se_io(struct nci_dev *ndev, u32 se_idx,
+ 		mod_timer(&info->se_info.bwi_timer, jiffies +
+ 			  msecs_to_jiffies(info->se_info.wt_timeout));
+ 		info->se_info.bwi_active = true;
+-		return nci_hci_send_event(ndev, ST_NCI_APDU_READER_GATE,
+-					ST_NCI_EVT_TRANSMIT_DATA, apdu,
+-					apdu_length);
++		r = nci_hci_send_event(ndev, ST_NCI_APDU_READER_GATE,
++				       ST_NCI_EVT_TRANSMIT_DATA, apdu,
++				       apdu_length);
++		if (r < 0) {
++			del_timer_sync(&info->se_info.bwi_timer);
++			info->se_info.bwi_active = false;
++		}
++		return r;
+ 	default:
+ 		return -ENODEV;
+ 	}
+diff --git a/drivers/nfc/st21nfca/se.c b/drivers/nfc/st21nfca/se.c
+index df8d27cf2..b4f0efbc0 100644
+--- a/drivers/nfc/st21nfca/se.c
++++ b/drivers/nfc/st21nfca/se.c
+@@ -222,6 +222,7 @@ int st21nfca_hci_se_io(struct nfc_hci_dev *hdev, u32 se_idx,
+ 			se_io_cb_t cb, void *cb_context)
+ {
+ 	struct st21nfca_hci_info *info = nfc_hci_get_clientdata(hdev);
++	int r;
+ 
+ 	pr_debug("se_io %x\n", se_idx);
+ 
+@@ -232,9 +233,14 @@ int st21nfca_hci_se_io(struct nfc_hci_dev *hdev, u32 se_idx,
+ 		mod_timer(&info->se_info.bwi_timer, jiffies +
+ 			  msecs_to_jiffies(info->se_info.wt_timeout));
+ 		info->se_info.bwi_active = true;
+-		return nfc_hci_send_event(hdev, ST21NFCA_APDU_READER_GATE,
+-					ST21NFCA_EVT_TRANSMIT_DATA,
+-					apdu, apdu_length);
++		r = nfc_hci_send_event(hdev, ST21NFCA_APDU_READER_GATE,
++				       ST21NFCA_EVT_TRANSMIT_DATA,
++				       apdu, apdu_length);
++		if (r < 0) {
++			del_timer_sync(&info->se_info.bwi_timer);
++			info->se_info.bwi_active = false;
++		}
++		return r;
+ 	default:
+ 		return -ENODEV;
+ 	}
+diff --git a/net/nfc/netlink.c b/net/nfc/netlink.c
+index 1fc339084..a5a8c41eb 100644
+--- a/net/nfc/netlink.c
++++ b/net/nfc/netlink.c
+@@ -1538,6 +1538,8 @@ static int nfc_genl_se_io(struct sk_buff *skb, struct genl_info *info)
+ 	ctx->se_idx = se_idx;
+ 
+ 	rc = nfc_se_io(dev, se_idx, apdu, apdu_len, se_io_cb, ctx);
++	if (rc)
++		kfree(ctx);
+ 
+ put_dev:
+ 	nfc_put_device(dev);

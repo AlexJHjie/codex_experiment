@@ -1,0 +1,36 @@
+diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
+index 2ee50e23c..6c82d47df 100644
+--- a/net/netfilter/nf_tables_api.c
++++ b/net/netfilter/nf_tables_api.c
+@@ -2234,15 +2234,20 @@ static int nf_tables_addchain(struct nft_ctx *ctx, u8 family, u8 genmask,
+ 				kfree(basechain);
+ 				return PTR_ERR(stats);
+ 			}
+-			rcu_assign_pointer(basechain->stats, stats);
+ 		}
+ 
+ 		err = nft_basechain_init(basechain, family, &hook, flags);
+ 		if (err < 0) {
++			if (stats)
++				free_percpu(stats);
+ 			nft_chain_release_hook(&hook);
+ 			kfree(basechain);
+ 			return err;
+ 		}
++		if (stats) {
++			rcu_assign_pointer(basechain->stats, stats);
++			static_branch_inc(&nft_counters_enabled);
++		}
+ 	} else {
+ 		if (flags & NFT_CHAIN_BASE)
+ 			return -EINVAL;
+@@ -2317,9 +2322,6 @@ static int nf_tables_addchain(struct nft_ctx *ctx, u8 family, u8 genmask,
+ 		goto err_unregister_hook;
+ 	}
+ 
+-	if (stats)
+-		static_branch_inc(&nft_counters_enabled);
+-
+ 	table->use++;
+ 
+ 	return 0;

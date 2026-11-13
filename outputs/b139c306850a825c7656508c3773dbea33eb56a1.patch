@@ -1,0 +1,48 @@
+diff --git a/fs/xfs/xfs_dquot.c b/fs/xfs/xfs_dquot.c
+index 8fb90da89..51bab2f3a 100644
+--- a/fs/xfs/xfs_dquot.c
++++ b/fs/xfs/xfs_dquot.c
+@@ -779,10 +779,10 @@ xfs_qm_dqget_cache_lookup(
+ }
+ 
+ /*
+- * Try to insert a new dquot into the in-core cache.  If an error occurs the
+- * caller should throw away the dquot and start over.  Otherwise, the dquot
+- * is returned locked (and held by the cache) as if there had been a cache
+- * hit.
++ * Try to insert a new dquot into the in-core cache.  If a duplicate is found,
++ * the caller should throw away the dquot and start over.  Other errors must be
++ * returned to the caller.  Otherwise, the dquot is returned locked (and held
++ * by the cache) as if there had been a cache hit.
+  */
+ static int
+ xfs_qm_dqget_cache_insert(
+@@ -797,10 +797,9 @@ xfs_qm_dqget_cache_insert(
+ 	mutex_lock(&qi->qi_tree_lock);
+ 	error = radix_tree_insert(tree, id, dqp);
+ 	if (unlikely(error)) {
+-		/* Duplicate found!  Caller must try again. */
+-		WARN_ON(error != -EEXIST);
+ 		mutex_unlock(&qi->qi_tree_lock);
+-		trace_xfs_dqget_dup(dqp);
++		if (error == -EEXIST)
++			trace_xfs_dqget_dup(dqp);
+ 		return error;
+ 	}
+ 
+@@ -873,11 +872,11 @@ xfs_qm_dqget(
+ 
+ 	error = xfs_qm_dqget_cache_insert(mp, qi, tree, id, dqp);
+ 	if (error) {
+-		/*
+-		 * Duplicate found. Just throw away the new dquot and start
+-		 * over.
+-		 */
+ 		xfs_qm_dqdestroy(dqp);
++		if (error != -EEXIST)
++			return error;
++
++		/* Duplicate found; try again with the cached dquot. */
+ 		XFS_STATS_INC(mp, xs_qm_dquot_dups);
+ 		goto restart;
+ 	}

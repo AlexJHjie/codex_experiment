@@ -1,0 +1,25 @@
+diff --git a/mm/mmap.c b/mm/mmap.c
+index 20f21f094..8763ce1af 100644
+--- a/mm/mmap.c
++++ b/mm/mmap.c
+@@ -1093,6 +1093,7 @@ static struct anon_vma *reusable_anon_vma(struct vm_area_struct *old, struct vm_
+ struct anon_vma *find_mergeable_anon_vma(struct vm_area_struct *vma)
+ {
+ 	MA_STATE(mas, &vma->vm_mm->mm_mt, vma->vm_end, vma->vm_end);
++	MA_STATE(mas_prev, &vma->vm_mm->mm_mt, vma->vm_start, vma->vm_start);
+ 	struct anon_vma *anon_vma = NULL;
+ 	struct vm_area_struct *prev, *next;
+ 
+@@ -1104,9 +1105,10 @@ struct anon_vma *find_mergeable_anon_vma(struct vm_area_struct *vma)
+ 			return anon_vma;
+ 	}
+ 
+-	prev = mas_prev(&mas, 0);
++	/* Re-establish the position if the next lookup found an empty range. */
++	prev = mas_walk(&mas_prev);
+ 	VM_BUG_ON_VMA(prev != vma, vma);
+-	prev = mas_prev(&mas, 0);
++	prev = mas_prev(&mas_prev, 0);
+ 	/* Try prev next. */
+ 	if (prev)
+ 		anon_vma = reusable_anon_vma(prev, prev, vma);

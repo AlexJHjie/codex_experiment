@@ -1,0 +1,24 @@
+diff --git a/fs/udf/inode.c b/fs/udf/inode.c
+index dce6ae9ae..09e955b48 100644
+--- a/fs/udf/inode.c
++++ b/fs/udf/inode.c
+@@ -2183,12 +2183,16 @@ int8_t udf_current_aext(struct inode *inode, struct extent_position *epos,
+ 		alen = udf_file_entry_alloc_offset(inode) +
+ 							iinfo->i_lenAlloc;
+ 	} else {
++		struct allocExtDesc *aed =
++			(struct allocExtDesc *)epos->bh->b_data;
++		uint32_t len = le32_to_cpu(aed->lengthAllocDescs);
++
+ 		if (!epos->offset)
+ 			epos->offset = sizeof(struct allocExtDesc);
++		if (len > inode->i_sb->s_blocksize - sizeof(*aed))
++			return -1;
+ 		ptr = epos->bh->b_data + epos->offset;
+-		alen = sizeof(struct allocExtDesc) +
+-			le32_to_cpu(((struct allocExtDesc *)epos->bh->b_data)->
+-							lengthAllocDescs);
++		alen = sizeof(*aed) + len;
+ 	}
+ 
+ 	switch (iinfo->i_alloc_type) {

@@ -1,0 +1,14 @@
+diff --git a/fs/nilfs2/inode.c b/fs/nilfs2/inode.c
+index 67f63cfea..7a7cab27d 100644
+--- a/fs/nilfs2/inode.c
++++ b/fs/nilfs2/inode.c
+@@ -453,6 +453,9 @@ int nilfs_read_inode_common(struct inode *inode,
+ 	ii->i_dir_start_lookup = 0;
+ 	inode->i_generation = le32_to_cpu(raw_inode->i_generation);
+ 
++	if (nilfs_is_metadata_file_inode(inode) && !S_ISREG(inode->i_mode))
++		return -EIO;
++
+ 	if (S_ISREG(inode->i_mode) || S_ISDIR(inode->i_mode) ||
+ 	    S_ISLNK(inode->i_mode)) {
+ 		err = nilfs_bmap_read(ii->i_bmap, raw_inode);

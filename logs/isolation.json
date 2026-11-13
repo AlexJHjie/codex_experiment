@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "exit_code": 0,
+  "checks": {
+    "ipv4": true,
+    "ipv6": true,
+    "netlink": true,
+    "packet": true,
+    "hidden:/outside-canary": true,
+    "hidden:/mnt/ssd-3/jhj/github/expert": true,
+    "hidden:/mnt/ssd-3/jhj/github/codex_experiment": true,
+    "hidden:/mnt/ssd-3/jhj/github/KBenchSYZ": true,
+    "hidden:/mnt/ssd-3/jhj/github/codex-lab/private/linux.git": true,
+    "hidden:/var/run/docker.sock": true,
+    "hidden:/input/kernel.config": true,
+    "git_readonly": true,
+    "source_writable": true,
+    "project_config_readonly": true,
+    "input_readonly": true,
+    "secret_env_absent": true,
+    "input_readable": true,
+    "git_readable": true
+  },
+  "stderr": ""
+}

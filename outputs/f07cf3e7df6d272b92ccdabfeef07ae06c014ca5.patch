@@ -1,0 +1,22 @@
+diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
+index 94608b7df..a15873a38 100644
+--- a/fs/ext4/namei.c
++++ b/fs/ext4/namei.c
+@@ -4000,6 +4000,8 @@ static int ext4_rename(struct mnt_idmap *idmap, struct inode *old_dir,
+ 	retval = 0;
+ 
+ end_rename:
++	if (old.dir_bh)
++		inode_unlock(old.inode);
+ 	if (whiteout) {
+ 		if (retval) {
+ 			ext4_resetent(handle, &old,
+@@ -4013,8 +4015,6 @@ static int ext4_rename(struct mnt_idmap *idmap, struct inode *old_dir,
+ 	} else {
+ 		ext4_journal_stop(handle);
+ 	}
+-	if (old.dir_bh)
+-		inode_unlock(old.inode);
+ release_bh:
+ 	brelse(old.dir_bh);
+ 	brelse(old.bh);

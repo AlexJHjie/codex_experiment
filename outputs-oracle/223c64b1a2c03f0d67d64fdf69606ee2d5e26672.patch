@@ -1,0 +1,40 @@
+diff --git a/net/batman-adv/network-coding.c b/net/batman-adv/network-coding.c
+index 9f06132e0..5098ead39 100644
+--- a/net/batman-adv/network-coding.c
++++ b/net/batman-adv/network-coding.c
+@@ -158,7 +158,6 @@ int batadv_nc_mesh_init(struct batadv_priv *bat_priv)
+ 	batadv_hash_set_lock_class(bat_priv->nc.decoding_hash,
+ 				   &batadv_nc_decoding_hash_lock_class_key);
+ 
+-	INIT_DELAYED_WORK(&bat_priv->nc.work, batadv_nc_worker);
+ 	batadv_nc_start_timer(bat_priv);
+ 
+ 	batadv_tvlv_handler_register(bat_priv, batadv_nc_tvlv_ogm_handler_v1,
+@@ -181,6 +180,7 @@ void batadv_nc_init_bat_priv(struct batadv_priv *bat_priv)
+ 	bat_priv->nc.min_tq = 200;
+ 	bat_priv->nc.max_fwd_delay = 10;
+ 	bat_priv->nc.max_buffer_time = 200;
++	INIT_DELAYED_WORK(&bat_priv->nc.work, batadv_nc_worker);
+ }
+ 
+ /**
+@@ -1868,8 +1868,15 @@ void batadv_nc_mesh_free(struct batadv_priv *bat_priv)
+ 	batadv_tvlv_handler_unregister(bat_priv, BATADV_TVLV_NC, 1);
+ 	cancel_delayed_work_sync(&bat_priv->nc.work);
+ 
+-	batadv_nc_purge_paths(bat_priv, bat_priv->nc.coding_hash, NULL);
+-	batadv_hash_destroy(bat_priv->nc.coding_hash);
+-	batadv_nc_purge_paths(bat_priv, bat_priv->nc.decoding_hash, NULL);
+-	batadv_hash_destroy(bat_priv->nc.decoding_hash);
++	if (bat_priv->nc.coding_hash) {
++		batadv_nc_purge_paths(bat_priv, bat_priv->nc.coding_hash, NULL);
++		batadv_hash_destroy(bat_priv->nc.coding_hash);
++		bat_priv->nc.coding_hash = NULL;
++	}
++
++	if (bat_priv->nc.decoding_hash) {
++		batadv_nc_purge_paths(bat_priv, bat_priv->nc.decoding_hash, NULL);
++		batadv_hash_destroy(bat_priv->nc.decoding_hash);
++		bat_priv->nc.decoding_hash = NULL;
++	}
+ }

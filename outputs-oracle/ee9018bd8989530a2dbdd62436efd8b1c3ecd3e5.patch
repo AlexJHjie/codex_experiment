@@ -1,0 +1,19 @@
+diff --git a/net/bluetooth/rfcomm/sock.c b/net/bluetooth/rfcomm/sock.c
+index 4bf4ea6cb..66cbab3e8 100644
+--- a/net/bluetooth/rfcomm/sock.c
++++ b/net/bluetooth/rfcomm/sock.c
+@@ -217,7 +217,14 @@ static void __rfcomm_sock_close(struct sock *sk)
+ 	case BT_CONNECT2:
+ 	case BT_CONFIG:
+ 	case BT_CONNECTED:
++		/*
++		 * Avoid a lock inversion with rfcomm_sk_state_change(), which is
++		 * called with the RFCOMM session lock held and takes the socket
++		 * lock.
++		 */
++		release_sock(sk);
+ 		rfcomm_dlc_close(d, 0);
++		lock_sock(sk);
+ 		fallthrough;
+ 
+ 	default:

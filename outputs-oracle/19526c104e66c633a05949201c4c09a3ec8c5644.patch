@@ -1,0 +1,119 @@
+diff --git a/block/ioctl.c b/block/ioctl.c
+index bdb3bbb25..676655e9c 100644
+--- a/block/ioctl.c
++++ b/block/ioctl.c
+@@ -112,8 +112,7 @@ static int blk_ioctl_discard(struct block_device *bdev, fmode_t mode,
+ 	uint64_t range[2];
+ 	uint64_t start, len;
+ 	struct request_queue *q = bdev_get_queue(bdev);
+-	struct address_space *mapping = bdev->bd_inode->i_mapping;
+-
++	int err;
+ 
+ 	if (!(mode & FMODE_WRITE))
+ 		return -EBADF;
+@@ -134,7 +133,9 @@ static int blk_ioctl_discard(struct block_device *bdev, fmode_t mode,
+ 
+ 	if (start + len > i_size_read(bdev->bd_inode))
+ 		return -EINVAL;
+-	truncate_inode_pages_range(mapping, start, start + len - 1);
++	err = truncate_bdev_range(bdev, mode, start, start + len - 1);
++	if (err)
++		return err;
+ 	return blkdev_issue_discard(bdev, start >> 9, len >> 9,
+ 				    GFP_KERNEL, flags);
+ }
+@@ -143,8 +144,8 @@ static int blk_ioctl_zeroout(struct block_device *bdev, fmode_t mode,
+ 		unsigned long arg)
+ {
+ 	uint64_t range[2];
+-	struct address_space *mapping;
+ 	uint64_t start, end, len;
++	int err;
+ 
+ 	if (!(mode & FMODE_WRITE))
+ 		return -EBADF;
+@@ -165,9 +166,9 @@ static int blk_ioctl_zeroout(struct block_device *bdev, fmode_t mode,
+ 	if (end < start)
+ 		return -EINVAL;
+ 
+-	/* Invalidate the page cache, including dirty pages */
+-	mapping = bdev->bd_inode->i_mapping;
+-	truncate_inode_pages_range(mapping, start, end);
++	err = truncate_bdev_range(bdev, mode, start, end);
++	if (err)
++		return err;
+ 
+ 	return blkdev_issue_zeroout(bdev, start >> 9, len >> 9, GFP_KERNEL,
+ 			BLKDEV_ZERO_NOUNMAP);
+diff --git a/fs/block_dev.c b/fs/block_dev.c
+index 8ae833e00..d0ad5b422 100644
+--- a/fs/block_dev.c
++++ b/fs/block_dev.c
+@@ -103,6 +103,32 @@ void invalidate_bdev(struct block_device *bdev)
+ }
+ EXPORT_SYMBOL(invalidate_bdev);
+ 
++int truncate_bdev_range(struct block_device *bdev, fmode_t mode, loff_t lstart,
++			loff_t lend)
++{
++	struct address_space *mapping = bdev->bd_inode->i_mapping;
++
++	/*
++	 * If we don't hold an exclusive handle for the device, upgrade to it
++	 * while we discard the buffer cache to avoid discarding buffers under
++	 * a live filesystem.
++	 */
++	if (!(mode & FMODE_EXCL)) {
++		int err = bd_prepare_to_claim(bdev, bdev->bd_contains,
++					      truncate_bdev_range);
++
++		if (err)
++			return err;
++		truncate_inode_pages_range(mapping, lstart, lend);
++		bd_abort_claiming(bdev, bdev->bd_contains,
++				  truncate_bdev_range);
++	} else {
++		truncate_inode_pages_range(mapping, lstart, lend);
++	}
++	return 0;
++}
++EXPORT_SYMBOL(truncate_bdev_range);
++
+ static void set_init_blocksize(struct block_device *bdev)
+ {
+ 	bdev->bd_inode->i_blkbits = blksize_bits(bdev_logical_block_size(bdev));
+@@ -1969,7 +1995,6 @@ static long blkdev_fallocate(struct file *file, int mode, loff_t start,
+ 			     loff_t len)
+ {
+ 	struct block_device *bdev = I_BDEV(bdev_file_inode(file));
+-	struct address_space *mapping;
+ 	loff_t end = start + len - 1;
+ 	loff_t isize;
+ 	int error;
+@@ -1996,9 +2021,9 @@ static long blkdev_fallocate(struct file *file, int mode, loff_t start,
+ 	if ((start | len) & (bdev_logical_block_size(bdev) - 1))
+ 		return -EINVAL;
+ 
+-	/* Invalidate the page cache, including dirty pages. */
+-	mapping = bdev->bd_inode->i_mapping;
+-	truncate_inode_pages_range(mapping, start, end);
++	error = truncate_bdev_range(bdev, file->f_mode, start, end);
++	if (error)
++		return error;
+ 
+ 	switch (mode) {
+ 	case FALLOC_FL_ZERO_RANGE:
+diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
+index bb5636cc1..dd9c1c634 100644
+--- a/include/linux/blkdev.h
++++ b/include/linux/blkdev.h
+@@ -1984,6 +1984,8 @@ void bdput(struct block_device *);
+ 
+ #ifdef CONFIG_BLOCK
+ void invalidate_bdev(struct block_device *bdev);
++int truncate_bdev_range(struct block_device *bdev, fmode_t mode, loff_t lstart,
++			loff_t lend);
+ int sync_blockdev(struct block_device *bdev);
+ #else
+ static inline void invalidate_bdev(struct block_device *bdev)

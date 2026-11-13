@@ -3,11 +3,12 @@
 !.env.example
 __pycache__/
 *.py[cod]
-logs/
-outputs/
 private/
 runs/
+runs-oracle/
 data/
+tests/
+.codex-cli/
 .aws/
 .codex/
 .agents/

@@ -1,0 +1,13 @@
+diff --git a/net/core/gro.c b/net/core/gro.c
+index b4190eb08..84ef3a6b9 100644
+--- a/net/core/gro.c
++++ b/net/core/gro.c
+@@ -132,6 +132,8 @@ struct sk_buff *skb_mac_gso_segment(struct sk_buff *skb,
+ 
+ 	if (unlikely(!type))
+ 		return ERR_PTR(-EINVAL);
++	if (unlikely(!pskb_may_pull(skb, vlan_depth)))
++		return ERR_PTR(-EINVAL);
+ 
+ 	__skb_pull(skb, vlan_depth);
+ 

@@ -1,0 +1,12 @@
+diff --git a/net/unix/af_unix.c b/net/unix/af_unix.c
+index 347122c35..694aaa656 100644
+--- a/net/unix/af_unix.c
++++ b/net/unix/af_unix.c
+@@ -2134,6 +2134,7 @@ static int queue_oob(struct socket *sock, struct msghdr *msg, struct sock *other
+ 	}
+ 
+ 	maybe_add_creds(skb, sock, other);
++	skb->destructor = unix_destruct_scm;
+ 	skb_get(skb);
+ 
+ 	if (ousk->oob_skb)

@@ -1,0 +1,13 @@
+diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms_crtc.c
+index eb56ee893..7c45c2b42 100644
+--- a/drivers/gpu/drm/vkms/vkms_crtc.c
++++ b/drivers/gpu/drm/vkms/vkms_crtc.c
+@@ -99,6 +99,8 @@ static void vkms_atomic_crtc_reset(struct drm_crtc *crtc)
+ 	if (!vkms_state)
+ 		return;
+ 
++	INIT_WORK(&vkms_state->crc_work, vkms_crc_work_handle);
++
+ 	crtc->state = &vkms_state->base;
+ 	crtc->state->crtc = crtc;
+ }

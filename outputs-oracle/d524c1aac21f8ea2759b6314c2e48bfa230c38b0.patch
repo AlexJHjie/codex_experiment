@@ -1,0 +1,13 @@
+diff --git a/net/rds/rdma.c b/net/rds/rdma.c
+index 1d0afb1dd..cf2065d6c 100644
+--- a/net/rds/rdma.c
++++ b/net/rds/rdma.c
+@@ -564,6 +564,8 @@ int rds_rdma_extra_size(struct rds_rdma_args *args,
+ 
+ 	if (args->nr_local == 0)
+ 		return -EINVAL;
++	if (args->nr_local > UIO_MAXIOV)
++		return -EMSGSIZE;
+ 
+ 	iov->iov = kcalloc(args->nr_local,
+ 			   sizeof(struct rds_iovec),

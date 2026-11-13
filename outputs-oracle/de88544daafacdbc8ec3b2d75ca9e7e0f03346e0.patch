@@ -1,0 +1,13 @@
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 2bb28bfd8..e96ef9663 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -3138,6 +3138,8 @@ static int tcp_repair_options_est(struct sock *sk, sockptr_t optbuf,
+ 			if (opt.opt_val != 0)
+ 				return -EINVAL;
+ 
++			if (tcp_is_reno(tp))
++				tp->sacked_out = 0;
+ 			tp->rx_opt.sack_ok |= TCP_SACK_SEEN;
+ 			break;
+ 		case TCPOPT_TIMESTAMP:

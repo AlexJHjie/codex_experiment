@@ -1,0 +1,14 @@
+diff --git a/net/netrom/af_netrom.c b/net/netrom/af_netrom.c
+index 6f7f4392c..0dfac4ae3 100644
+--- a/net/netrom/af_netrom.c
++++ b/net/netrom/af_netrom.c
+@@ -451,8 +451,7 @@ static int nr_create(struct net *net, struct socket *sock, int protocol,
+ 		msecs_to_jiffies(sysctl_netrom_transport_timeout);
+ 	nr->t2     =
+ 		msecs_to_jiffies(sysctl_netrom_transport_acknowledge_delay);
+-	nr->n2     =
+-		msecs_to_jiffies(sysctl_netrom_transport_maximum_tries);
++	nr->n2     = sysctl_netrom_transport_maximum_tries;
+ 	nr->t4     =
+ 		msecs_to_jiffies(sysctl_netrom_transport_busy_delay);
+ 	nr->idle   =

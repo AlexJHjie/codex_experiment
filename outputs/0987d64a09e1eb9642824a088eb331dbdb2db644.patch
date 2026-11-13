@@ -1,0 +1,12 @@
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index d175b7006..51751b7ad 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -11995,7 +11995,6 @@ static int check_map_prog_compatibility(struct bpf_verifier_env *env,
+ 			verbose(env, "trace type programs can only use preallocated hash map\n");
+ 			return -EINVAL;
+ 		}
+-		WARN_ONCE(1, "trace type BPF program uses run-time allocation\n");
+ 		verbose(env, "trace type programs with run-time allocated hash maps are unsafe. Switch to preallocated hash maps.\n");
+ 	}
+ 

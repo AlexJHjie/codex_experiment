@@ -1,0 +1,16 @@
+{
+  "case_id": "0084fd109a7a10011e183a357715c91cff2cacb0",
+  "prepared_at_utc": "2026-10-21T08:31:16.986189+00:00",
+  "history": {
+    "fault_commit": "cf76c364a1e1e5224af80edf70a1e3023e1fcf8c",
+    "allowed_object_count": 6365024,
+    "allowed_objects_sha256": "66f1be943106d5f6376c78b8c31cee21fced52e9373289493c2a4a72026b0aba"
+  },
+  "preparation_elapsed_seconds": 461.296,
+  "input_hashes": {
+    "metadata.json": "7ddc38082ed82c023977e7fb973027a5c7381dffc67ab9cb53797d07818730b4",
+    "oracle.json": "b4b029615d68fb5367e6831ce07da9855110516dca23691475781cf7744bffdd",
+    "crash.report": "8aa368c9817e84ef42f870cc8401991e2811514648278c1ef56f5462bce80bef",
+    "repro.syz": "246dc2636dfab673b51951d14b733e2ca8e72572c74cbeb441f3a6510b84e282"
+  }
+}

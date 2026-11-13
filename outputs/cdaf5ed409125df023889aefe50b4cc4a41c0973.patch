@@ -1,0 +1,26 @@
+diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
+index 20b953871..bca304b15 100644
+--- a/fs/ntfs3/inode.c
++++ b/fs/ntfs3/inode.c
+@@ -1631,10 +1631,10 @@ struct inode *ntfs_create_inode(struct user_namespace *mnt_userns,
+ 	}
+ 
+ 	/*
+-	 * Call 'd_instantiate' after inode->i_op is set
++	 * Call 'd_instantiate_new' after inode->i_op is set
+ 	 * but before finish_open.
+ 	 */
+-	d_instantiate(dentry, inode);
++	d_instantiate_new(dentry, inode);
+ 
+ 	ntfs_save_wsl_perm(inode);
+ 	mark_inode_dirty(dir);
+@@ -1678,8 +1678,6 @@ struct inode *ntfs_create_inode(struct user_namespace *mnt_userns,
+ 		return ERR_PTR(err);
+ 	}
+ 
+-	unlock_new_inode(inode);
+-
+ 	return inode;
+ }
+ 

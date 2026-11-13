@@ -1,0 +1,24 @@
+diff --git a/include/linux/userfaultfd_k.h b/include/linux/userfaultfd_k.h
+index e1b8a915e..1ab2fe289 100644
+--- a/include/linux/userfaultfd_k.h
++++ b/include/linux/userfaultfd_k.h
+@@ -146,9 +146,6 @@ static inline bool userfaultfd_armed(struct vm_area_struct *vma)
+ static inline bool vma_can_userfault(struct vm_area_struct *vma,
+ 				     unsigned long vm_flags)
+ {
+-	if (vm_flags & VM_UFFD_MINOR)
+-		return is_vm_hugetlb_page(vma) || vma_is_shmem(vma);
+-
+ #ifndef CONFIG_PTE_MARKER_UFFD_WP
+ 	/*
+ 	 * If user requested uffd-wp but not enabled pte markers for
+@@ -158,6 +155,9 @@ static inline bool vma_can_userfault(struct vm_area_struct *vma,
+ 	if ((vm_flags & VM_UFFD_WP) && !vma_is_anonymous(vma))
+ 		return false;
+ #endif
++	if (vm_flags & VM_UFFD_MINOR)
++		return is_vm_hugetlb_page(vma) || vma_is_shmem(vma);
++
+ 	return vma_is_anonymous(vma) || is_vm_hugetlb_page(vma) ||
+ 	    vma_is_shmem(vma);
+ }

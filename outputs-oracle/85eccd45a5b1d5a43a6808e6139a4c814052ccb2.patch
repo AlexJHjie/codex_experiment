@@ -1,0 +1,13 @@
+diff --git a/crypto/af_alg.c b/crypto/af_alg.c
+index d11db80d2..9d5e9c0a4 100644
+--- a/crypto/af_alg.c
++++ b/crypto/af_alg.c
+@@ -163,7 +163,7 @@ static int alg_bind(struct socket *sock, struct sockaddr *uaddr, int addr_len)
+ 		return -EINVAL;
+ 
+ 	sa->salg_type[sizeof(sa->salg_type) - 1] = 0;
+-	sa->salg_name[sizeof(sa->salg_name) + addr_len - sizeof(*sa) - 1] = 0;
++	((char *)sa)[addr_len - 1] = 0;
+ 
+ 	type = alg_get_type(sa->salg_type);
+ 	if (PTR_ERR(type) == -ENOENT) {

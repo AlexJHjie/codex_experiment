@@ -1,0 +1,35 @@
+diff --git a/net/ipv6/sit.c b/net/ipv6/sit.c
+index 063560e2c..ecb7297a5 100644
+--- a/net/ipv6/sit.c
++++ b/net/ipv6/sit.c
+@@ -1099,9 +1099,12 @@ static void ipip6_tunnel_bind_dev(struct net_device *dev)
+ 	struct ip_tunnel *tunnel;
+ 	const struct iphdr *iph;
+ 	struct flowi4 fl4;
++	int t_hlen;
++	int hlen = LL_MAX_HEADER;
+ 
+ 	tunnel = netdev_priv(dev);
+ 	iph = &tunnel->parms.iph;
++	t_hlen = tunnel->hlen + sizeof(struct iphdr);
+ 
+ 	if (iph->daddr) {
+ 		struct rtable *rt = ip_route_output_ports(tunnel->net, &fl4,
+@@ -1123,14 +1126,16 @@ static void ipip6_tunnel_bind_dev(struct net_device *dev)
+ 		tdev = __dev_get_by_index(tunnel->net, tunnel->parms.link);
+ 
+ 	if (tdev && !netif_is_l3_master(tdev)) {
+-		int t_hlen = tunnel->hlen + sizeof(struct iphdr);
+ 		int mtu;
+ 
++		hlen = tdev->hard_header_len + tdev->needed_headroom;
+ 		mtu = tdev->mtu - t_hlen;
+ 		if (mtu < IPV6_MIN_MTU)
+ 			mtu = IPV6_MIN_MTU;
+ 		WRITE_ONCE(dev->mtu, mtu);
+ 	}
++
++	dev->needed_headroom = t_hlen + hlen;
+ }
+ 
+ static void ipip6_tunnel_update(struct ip_tunnel *t, struct ip_tunnel_parm *p,

@@ -1,0 +1,25 @@
+diff --git a/drivers/usb/gadget/legacy/raw_gadget.c b/drivers/usb/gadget/legacy/raw_gadget.c
+index e01e366d8..d0dc53895 100644
+--- a/drivers/usb/gadget/legacy/raw_gadget.c
++++ b/drivers/usb/gadget/legacy/raw_gadget.c
+@@ -530,6 +530,7 @@ static int raw_ioctl_run(struct raw_dev *dev, unsigned long value)
+ 
+ static int raw_ioctl_event_fetch(struct raw_dev *dev, unsigned long value)
+ {
++	int ret = 0;
+ 	struct usb_raw_event arg;
+ 	unsigned long flags;
+ 	struct usb_raw_event *event;
+@@ -565,9 +566,10 @@ static int raw_ioctl_event_fetch(struct raw_dev *dev, unsigned long value)
+ 	}
+ 	length = min(arg.length, event->length);
+ 	if (copy_to_user((void __user *)value, event, sizeof(*event) + length))
+-		return -EFAULT;
++		ret = -EFAULT;
++	kfree(event);
+ 
+-	return 0;
++	return ret;
+ }
+ 
+ static void *raw_alloc_io_data(struct usb_raw_ep_io *io, void __user *ptr,

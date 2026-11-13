@@ -1,0 +1,58 @@
+diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
+index 307ee1174..fe2296605 100644
+--- a/net/can/j1939/transport.c
++++ b/net/can/j1939/transport.c
+@@ -1117,7 +1117,10 @@ static void __j1939_session_cancel(struct j1939_session *session,
+ 				   !session->transmission,
+ 				   err, session->skcb.addr.pgn);
+ 	}
++}
+ 
++static void j1939_session_cancel_notify(struct j1939_session *session)
++{
+ 	if (session->sk)
+ 		j1939_sk_send_loop_abort(session->sk, session->err);
+ 	else
+@@ -1127,15 +1130,21 @@ static void __j1939_session_cancel(struct j1939_session *session,
+ static void j1939_session_cancel(struct j1939_session *session,
+ 				 enum j1939_xtp_abort err)
+ {
++	bool cancelled = false;
++
+ 	j1939_session_list_lock(session->priv);
+ 
+ 	if (session->state >= J1939_SESSION_ACTIVE &&
+ 	    session->state < J1939_SESSION_WAITING_ABORT) {
+ 		j1939_tp_set_rxtimeout(session, J1939_XTP_ABORT_TIMEOUT_MS);
+ 		__j1939_session_cancel(session, err);
++		cancelled = true;
+ 	}
+ 
+ 	j1939_session_list_unlock(session->priv);
++
++	if (cancelled)
++		j1939_session_cancel_notify(session);
+ }
+ 
+ static enum hrtimer_restart j1939_tp_txtimer(struct hrtimer *hrtimer)
+@@ -1220,6 +1229,7 @@ static enum hrtimer_restart j1939_tp_rxtimer(struct hrtimer *hrtimer)
+ 						     struct j1939_session,
+ 						     rxtimer);
+ 	struct j1939_priv *priv = session->priv;
++	bool cancelled = false;
+ 
+ 	if (session->state == J1939_SESSION_WAITING_ABORT) {
+ 		netdev_alert(priv->ndev, "%s: 0x%p: abort rx timeout. Force session deactivation\n",
+@@ -1247,8 +1257,12 @@ static enum hrtimer_restart j1939_tp_rxtimer(struct hrtimer *hrtimer)
+ 				      ms_to_ktime(J1939_XTP_ABORT_TIMEOUT_MS),
+ 				      HRTIMER_MODE_REL_SOFT);
+ 			__j1939_session_cancel(session, J1939_XTP_ABORT_TIMEOUT);
++			cancelled = true;
+ 		}
+ 		j1939_session_list_unlock(session->priv);
++
++		if (cancelled)
++			j1939_session_cancel_notify(session);
+ 	}
+ 
+ 	j1939_session_put(session);

@@ -1,0 +1,20 @@
+diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+index 69e278b46..f8f1793b8 100644
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -2039,6 +2039,15 @@ alloc_pages_vma(gfp_t gfp, int order, struct vm_area_struct *vma,
+ 		goto out;
+ 	}
+ 
++	/*
++	 * A bind policy may allow several nodes, so it cannot be combined
++	 * with the request to allocate exclusively from the preferred node.
++	 * In particular, transparent huge page allocations use
++	 * __GFP_THISNODE as a locality hint.
++	 */
++	if (unlikely(pol->mode == MPOL_BIND))
++		gfp &= ~__GFP_THISNODE;
++
+ 	nmask = policy_nodemask(gfp, pol);
+ 	preferred_nid = policy_node(gfp, pol, node);
+ 	page = __alloc_pages_nodemask(gfp, order, preferred_nid, nmask);

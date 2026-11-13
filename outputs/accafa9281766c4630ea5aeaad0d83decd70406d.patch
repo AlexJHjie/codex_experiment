@@ -1,0 +1,26 @@
+diff --git a/fs/nilfs2/segment.c b/fs/nilfs2/segment.c
+index c2553024b..65885f3f3 100644
+--- a/fs/nilfs2/segment.c
++++ b/fs/nilfs2/segment.c
+@@ -2838,10 +2838,14 @@ int nilfs_attach_log_writer(struct super_block *sb, struct nilfs_root *root)
+ void nilfs_detach_log_writer(struct super_block *sb)
+ {
+ 	struct the_nilfs *nilfs = sb->s_fs_info;
++	struct nilfs_root *root = NULL;
+ 	LIST_HEAD(garbage_list);
+ 
+ 	down_write(&nilfs->ns_segctor_sem);
+ 	if (nilfs->ns_writer) {
++		/* Keep the root alive until the dirty files are disposed. */
++		root = nilfs->ns_writer->sc_root;
++		nilfs_get_root(root);
+ 		nilfs_segctor_destroy(nilfs->ns_writer);
+ 		nilfs->ns_writer = NULL;
+ 	}
+@@ -2857,4 +2861,6 @@ void nilfs_detach_log_writer(struct super_block *sb)
+ 	up_write(&nilfs->ns_segctor_sem);
+ 
+ 	nilfs_dispose_list(nilfs, &garbage_list, 1);
++	if (root)
++		nilfs_put_root(root);
+ }

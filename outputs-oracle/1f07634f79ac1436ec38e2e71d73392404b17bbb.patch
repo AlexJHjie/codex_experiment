@@ -1,0 +1,21 @@
+diff --git a/fs/ext4/mmp.c b/fs/ext4/mmp.c
+index 4022bc713..a0d927559 100644
+--- a/fs/ext4/mmp.c
++++ b/fs/ext4/mmp.c
+@@ -47,14 +47,14 @@ static int write_mmp_block(struct super_block *sb, struct buffer_head *bh)
+ 	 * We protect against freezing so that we don't create dirty buffers
+ 	 * on frozen filesystem.
+ 	 */
+-	sb_start_write(sb);
++	sb_start_intwrite(sb);
+ 	ext4_mmp_csum_set(sb, mmp);
+ 	lock_buffer(bh);
+ 	bh->b_end_io = end_buffer_write_sync;
+ 	get_bh(bh);
+ 	submit_bh(REQ_OP_WRITE | REQ_SYNC | REQ_META | REQ_PRIO, bh);
+ 	wait_on_buffer(bh);
+-	sb_end_write(sb);
++	sb_end_intwrite(sb);
+ 	if (unlikely(!buffer_uptodate(bh)))
+ 		return -EIO;
+ 

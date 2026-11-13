@@ -1,0 +1,27 @@
+diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
+index d5daaf41e..f92b51a3c 100644
+--- a/fs/ext4/namei.c
++++ b/fs/ext4/namei.c
+@@ -3787,6 +3787,9 @@ static int ext4_rename(struct user_namespace *mnt_userns, struct inode *old_dir,
+ 	if (retval)
+ 		return retval;
+ 	retval = dquot_initialize(new.dir);
++	if (retval)
++		return retval;
++	retval = dquot_initialize(old.inode);
+ 	if (retval)
+ 		return retval;
+ 
+@@ -4028,6 +4031,12 @@ static int ext4_cross_rename(struct inode *old_dir, struct dentry *old_dentry,
+ 	if (retval)
+ 		return retval;
+ 	retval = dquot_initialize(new.dir);
++	if (retval)
++		return retval;
++	retval = dquot_initialize(old.inode);
++	if (retval)
++		return retval;
++	retval = dquot_initialize(new.inode);
+ 	if (retval)
+ 		return retval;
+ 

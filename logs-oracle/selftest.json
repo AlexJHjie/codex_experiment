@@ -1,0 +1,23 @@
+{
+  "external_api_calls": 0,
+  "real_model_inference": false,
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "history": {
+    "fault_commit": "dd82e4cc81eedd6ab657f2a8d9843c0776b9deaa",
+    "allowed_object_count": 6,
+    "allowed_objects_sha256": "9356ea2f83addd49b822935cd3d92d5455d3818d8ab983b55f9cfbc589e36264"
+  },
+  "future_commit_absent": true,
+  "ancestor_commit_available": true,
+  "terminal_tool": "exec",
+  "codex_exit_code": 0,
+  "api_tool_policy_rejections": 0,
+  "local_scripted_requests": 3,
+  "escalation_denied": true,
+  "tool_catalog_verified": true,
+  "native_cli_edited_source": true,
+  "sandbox_command_succeeded": true,
+  "passed": true,
+  "process_tree_stopped": true
+}

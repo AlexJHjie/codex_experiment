@@ -1,0 +1,18 @@
+diff --git a/net/qrtr/qrtr.c b/net/qrtr/qrtr.c
+index b34358282..0b60ab1dd 100644
+--- a/net/qrtr/qrtr.c
++++ b/net/qrtr/qrtr.c
+@@ -849,7 +849,12 @@ static int qrtr_local_enqueue(struct qrtr_node *node, struct sk_buff *skb,
+ 	struct qrtr_cb *cb;
+ 
+ 	ipc = qrtr_port_lookup(to->sq_port);
+-	if (!ipc || &ipc->sk == skb->sk) { /* do not send to self */
++	if (!ipc) {
++		kfree_skb(skb);
++		return -ENODEV;
++	}
++	if (&ipc->sk == skb->sk) { /* do not send to self */
++		qrtr_port_put(ipc);
+ 		kfree_skb(skb);
+ 		return -ENODEV;
+ 	}

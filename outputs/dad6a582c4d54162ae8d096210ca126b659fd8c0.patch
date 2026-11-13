@@ -1,0 +1,31 @@
+diff --git a/fs/hfs/catalog.c b/fs/hfs/catalog.c
+index d365bf0b8..83e77851c 100644
+--- a/fs/hfs/catalog.c
++++ b/fs/hfs/catalog.c
+@@ -171,6 +171,8 @@ int hfs_cat_create(u32 cnid, struct inode *dir, const struct qstr *str, struct i
+ int hfs_cat_keycmp(const btree_key *key1, const btree_key *key2)
+ {
+ 	__be32 k1p, k2p;
++	unsigned int len1, len2;
++	int res;
+ 
+ 	k1p = key1->cat.ParID;
+ 	k2p = key2->cat.ParID;
+@@ -178,8 +180,15 @@ int hfs_cat_keycmp(const btree_key *key1, const btree_key *key2)
+ 	if (k1p != k2p)
+ 		return be32_to_cpu(k1p) < be32_to_cpu(k2p) ? -1 : 1;
+ 
+-	return hfs_strcmp(key1->cat.CName.name, key1->cat.CName.len,
+-			  key2->cat.CName.name, key2->cat.CName.len);
++	len1 = min_t(unsigned int, key1->cat.CName.len, HFS_NAMELEN);
++	len2 = min_t(unsigned int, key2->cat.CName.len, HFS_NAMELEN);
++	res = hfs_strcmp(key1->cat.CName.name, len1,
++			 key2->cat.CName.name, len2);
++	if (res)
++		return res;
++
++	/* Keep malformed overlong keys distinct from valid names. */
++	return (int)key1->cat.CName.len - (int)key2->cat.CName.len;
+ }
+ 
+ /* Try to get a catalog entry for given catalog id */

@@ -1,0 +1,40 @@
+diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
+index b7b039bd9..d1d2e5cf3 100644
+--- a/net/xdp/xsk.c
++++ b/net/xdp/xsk.c
+@@ -636,6 +636,15 @@ static bool xsk_validate_queues(struct xdp_sock *xs)
+ 	return xs->fq_tmp && xs->cq_tmp;
+ }
+ 
++static void xsk_destroy_pool(struct xdp_sock *xs)
++{
++	/* Preserve the queues for a later bind attempt. */
++	xs->fq_tmp = xs->pool->fq;
++	xs->cq_tmp = xs->pool->cq;
++	xp_destroy(xs->pool);
++	xs->pool = NULL;
++}
++
+ static int xsk_bind(struct socket *sock, struct sockaddr *addr, int addr_len)
+ {
+ 	struct sockaddr_xdp *sxdp = (struct sockaddr_xdp *)addr;
+@@ -720,8 +729,7 @@ static int xsk_bind(struct socket *sock, struct sockaddr *addr, int addr_len)
+ 			err = xp_assign_dev_shared(xs->pool, umem_xs->umem,
+ 						   dev, qid);
+ 			if (err) {
+-				xp_destroy(xs->pool);
+-				xs->pool = NULL;
++				xsk_destroy_pool(xs);
+ 				sockfd_put(sock);
+ 				goto out_unlock;
+ 			}
+@@ -754,8 +762,7 @@ static int xsk_bind(struct socket *sock, struct sockaddr *addr, int addr_len)
+ 
+ 		err = xp_assign_dev(xs->pool, dev, qid, flags);
+ 		if (err) {
+-			xp_destroy(xs->pool);
+-			xs->pool = NULL;
++			xsk_destroy_pool(xs);
+ 			goto out_unlock;
+ 		}
+ 	}

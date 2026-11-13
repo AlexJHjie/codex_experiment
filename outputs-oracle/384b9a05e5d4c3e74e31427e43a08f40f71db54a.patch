@@ -1,0 +1,49 @@
+diff --git a/fs/super.c b/fs/super.c
+index 692654c2a..965918bbf 100644
+--- a/fs/super.c
++++ b/fs/super.c
+@@ -451,6 +451,16 @@ void deactivate_locked_super(struct super_block *s)
+ 	struct file_system_type *fs = s->s_type;
+ 	if (atomic_dec_and_test(&s->s_active)) {
+ 		unregister_shrinker(&s->s_shrink);
++
++		/*
++		 * Remove it from @fs_supers before calling ->kill_sb() so that
++		 * no new sget{_fc}() lookup can race with filesystem-specific
++		 * teardown of fields used by its test callback.
++		 */
++		spin_lock(&sb_lock);
++		hlist_del_init(&s->s_instances);
++		spin_unlock(&sb_lock);
++
+ 		fs->kill_sb(s);
+ 
+ 		/*
+@@ -461,17 +471,6 @@ void deactivate_locked_super(struct super_block *s)
+ 		list_lru_destroy(&s->s_dentry_lru);
+ 		list_lru_destroy(&s->s_inode_lru);
+ 
+-		/*
+-		 * Remove it from @fs_supers so it isn't found by new
+-		 * sget{_fc}() walkers anymore. Any concurrent mounter still
+-		 * managing to grab a temporary reference is guaranteed to
+-		 * already see SB_DYING and will wait until we notify them about
+-		 * SB_DEAD.
+-		 */
+-		spin_lock(&sb_lock);
+-		hlist_del_init(&s->s_instances);
+-		spin_unlock(&sb_lock);
+-
+ 		/*
+ 		 * Let concurrent mounts know that this thing is really dead.
+ 		 * We don't need @sb->s_umount here as every concurrent caller
+@@ -706,9 +705,6 @@ void generic_shutdown_super(struct super_block *sb)
+ 	 * superblock before we removed it from @fs_supers that the superblock
+ 	 * is dying. Every walker of @fs_supers outside of sget{_fc}() will now
+ 	 * discard this superblock and treat it as dead.
+-	 *
+-	 * We leave the superblock on @fs_supers so it can be found by
+-	 * sget{_fc}() until we passed sb->kill_sb().
+ 	 */
+ 	super_wake(sb, SB_DYING);
+ 	super_unlock_excl(sb);

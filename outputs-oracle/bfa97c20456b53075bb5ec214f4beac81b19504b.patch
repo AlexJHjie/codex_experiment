@@ -1,0 +1,42 @@
+diff --git a/include/net/nfc/nci_core.h b/include/net/nfc/nci_core.h
+index 43c9c5d2b..33979017b 100644
+--- a/include/net/nfc/nci_core.h
++++ b/include/net/nfc/nci_core.h
+@@ -298,6 +298,7 @@ int nci_nfcc_loopback(struct nci_dev *ndev, void *data, size_t data_len,
+ 		      struct sk_buff **resp);
+ 
+ struct nci_hci_dev *nci_hci_allocate(struct nci_dev *ndev);
++void nci_hci_deallocate(struct nci_dev *ndev);
+ int nci_hci_send_event(struct nci_dev *ndev, u8 gate, u8 event,
+ 		       const u8 *param, size_t param_len);
+ int nci_hci_send_cmd(struct nci_dev *ndev, u8 gate,
+diff --git a/net/nfc/nci/core.c b/net/nfc/nci/core.c
+index e64727e1a..00d70a306 100644
+--- a/net/nfc/nci/core.c
++++ b/net/nfc/nci/core.c
+@@ -1190,6 +1190,7 @@ EXPORT_SYMBOL(nci_allocate_device);
+  */
+ void nci_free_device(struct nci_dev *ndev)
+ {
++	nci_hci_deallocate(ndev);
+ 	nfc_free_device(ndev->nfc_dev);
+ 	kfree(ndev);
+ }
+diff --git a/net/nfc/nci/hci.c b/net/nfc/nci/hci.c
+index 6b275a387..8790ff153 100644
+--- a/net/nfc/nci/hci.c
++++ b/net/nfc/nci/hci.c
+@@ -792,3 +792,13 @@ struct nci_hci_dev *nci_hci_allocate(struct nci_dev *ndev)
+ 
+ 	return hdev;
+ }
++
++void nci_hci_deallocate(struct nci_dev *ndev)
++{
++	struct nci_hci_dev *hdev = ndev->hci_dev;
++
++	cancel_work_sync(&hdev->msg_rx_work);
++	skb_queue_purge(&hdev->rx_hcp_frags);
++	skb_queue_purge(&hdev->msg_rx_queue);
++	kfree(hdev);
++}

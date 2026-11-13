@@ -1,0 +1,50 @@
+diff --git a/drivers/video/fbdev/core/fbcon.c b/drivers/video/fbdev/core/fbcon.c
+index cf9ac4da0..bdd6d915a 100644
+--- a/drivers/video/fbdev/core/fbcon.c
++++ b/drivers/video/fbdev/core/fbcon.c
+@@ -2401,12 +2401,13 @@ static int fbcon_do_set_font(struct vc_data *vc, int w, int h, int charcount,
+ 	struct fb_info *info = fbcon_info_from_console(vc->vc_num);
+ 	struct fbcon_ops *ops = info->fbcon_par;
+ 	struct fbcon_display *p = &fb_display[vc->vc_num];
++	struct console_font old_font = vc->vc_font;
++	bool old_userfont = p->userfont;
++	bool old_hi_font = !!vc->vc_hi_font_mask;
+ 	int resize;
+-	char *old_data = NULL;
++	int err;
+ 
+ 	resize = (w != vc->vc_font.width) || (h != vc->vc_font.height);
+-	if (p->userfont)
+-		old_data = vc->vc_font.data;
+ 	vc->vc_font.data = (void *)(p->fontdata = data);
+ 	if ((p->userfont = userfont))
+ 		REFCOUNT(data)++;
+@@ -2425,15 +2426,25 @@ static int fbcon_do_set_font(struct vc_data *vc, int w, int h, int charcount,
+ 		rows = FBCON_SWAP(ops->rotate, info->var.yres, info->var.xres);
+ 		cols /= w;
+ 		rows /= h;
+-		vc_resize(vc, cols, rows);
++		err = vc_resize(vc, cols, rows);
++		if (err) {
++			if (!!vc->vc_hi_font_mask != old_hi_font)
++				set_vc_hi_font(vc, old_hi_font);
++			vc->vc_font = old_font;
++			p->fontdata = old_font.data;
++			p->userfont = old_userfont;
++			if (userfont && --REFCOUNT(data) == 0)
++				kfree(data - FONT_EXTRA_WORDS * sizeof(int));
++			return err;
++		}
+ 	} else if (con_is_visible(vc)
+ 		   && vc->vc_mode == KD_TEXT) {
+ 		fbcon_clear_margins(vc, 0);
+ 		update_screen(vc);
+ 	}
+ 
+-	if (old_data && (--REFCOUNT(old_data) == 0))
+-		kfree(old_data - FONT_EXTRA_WORDS * sizeof(int));
++	if (old_userfont && (--REFCOUNT(old_font.data) == 0))
++		kfree(old_font.data - FONT_EXTRA_WORDS * sizeof(int));
+ 	return 0;
+ }
+ 

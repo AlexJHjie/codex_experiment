@@ -1,0 +1,21 @@
+diff --git a/net/ethtool/pse-pd.c b/net/ethtool/pse-pd.c
+index 5a471e115..a4ff1a907 100644
+--- a/net/ethtool/pse-pd.c
++++ b/net/ethtool/pse-pd.c
+@@ -57,6 +57,7 @@ static int pse_prepare_data(const struct ethnl_req_info *req_base,
+ 			       struct genl_info *info)
+ {
+ 	struct pse_reply_data *data = PSE_REPDATA(reply_base);
++	struct netlink_ext_ack *extack = info ? info->extack : NULL;
+ 	struct net_device *dev = reply_base->dev;
+ 	int ret;
+ 
+@@ -64,7 +65,7 @@ static int pse_prepare_data(const struct ethnl_req_info *req_base,
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	ret = pse_get_pse_attributes(dev, info->extack, data);
++	ret = pse_get_pse_attributes(dev, extack, data);
+ 
+ 	ethnl_ops_complete(dev);
+ 

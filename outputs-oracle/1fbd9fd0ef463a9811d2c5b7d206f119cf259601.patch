@@ -1,0 +1,14 @@
+diff --git a/net/smc/smc_sysctl.c b/net/smc/smc_sysctl.c
+index bae19419e..b8fa58080 100644
+--- a/net/smc/smc_sysctl.c
++++ b/net/smc/smc_sysctl.c
+@@ -61,5 +61,9 @@ int __net_init smc_sysctl_net_init(struct net *net)
+ 
+ void __net_exit smc_sysctl_net_exit(struct net *net)
+ {
++	struct ctl_table *table = net->smc.smc_hdr->ctl_table_arg;
++
+ 	unregister_net_sysctl_table(net->smc.smc_hdr);
++	if (!net_eq(net, &init_net))
++		kfree(table);
+ }

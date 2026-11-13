@@ -1,0 +1,27 @@
+diff --git a/drivers/usb/class/usbtmc.c b/drivers/usb/class/usbtmc.c
+index 73f419adc..38459ec15 100644
+--- a/drivers/usb/class/usbtmc.c
++++ b/drivers/usb/class/usbtmc.c
+@@ -1917,6 +1917,7 @@ static int usbtmc_ioctl_request(struct usbtmc_device_data *data,
+ {
+ 	struct device *dev = &data->intf->dev;
+ 	struct usbtmc_ctrlrequest request;
++	unsigned int pipe;
+ 	u8 *buffer = NULL;
+ 	int rv;
+ 	unsigned long res;
+@@ -1944,8 +1945,13 @@ static int usbtmc_ioctl_request(struct usbtmc_device_data *data,
+ 		}
+ 	}
+ 
++	if (request.req.wLength && (request.req.bRequestType & USB_DIR_IN))
++		pipe = usb_rcvctrlpipe(data->usb_dev, 0);
++	else
++		pipe = usb_sndctrlpipe(data->usb_dev, 0);
++
+ 	rv = usb_control_msg(data->usb_dev,
+-			usb_rcvctrlpipe(data->usb_dev, 0),
++			pipe,
+ 			request.req.bRequest,
+ 			request.req.bRequestType,
+ 			request.req.wValue,

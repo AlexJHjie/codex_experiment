@@ -1,0 +1,22 @@
+diff --git a/net/qrtr/tun.c b/net/qrtr/tun.c
+index 15ce9b642..092059d2f 100644
+--- a/net/qrtr/tun.c
++++ b/net/qrtr/tun.c
+@@ -5,6 +5,7 @@
+ #include <linux/module.h>
+ #include <linux/poll.h>
+ #include <linux/skbuff.h>
++#include <linux/slab.h>
+ #include <linux/uaccess.h>
+ 
+ #include "qrtr.h"
+@@ -80,6 +81,9 @@ static ssize_t qrtr_tun_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 	ssize_t ret;
+ 	void *kbuf;
+ 
++	if (len > KMALLOC_MAX_SIZE)
++		return -ENOMEM;
++
+ 	kbuf = kzalloc(len, GFP_KERNEL);
+ 	if (!kbuf)
+ 		return -ENOMEM;

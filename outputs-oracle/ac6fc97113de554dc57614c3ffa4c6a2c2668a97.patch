@@ -1,0 +1,13 @@
+diff --git a/drivers/hid/hid-core.c b/drivers/hid/hid-core.c
+index 9c1d31f63..8107eeb17 100644
+--- a/drivers/hid/hid-core.c
++++ b/drivers/hid/hid-core.c
+@@ -1314,6 +1314,8 @@ static s32 snto32(__u32 value, unsigned n)
+ {
+ 	if (!value || !n)
+ 		return 0;
++	if (n > 32)
++		n = 32;
+ 
+ 	switch (n) {
+ 	case 8:  return ((__s8)value);

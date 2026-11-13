@@ -21,9 +21,8 @@ from .isolation import codex_path, exec_command, verify
 
 PROMPT = '''Repair this Linux kernel failure. This is a single, independent case.
 
-Read /input/metadata.json, /input/crash.report, /input/repro.syz and
-/input/oracle.json. Work in /workspace/source. The file Oracle is a localization
-hint, not a restriction on which source files may be examined or modified.
+Read /input/metadata.json, /input/crash.report and /input/repro.syz.
+Work in /workspace/source.
 
 The repository contains one synthetic baseline commit whose tree exactly matches
 the fault source snapshot. The original fault commit, its ancestors, and all later
@@ -43,6 +42,17 @@ commands. The external controller enforces the deadline and exports the actual
 source diff. Finish when the candidate is ready; final text need only say done.
 The experiment's repair output is solely the patch exported by the controller.
 '''
+
+
+def build_prompt(oracle_enabled=False):
+    if not oracle_enabled:
+        return PROMPT
+    return PROMPT.replace(
+        'Read /input/metadata.json, /input/crash.report and /input/repro.syz.\n'
+        'Work in /workspace/source.',
+        'Read /input/metadata.json, /input/crash.report, /input/repro.syz and\n'
+        '/input/oracle.json. Work in /workspace/source. The file Oracle is a localization\n'
+        'hint, not a restriction on which source files may be examined or modified.')
 
 
 def timestamp():
@@ -78,15 +88,17 @@ def cleanup_case_source(run):
     return 'already_absent'
 
 
-def prepare_case(case):
+def prepare_case(case, *, oracle_enabled=False):
     preparation_start = time.monotonic()
     entry = case_entry(case)
     if not entry['ready']:
         raise ValueError('offline inputs missing: '+', '.join(entry['missing_artifacts']))
     meta = ROOT/'data/metadata'/f'{case}.json'
     oracle = ROOT/'data/oracles'/f'{case}.json'
-    if sha(meta) != entry['metadata_sha256'] or sha(oracle) != entry['oracle_sha256']:
-        raise ValueError('metadata/Oracle integrity mismatch')
+    if sha(meta) != entry['metadata_sha256']:
+        raise ValueError('metadata integrity mismatch')
+    if oracle_enabled and sha(oracle) != entry['oracle_sha256']:
+        raise ValueError('Oracle integrity mismatch')
     artifacts = ROOT/'data/artifacts'/case
     for name, digest in entry['artifact_sha256'].items():
         if sha(artifacts/name) != digest:
@@ -99,7 +111,8 @@ def prepare_case(case):
         inputs = run/'input'
         inputs.mkdir()
         shutil.copyfile(meta, inputs/'metadata.json')
-        shutil.copyfile(oracle, inputs/'oracle.json')
+        if oracle_enabled:
+            shutil.copyfile(oracle, inputs/'oracle.json')
         for name in ('crash.report', 'repro.syz'):
             shutil.copyfile(artifacts/name, inputs/name)
         print(case+': exporting fault source snapshot locally', file=sys.stderr)
@@ -108,6 +121,7 @@ def prepare_case(case):
         print(case+': checking isolation', file=sys.stderr)
         verify(run/'source', inputs, run/'codex-state', run/'isolation.json')
         dump(run/'prepared.json', {'case_id': case, 'prepared_at_utc': timestamp(),
+                                   'oracle_enabled': oracle_enabled,
                                    'history': history,
                                    'preparation_elapsed_seconds': round(time.monotonic()-preparation_start, 3),
                                    'input_hashes': {
@@ -182,8 +196,24 @@ def collect_patch(source, fault_commit):
     return patch
 
 
-def start_attempt(case, env_file):
+def validate_prepared_inputs(run, prepared, *, oracle_enabled):
+    # Preparations made before the switch was introduced always included Oracle.
+    if prepared.get('oracle_enabled', True) != oracle_enabled:
+        raise ValueError('prepared Oracle mode differs from --oracle; use the original mode or archive this run')
+    expected = {'metadata.json', 'crash.report', 'repro.syz'}
+    if oracle_enabled:
+        expected.add('oracle.json')
+    if (set(prepared['input_hashes']) != expected
+            or {p.name for p in (run/'input').iterdir()} != expected):
+        raise ValueError('prepared input files differ from the selected Oracle mode')
+    for name, digest in prepared['input_hashes'].items():
+        if sha(run/'input'/name) != digest:
+            raise ValueError('prepared input changed')
+
+
+def start_attempt(case, *, oracle_enabled=False):
     case_entry(case)  # Validate before constructing or reading a case path.
+    env_file = ROOT/'.env'
     key, url = get_credentials(env_file)
     selection = get_model_settings(env_file)
     cfg = json.loads((ROOT/'config.json').read_text())
@@ -199,25 +229,28 @@ def start_attempt(case, env_file):
     if (run/'attempt.started').exists():
         raise ValueError('case already attempted; refusing to rerun')
     if not run.exists():
-        run = prepare_case(case)
+        run = prepare_case(case, oracle_enabled=oracle_enabled)
         preparation_elapsed = time.monotonic()-total_start
     prepared = json.loads((run/'prepared.json').read_text())
     preparation_elapsed = prepared.get('preparation_elapsed_seconds', preparation_elapsed)
     if prepared['case_id'] != case:
         raise ValueError('prepared case mismatch')
-    for name, digest in prepared['input_hashes'].items():
-        if sha(run/'input'/name) != digest:
-            raise ValueError('prepared input changed')
+    validate_prepared_inputs(run, prepared, oracle_enabled=oracle_enabled)
     if git(run/'source', 'status', '--porcelain', stdout=subprocess.PIPE).stdout:
         raise ValueError('source is not the pristine prepared fault tree')
     verify(run/'source', run/'input', run/'codex-state', run/'isolation.json', **selection)
+    cli = codex_path()
+    cli_sha256 = sha(cli)
     marker = run/'attempt.started'
     with marker.open('x') as f:
         f.write(timestamp()+'\n')
     metrics = {'case_id': case, 'run_id': str(uuid.uuid4()), 'attempt': 1,
+               'oracle_enabled': oracle_enabled,
                'model': selection['model'], 'reasoning_effort': selection['reasoning_effort'],
-               'harness': 'native-codex-cli', 'codex_version': subprocess.check_output(
-                   [str(codex_path()), '--version'], text=True).strip(),
+               'harness': 'native-codex-cli', 'codex_path': str(cli),
+               'codex_sha256': cli_sha256,
+               'codex_version': subprocess.check_output(
+                   [str(cli), '--version'], text=True).strip(),
                'started_at_utc': timestamp(), 'timeout_seconds': 1200,
                'preparation_elapsed_seconds': round(preparation_elapsed, 3),
                'compile': False, 'replay': False, 'validation': 'not_run',
@@ -228,7 +261,7 @@ def start_attempt(case, env_file):
     try:
         with Broker(key, url, run/'requests.jsonl', **selection) as broker:
             command = exec_command(run/'source', run/'input', run/'codex-state', broker.port, **selection)
-            (run/'prompt.txt').write_text(PROMPT)
+            (run/'prompt.txt').write_text(build_prompt(oracle_enabled))
             with (run/'prompt.txt').open() as prompt, (run/'events.jsonl').open('wb') as out, (run/'codex.stderr').open('wb') as err:
                 repair_start = time.monotonic()
                 metrics['repair_started_at_utc'] = timestamp()
@@ -320,9 +353,9 @@ def main():
     sub = parser.add_subparsers(dest='command', required=True)
     sub.add_parser('list')
     sub.add_parser('verify')
-    prep = sub.add_parser('prepare'); prep.add_argument('case')
     run = sub.add_parser('run'); run.add_argument('case')
-    run.add_argument('--env-file', type=Path, default=ROOT/'.env')
+    run.add_argument('--oracle', action='store_true',
+                     help='include the official patch file-location Oracle (default: omitted)')
     a = parser.parse_args()
     try:
         if a.command == 'list':
@@ -330,10 +363,8 @@ def main():
                 print(entry['case_id'], 'ready' if entry['ready'] else 'missing:'+','.join(entry['missing_artifacts']))
         elif a.command == 'verify':
             verify_runtime()
-        elif a.command == 'prepare':
-            print(prepare_case(a.case))
         else:
-            return start_attempt(a.case, a.env_file)
+            return start_attempt(a.case, oracle_enabled=a.oracle)
         return 0
     except Exception as exc:
         # Local input/isolation errors only. Never include remote API response bodies.

@@ -1,0 +1,22 @@
+diff --git a/fs/ext4/xattr.c b/fs/ext4/xattr.c
+index 7decaaf27..59c74c7ff 100644
+--- a/fs/ext4/xattr.c
++++ b/fs/ext4/xattr.c
+@@ -386,6 +386,17 @@ static int ext4_xattr_inode_iget(struct inode *parent, unsigned long ea_ino,
+ 	struct inode *inode;
+ 	int err;
+ 
++	/*
++	 * A parent inode cannot also be the inode holding its xattr value.
++	 * Avoid calling iget() on the inode currently being evicted since that
++	 * would wait forever for I_FREEING to be cleared.
++	 */
++	if (parent->i_ino == ea_ino) {
++		ext4_error(parent->i_sb,
++			   "EA inode %lu is the same as parent inode", ea_ino);
++		return -EFSCORRUPTED;
++	}
++
+ 	inode = ext4_iget(parent->i_sb, ea_ino, EXT4_IGET_NORMAL);
+ 	if (IS_ERR(inode)) {
+ 		err = PTR_ERR(inode);

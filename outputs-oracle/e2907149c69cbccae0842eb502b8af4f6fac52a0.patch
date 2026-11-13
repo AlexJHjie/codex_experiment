@@ -1,0 +1,179 @@
+diff --git a/fs/xfs/xfs_buf_item_recover.c b/fs/xfs/xfs_buf_item_recover.c
+index ffa941020..5ac2eb1bb 100644
+--- a/fs/xfs/xfs_buf_item_recover.c
++++ b/fs/xfs/xfs_buf_item_recover.c
+@@ -207,7 +207,7 @@ xlog_recover_buf_commit_pass1(
+  *	the first 32 bits of the buffer (most blocks),
+  *	inside a struct xfs_da_blkinfo at the start of the buffer.
+  */
+-static void
++static int
+ xlog_recover_validate_buf_type(
+ 	struct xfs_mount		*mp,
+ 	struct xfs_buf			*bp,
+@@ -218,6 +218,7 @@ xlog_recover_validate_buf_type(
+ 	uint32_t			magic32;
+ 	uint16_t			magic16;
+ 	uint16_t			magicda;
++	xfs_failaddr_t			fa;
+ 	char				*warnmsg = NULL;
+ 
+ 	/*
+@@ -229,7 +230,7 @@ xlog_recover_validate_buf_type(
+ 	 * just avoid the verification stage for non-crc filesystems
+ 	 */
+ 	if (!xfs_has_crc(mp))
+-		return;
++		return 0;
+ 
+ 	magic32 = be32_to_cpu(*(__be32 *)bp->b_addr);
+ 	magic16 = be16_to_cpu(*(__be16*)bp->b_addr);
+@@ -402,18 +403,34 @@ xlog_recover_validate_buf_type(
+ 	}
+ 
+ 	/*
+-	 * Nothing else to do in the case of a NULL current LSN as this means
+-	 * the buffer is more recent than the change in the log and will be
+-	 * skipped.
++	 * A newer object can legitimately have a different buffer type because
++	 * the block could have been reallocated since this log item was written.
+ 	 */
+-	if (current_lsn == NULLCOMMITLSN)
+-		return;
++	if (current_lsn == NULLCOMMITLSN && warnmsg)
++		return 0;
+ 
+ 	if (warnmsg) {
+ 		xfs_warn(mp, warnmsg);
+ 		ASSERT(0);
++		return -EFSCORRUPTED;
+ 	}
+ 
++	/*
++	 * Recovered buffers can be reused from the cache before delayed
++	 * writeback runs the write verifier.  Validate them now so that later
++	 * recovery work cannot consume corrupt metadata.
++	 */
++	if (bp->b_ops && bp->b_ops->verify_struct) {
++		fa = bp->b_ops->verify_struct(bp);
++		if (fa) {
++			xfs_verifier_error(bp, -EFSCORRUPTED, fa);
++			return -EFSCORRUPTED;
++		}
++	}
++
++	if (current_lsn == NULLCOMMITLSN)
++		return 0;
++
+ 	/*
+ 	 * We must update the metadata LSN of the buffer as it is written out to
+ 	 * ensure that older transactions never replay over this one and corrupt
+@@ -433,6 +450,8 @@ xlog_recover_validate_buf_type(
+ 		bip = bp->b_log_item;
+ 		bip->bli_item.li_lsn = current_lsn;
+ 	}
++
++	return 0;
+ }
+ 
+ /*
+@@ -441,7 +460,7 @@ xlog_recover_validate_buf_type(
+  * given buffer.  The bitmap in the buf log format structure indicates
+  * where to place the logged data.
+  */
+-STATIC void
++STATIC int
+ xlog_recover_do_reg_buffer(
+ 	struct xfs_mount		*mp,
+ 	struct xlog_recover_item	*item,
+@@ -523,7 +542,7 @@ xlog_recover_do_reg_buffer(
+ 	/* Shouldn't be any more regions */
+ 	ASSERT(i == item->ri_total);
+ 
+-	xlog_recover_validate_buf_type(mp, bp, buf_f, current_lsn);
++	return xlog_recover_validate_buf_type(mp, bp, buf_f, current_lsn);
+ }
+ 
+ /*
+@@ -532,26 +551,28 @@ xlog_recover_do_reg_buffer(
+  * (ie. USR or GRP), then just toss this buffer away; don't recover it.
+  * Else, treat it as a regular buffer and do recovery.
+  *
+- * Return false if the buffer was tossed and true if we recovered the buffer to
+- * indicate to the caller if the buffer needs writing.
++ * Set @dirty if the buffer was recovered and needs writing.
+  */
+-STATIC bool
++STATIC int
+ xlog_recover_do_dquot_buffer(
+ 	struct xfs_mount		*mp,
+ 	struct xlog			*log,
+ 	struct xlog_recover_item	*item,
+ 	struct xfs_buf			*bp,
+-	struct xfs_buf_log_format	*buf_f)
++	struct xfs_buf_log_format	*buf_f,
++	bool				*dirty)
+ {
+ 	uint			type;
++	int			error;
+ 
+ 	trace_xfs_log_recover_buf_dquot_buf(log, buf_f);
++	*dirty = false;
+ 
+ 	/*
+ 	 * Filesystems are required to send in quota flags at mount time.
+ 	 */
+ 	if (!mp->m_qflags)
+-		return false;
++		return 0;
+ 
+ 	type = 0;
+ 	if (buf_f->blf_flags & XFS_BLF_UDQUOT_BUF)
+@@ -564,10 +585,14 @@ xlog_recover_do_dquot_buffer(
+ 	 * This type of quotas was turned off, so ignore this buffer
+ 	 */
+ 	if (log->l_quotaoffs_flag & type)
+-		return false;
++		return 0;
+ 
+-	xlog_recover_do_reg_buffer(mp, item, bp, buf_f, NULLCOMMITLSN);
+-	return true;
++	error = xlog_recover_do_reg_buffer(mp, item, bp, buf_f,
++			NULLCOMMITLSN);
++	if (error)
++		return error;
++	*dirty = true;
++	return 0;
+ }
+ 
+ /*
+@@ -942,7 +967,8 @@ xlog_recover_buf_commit_pass2(
+ 	lsn = xlog_recover_get_buf_lsn(mp, bp, buf_f);
+ 	if (lsn && lsn != -1 && XFS_LSN_CMP(lsn, current_lsn) >= 0) {
+ 		trace_xfs_log_recover_buf_skip(log, buf_f);
+-		xlog_recover_validate_buf_type(mp, bp, buf_f, NULLCOMMITLSN);
++		error = xlog_recover_validate_buf_type(mp, bp, buf_f,
++				NULLCOMMITLSN);
+ 		goto out_release;
+ 	}
+ 
+@@ -954,11 +980,17 @@ xlog_recover_buf_commit_pass2(
+ 		  (XFS_BLF_UDQUOT_BUF|XFS_BLF_PDQUOT_BUF|XFS_BLF_GDQUOT_BUF)) {
+ 		bool	dirty;
+ 
+-		dirty = xlog_recover_do_dquot_buffer(mp, log, item, bp, buf_f);
++		error = xlog_recover_do_dquot_buffer(mp, log, item, bp, buf_f,
++				&dirty);
++		if (error)
++			goto out_release;
+ 		if (!dirty)
+ 			goto out_release;
+ 	} else {
+-		xlog_recover_do_reg_buffer(mp, item, bp, buf_f, current_lsn);
++		error = xlog_recover_do_reg_buffer(mp, item, bp, buf_f,
++				current_lsn);
++		if (error)
++			goto out_release;
+ 	}
+ 
+ 	/*

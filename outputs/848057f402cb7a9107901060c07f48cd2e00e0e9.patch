@@ -1,0 +1,25 @@
+diff --git a/drivers/scsi/hosts.c b/drivers/scsi/hosts.c
+index f7f62e56a..af8bbf1c7 100644
+--- a/drivers/scsi/hosts.c
++++ b/drivers/scsi/hosts.c
+@@ -342,6 +342,7 @@ static void scsi_host_dev_release(struct device *dev)
+ 	struct device *parent = dev->parent;
+ 
+ 	/* In case scsi_remove_host() has not been called. */
++	scsi_proc_host_rm(shost);
+ 	scsi_proc_hostdir_rm(shost->hostt);
+ 
+ 	/* Wait for functions invoked through call_rcu(&scmd->rcu, ...) */
+diff --git a/drivers/scsi/scsi_proc.c b/drivers/scsi/scsi_proc.c
+index 4a6eb1741..44cc8fa03 100644
+--- a/drivers/scsi/scsi_proc.c
++++ b/drivers/scsi/scsi_proc.c
+@@ -260,7 +260,7 @@ void scsi_proc_host_rm(struct Scsi_Host *shost)
+ 		return;
+ 
+ 	sprintf(name,"%d", shost->host_no);
+-	remove_proc_entry(name, e->proc_dir);
++	remove_proc_subtree(name, e->proc_dir);
+ }
+ /**
+  * proc_print_scsidevice - return data about this host

@@ -1,0 +1,24 @@
+diff --git a/net/tipc/node.c b/net/tipc/node.c
+index a4c2816c3..dbf96cf78 100644
+--- a/net/tipc/node.c
++++ b/net/tipc/node.c
+@@ -2778,6 +2778,9 @@ int tipc_nl_node_dump_monitor_peer(struct sk_buff *skb,
+ 	struct tipc_nl_msg msg;
+ 	int err;
+ 
++	if (done)
++		return 0;
++
+ 	if (!prev_node) {
+ 		struct nlattr **attrs = genl_dumpit_info(cb)->attrs;
+ 		struct nlattr *mon[TIPC_NLA_MON_MAX + 1];
+@@ -2801,9 +2804,6 @@ int tipc_nl_node_dump_monitor_peer(struct sk_buff *skb,
+ 			return -EINVAL;
+ 	}
+ 
+-	if (done)
+-		return 0;
+-
+ 	msg.skb = skb;
+ 	msg.portid = NETLINK_CB(cb->skb).portid;
+ 	msg.seq = cb->nlh->nlmsg_seq;

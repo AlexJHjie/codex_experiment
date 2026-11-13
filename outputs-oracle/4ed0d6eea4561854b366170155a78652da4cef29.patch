@@ -1,0 +1,39 @@
+diff --git a/drivers/usb/usbip/vhci_hcd.c b/drivers/usb/usbip/vhci_hcd.c
+index 66cde5e5f..a42af9234 100644
+--- a/drivers/usb/usbip/vhci_hcd.c
++++ b/drivers/usb/usbip/vhci_hcd.c
+@@ -396,7 +396,9 @@ static int vhci_hub_control(struct usb_hcd *hcd, u16 typeReq, u16 wValue,
+ 		default:
+ 			usbip_dbg_vhci_rh(" ClearPortFeature: default %x\n",
+ 					  wValue);
+-			vhci_hcd->port_status[rhport] &= ~(1 << wValue);
++			if (wValue >= 32)
++				goto error;
++			vhci_hcd->port_status[rhport] &= ~(1U << wValue);
+ 			break;
+ 		}
+ 		break;
+@@ -588,6 +590,8 @@ static int vhci_hub_control(struct usb_hcd *hcd, u16 typeReq, u16 wValue,
+ 		default:
+ 			usbip_dbg_vhci_rh(" SetPortFeature: default %d\n",
+ 					  wValue);
++			if (wValue >= 32)
++				goto error;
+ 			if (invalid_rhport) {
+ 				pr_err("invalid port number %d\n", wIndex);
+ 				goto error;
+@@ -595,12 +599,12 @@ static int vhci_hub_control(struct usb_hcd *hcd, u16 typeReq, u16 wValue,
+ 			if (hcd->speed == HCD_USB3) {
+ 				if ((vhci_hcd->port_status[rhport] &
+ 				     USB_SS_PORT_STAT_POWER) != 0) {
+-					vhci_hcd->port_status[rhport] |= (1 << wValue);
++					vhci_hcd->port_status[rhport] |= (1U << wValue);
+ 				}
+ 			} else
+ 				if ((vhci_hcd->port_status[rhport] &
+ 				     USB_PORT_STAT_POWER) != 0) {
+-					vhci_hcd->port_status[rhport] |= (1 << wValue);
++					vhci_hcd->port_status[rhport] |= (1U << wValue);
+ 				}
+ 		}
+ 		break;

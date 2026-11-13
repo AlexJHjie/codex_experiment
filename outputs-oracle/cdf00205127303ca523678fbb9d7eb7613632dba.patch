@@ -1,0 +1,12 @@
+diff --git a/fs/io_uring.c b/fs/io_uring.c
+index 2f305c097..d17921e2c 100644
+--- a/fs/io_uring.c
++++ b/fs/io_uring.c
+@@ -9701,6 +9701,7 @@ static int io_uring_create(unsigned entries, struct io_uring_params *p,
+ 	ret = io_uring_install_fd(ctx, file);
+ 	if (ret < 0) {
+ 		/* fput will clean it up */
++		io_disable_sqo_submit(ctx);
+ 		fput(file);
+ 		return ret;
+ 	}

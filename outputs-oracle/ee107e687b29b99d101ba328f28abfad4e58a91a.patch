@@ -1,0 +1,44 @@
+diff --git a/block/bsg.c b/block/bsg.c
+index 351095193..f9304b0a3 100644
+--- a/block/bsg.c
++++ b/block/bsg.c
+@@ -42,6 +42,13 @@ static DEFINE_IDA(bsg_minor_ida);
+ static struct class *bsg_class;
+ static int bsg_major;
+ 
++static void bsg_device_release(struct device *dev)
++{
++	struct bsg_device *bd = container_of(dev, struct bsg_device, device);
++
++	kfree(bd);
++}
++
+ static unsigned int bsg_timeout(struct bsg_device *bd, struct sg_io_v4 *hdr)
+ {
+ 	unsigned int timeout = BLK_DEFAULT_SG_TIMEOUT;
+@@ -171,7 +178,7 @@ void bsg_unregister_queue(struct bsg_device *bd)
+ 		sysfs_remove_link(&bd->queue->kobj, "bsg");
+ 	cdev_device_del(&bd->cdev, &bd->device);
+ 	ida_simple_remove(&bsg_minor_ida, MINOR(bd->device.devt));
+-	kfree(bd);
++	put_device(&bd->device);
+ }
+ EXPORT_SYMBOL_GPL(bsg_unregister_queue);
+ 
+@@ -198,6 +205,7 @@ struct bsg_device *bsg_register_queue(struct request_queue *q,
+ 	bd->device.devt = MKDEV(bsg_major, ret);
+ 	bd->device.class = bsg_class;
+ 	bd->device.parent = parent;
++	bd->device.release = bsg_device_release;
+ 	dev_set_name(&bd->device, "%s", name);
+ 	device_initialize(&bd->device);
+ 
+@@ -219,6 +227,8 @@ struct bsg_device *bsg_register_queue(struct request_queue *q,
+ 	cdev_device_del(&bd->cdev, &bd->device);
+ out_ida_remove:
+ 	ida_simple_remove(&bsg_minor_ida, MINOR(bd->device.devt));
++	put_device(&bd->device);
++	return ERR_PTR(ret);
+ out_kfree:
+ 	kfree(bd);
+ 	return ERR_PTR(ret);

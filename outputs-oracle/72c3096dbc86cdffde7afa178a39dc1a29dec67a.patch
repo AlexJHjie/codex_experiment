@@ -1,0 +1,19 @@
+diff --git a/fs/exfat/dir.c b/fs/exfat/dir.c
+index 957574180..04496d91e 100644
+--- a/fs/exfat/dir.c
++++ b/fs/exfat/dir.c
+@@ -229,11 +229,11 @@ static int exfat_iterate(struct file *file, struct dir_context *ctx)
+ 	int err = 0, fake_offset = 0;
+ 
+ 	exfat_init_namebuf(nb);
+-	mutex_lock(&EXFAT_SB(sb)->s_lock);
+-
+ 	cpos = ctx->pos;
+ 	if (!dir_emit_dots(file, ctx))
+-		goto unlock;
++		goto out_unlocked;
++
++	mutex_lock(&EXFAT_SB(sb)->s_lock);
+ 
+ 	if (ctx->pos == ITER_POS_FILLED_DOTS) {
+ 		cpos = 0;

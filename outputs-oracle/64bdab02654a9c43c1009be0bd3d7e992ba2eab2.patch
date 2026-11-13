@@ -1,0 +1,127 @@
+diff --git a/include/net/genetlink.h b/include/net/genetlink.h
+index 74950663b..b483205e9 100644
+--- a/include/net/genetlink.h
++++ b/include/net/genetlink.h
+@@ -130,11 +130,13 @@ enum genl_validate_flags {
+  * @family: generic netlink family - for internal genl code usage
+  * @ops: generic netlink ops - for internal genl code usage
+  * @attrs: netlink attributes
++ * @attrbuf: storage for the netlink attributes
+  */
+ struct genl_dumpit_info {
+ 	const struct genl_family *family;
+ 	const struct genl_ops *ops;
+ 	struct nlattr **attrs;
++	struct nlattr *attrbuf[];
+ };
+ 
+ static inline const struct genl_dumpit_info *
+diff --git a/net/netlink/genetlink.c b/net/netlink/genetlink.c
+index 55ee680e9..ad8a1c678 100644
+--- a/net/netlink/genetlink.c
++++ b/net/netlink/genetlink.c
+@@ -458,9 +458,14 @@ void *genlmsg_put(struct sk_buff *skb, u32 portid, u32 seq,
+ }
+ EXPORT_SYMBOL(genlmsg_put);
+ 
+-static struct genl_dumpit_info *genl_dumpit_info_alloc(void)
++static struct genl_dumpit_info *
++genl_dumpit_info_alloc(const struct genl_family *family)
+ {
+-	return kmalloc(sizeof(struct genl_dumpit_info), GFP_KERNEL);
++	struct genl_dumpit_info *info;
++
++	info = kmalloc(struct_size(info, attrbuf, family->maxattr + 1),
++		       GFP_KERNEL);
++	return info;
+ }
+ 
+ static void genl_dumpit_info_free(const struct genl_dumpit_info *info)
+@@ -524,31 +529,38 @@ static int genl_start(struct netlink_callback *cb)
+ 	struct genl_start_context *ctx = cb->data;
+ 	const struct genl_ops *ops = ctx->ops;
+ 	struct genl_dumpit_info *info;
+-	struct nlattr **attrs = NULL;
++	enum netlink_validation validate;
+ 	int rc = 0;
+ 
++	info = genl_dumpit_info_alloc(ctx->family);
++	if (!info)
++		return -ENOMEM;
++
++	info->family = ctx->family;
++	info->ops = ops;
++	info->attrs = NULL;
++
+ 	if (ops->validate & GENL_DONT_VALIDATE_DUMP)
+ 		goto no_attrs;
+ 
+-	if (ctx->nlh->nlmsg_len < nlmsg_msg_size(ctx->hdrlen))
+-		return -EINVAL;
++	if (ctx->nlh->nlmsg_len < nlmsg_msg_size(ctx->hdrlen)) {
++		rc = -EINVAL;
++		goto err_free;
++	}
++	if (!ctx->family->maxattr)
++		goto no_attrs;
+ 
+-	attrs = genl_family_rcv_msg_attrs_parse(ctx->family, ctx->nlh, ctx->extack,
+-						ops, ctx->hdrlen,
+-						GENL_DONT_VALIDATE_DUMP_STRICT);
+-	if (IS_ERR(attrs))
+-		return PTR_ERR(attrs);
++	validate = ops->validate & GENL_DONT_VALIDATE_DUMP_STRICT ?
++		   NL_VALIDATE_LIBERAL : NL_VALIDATE_STRICT;
++	rc = __nlmsg_parse(ctx->nlh, ctx->hdrlen, info->attrbuf,
++			   ctx->family->maxattr, ctx->family->policy,
++			   validate, ctx->extack);
++	if (rc)
++		goto err_free;
+ 
+-no_attrs:
+-	info = genl_dumpit_info_alloc();
+-	if (!info) {
+-		genl_family_rcv_msg_attrs_free(ctx->family, attrs);
+-		return -ENOMEM;
+-	}
+-	info->family = ctx->family;
+-	info->ops = ops;
+-	info->attrs = attrs;
++	info->attrs = info->attrbuf;
+ 
++no_attrs:
+ 	cb->data = info;
+ 	if (ops->start) {
+ 		if (!ctx->family->parallel_ops)
+@@ -559,11 +571,14 @@ static int genl_start(struct netlink_callback *cb)
+ 	}
+ 
+ 	if (rc) {
+-		genl_family_rcv_msg_attrs_free(info->family, info->attrs);
+ 		genl_dumpit_info_free(info);
+ 		cb->data = NULL;
+ 	}
+ 	return rc;
++
++err_free:
++	genl_dumpit_info_free(info);
++	return rc;
+ }
+ 
+ static int genl_lock_dumpit(struct sk_buff *skb, struct netlink_callback *cb)
+@@ -588,7 +603,6 @@ static int genl_lock_done(struct netlink_callback *cb)
+ 		rc = ops->done(cb);
+ 		genl_unlock();
+ 	}
+-	genl_family_rcv_msg_attrs_free(info->family, info->attrs);
+ 	genl_dumpit_info_free(info);
+ 	return rc;
+ }
+@@ -601,7 +615,6 @@ static int genl_parallel_done(struct netlink_callback *cb)
+ 
+ 	if (ops->done)
+ 		rc = ops->done(cb);
+-	genl_family_rcv_msg_attrs_free(info->family, info->attrs);
+ 	genl_dumpit_info_free(info);
+ 	return rc;
+ }

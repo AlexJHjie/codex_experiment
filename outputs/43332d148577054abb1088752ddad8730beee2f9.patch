@@ -1,0 +1,14 @@
+diff --git a/io_uring/io-wq.c b/io_uring/io-wq.c
+index 992dcd9f8..0969a6d00 100644
+--- a/io_uring/io-wq.c
++++ b/io_uring/io-wq.c
+@@ -1230,7 +1230,8 @@ static void io_wq_cancel_tw_create(struct io_wq *wq)
+ 
+ 		worker = container_of(cb, struct io_worker, create_work);
+ 		io_worker_cancel_cb(worker);
+-		kfree(worker);
++		if (cb->func == create_worker_cont)
++			kfree(worker);
+ 	}
+ }
+ 

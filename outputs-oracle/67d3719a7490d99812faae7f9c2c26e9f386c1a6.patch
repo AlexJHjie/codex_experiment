@@ -1,0 +1,13 @@
+diff --git a/fs/hfs/trans.c b/fs/hfs/trans.c
+index 39f5e343b..7356cabc3 100644
+--- a/fs/hfs/trans.c
++++ b/fs/hfs/trans.c
+@@ -110,6 +110,8 @@ void hfs_asc2mac(struct super_block *sb, struct hfs_name *out, const struct qstr
+ 		wchar_t ch;
+ 
+ 		while (srclen > 0) {
++			if (!dstlen)
++				break;
+ 			size = nls_io->char2uni(src, srclen, &ch);
+ 			if (size < 0) {
+ 				ch = '?';

@@ -1,0 +1,14 @@
+diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
+index 080035f05..bd1c71528 100644
+--- a/net/xfrm/xfrm_user.c
++++ b/net/xfrm/xfrm_user.c
+@@ -1427,6 +1427,9 @@ static int validate_tmpl(int nr, struct xfrm_user_tmpl *ut, u16 family)
+ 	prev_family = family;
+ 
+ 	for (i = 0; i < nr; i++) {
++		if (ut[i].mode >= XFRM_MODE_MAX)
++			return -EINVAL;
++
+ 		/* We never validated the ut->family value, so many
+ 		 * applications simply leave it at zero.  The check was
+ 		 * never made and ut->family was ignored because all

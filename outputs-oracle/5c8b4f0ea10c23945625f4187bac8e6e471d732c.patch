@@ -1,0 +1,33 @@
+diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
+index ad667dbc9..3415d3b26 100644
+--- a/fs/proc/task_mmu.c
++++ b/fs/proc/task_mmu.c
+@@ -505,6 +505,7 @@ static void smaps_pte_entry(pte_t *pte, unsigned long addr,
+ 	struct mem_size_stats *mss = walk->private;
+ 	struct vm_area_struct *vma = walk->vma;
+ 	bool locked = !!(vma->vm_flags & VM_LOCKED);
++	struct folio *folio = NULL;
+ 	struct page *page = NULL;
+ 
+ 	if (pte_present(*pte)) {
+@@ -535,7 +536,20 @@ static void smaps_pte_entry(pte_t *pte, unsigned long addr,
+ 	if (!page)
+ 		return;
+ 
++	/* Pin and recheck the folio before examining compound mapcounts. */
++	if (PageTransCompound(page)) {
++		folio = page_folio(page);
++		if (!folio_try_get(folio))
++			return;
++		if (unlikely(page_folio(page) != folio)) {
++			folio_put(folio);
++			return;
++		}
++	}
++
+ 	smaps_account(mss, page, false, pte_young(*pte), pte_dirty(*pte), locked);
++	if (folio)
++		folio_put(folio);
+ }
+ 
+ #ifdef CONFIG_TRANSPARENT_HUGEPAGE

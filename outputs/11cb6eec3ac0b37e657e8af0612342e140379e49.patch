@@ -1,0 +1,57 @@
+diff --git a/drivers/bluetooth/hci_vhci.c b/drivers/bluetooth/hci_vhci.c
+index c443c3b0a..d4a36bf0d 100644
+--- a/drivers/bluetooth/hci_vhci.c
++++ b/drivers/bluetooth/hci_vhci.c
+@@ -377,6 +377,40 @@ static int vhci_create_device(struct vhci_data *data, __u8 opcode)
+ 	return err;
+ }
+ 
++static bool vhci_frame_is_valid(struct sk_buff *skb, __u8 pkt_type)
++{
++	size_t frame_len;
++
++	switch (pkt_type) {
++	case HCI_EVENT_PKT:
++		if (skb->len < HCI_EVENT_HDR_SIZE)
++			return false;
++		frame_len = HCI_EVENT_HDR_SIZE + hci_event_hdr(skb)->plen;
++		break;
++	case HCI_ACLDATA_PKT:
++		if (skb->len < HCI_ACL_HDR_SIZE)
++			return false;
++		frame_len = HCI_ACL_HDR_SIZE +
++			    le16_to_cpu(hci_acl_hdr(skb)->dlen);
++		break;
++	case HCI_SCODATA_PKT:
++		if (skb->len < HCI_SCO_HDR_SIZE)
++			return false;
++		frame_len = HCI_SCO_HDR_SIZE + hci_sco_hdr(skb)->dlen;
++		break;
++	case HCI_ISODATA_PKT:
++		if (skb->len < HCI_ISO_HDR_SIZE)
++			return false;
++		frame_len = HCI_ISO_HDR_SIZE + hci_iso_data_len(
++			get_unaligned_le16(skb->data + 2));
++		break;
++	default:
++		return false;
++	}
++
++	return skb->len == frame_len;
++}
++
+ static inline ssize_t vhci_get_user(struct vhci_data *data,
+ 				    struct iov_iter *from)
+ {
+@@ -410,6 +444,11 @@ static inline ssize_t vhci_get_user(struct vhci_data *data,
+ 			return -ENODEV;
+ 		}
+ 
++		if (!vhci_frame_is_valid(skb, pkt_type)) {
++			kfree_skb(skb);
++			return -EINVAL;
++		}
++
+ 		hci_skb_pkt_type(skb) = pkt_type;
+ 
+ 		ret = hci_recv_frame(data->hdev, skb);

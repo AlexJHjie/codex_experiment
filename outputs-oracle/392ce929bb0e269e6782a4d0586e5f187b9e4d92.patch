@@ -1,0 +1,85 @@
+diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
+index 0bca035bf..a6f2e5a0b 100644
+--- a/net/bluetooth/hci_event.c
++++ b/net/bluetooth/hci_event.c
+@@ -5771,15 +5771,27 @@ static void process_adv_report(struct hci_dev *hdev, u8 type, bdaddr_t *bdaddr,
+ 
+ static void hci_le_adv_report_evt(struct hci_dev *hdev, struct sk_buff *skb)
+ {
+-	u8 num_reports = skb->data[0];
+-	void *ptr = &skb->data[1];
++	u8 num_reports;
++
++	if (!skb->len)
++		return;
++
++	num_reports = skb->data[0];
++	skb_pull(skb, 1);
+ 
+ 	hci_dev_lock(hdev);
+ 
+ 	while (num_reports--) {
+-		struct hci_ev_le_advertising_info *ev = ptr;
++		struct hci_ev_le_advertising_info *ev;
+ 		s8 rssi;
+ 
++		if (skb->len < sizeof(*ev))
++			break;
++
++		ev = (void *)skb->data;
++		if (skb->len < sizeof(*ev) + ev->length + 1)
++			break;
++
+ 		if (ev->length <= HCI_MAX_AD_LENGTH) {
+ 			rssi = ev->data[ev->length];
+ 			process_adv_report(hdev, ev->evt_type, &ev->bdaddr,
+@@ -5789,7 +5801,7 @@ static void hci_le_adv_report_evt(struct hci_dev *hdev, struct sk_buff *skb)
+ 			bt_dev_err(hdev, "Dropping invalid advertising data");
+ 		}
+ 
+-		ptr += sizeof(*ev) + ev->length + 1;
++		skb_pull(skb, sizeof(*ev) + ev->length + 1);
+ 	}
+ 
+ 	hci_dev_unlock(hdev);
+@@ -5841,16 +5853,28 @@ static u8 ext_evt_type_to_legacy(struct hci_dev *hdev, u16 evt_type)
+ 
+ static void hci_le_ext_adv_report_evt(struct hci_dev *hdev, struct sk_buff *skb)
+ {
+-	u8 num_reports = skb->data[0];
+-	void *ptr = &skb->data[1];
++	u8 num_reports;
++
++	if (!skb->len)
++		return;
++
++	num_reports = skb->data[0];
++	skb_pull(skb, 1);
+ 
+ 	hci_dev_lock(hdev);
+ 
+ 	while (num_reports--) {
+-		struct hci_ev_le_ext_adv_report *ev = ptr;
++		struct hci_ev_le_ext_adv_report *ev;
+ 		u8 legacy_evt_type;
+ 		u16 evt_type;
+ 
++		if (skb->len < sizeof(*ev))
++			break;
++
++		ev = (void *)skb->data;
++		if (skb->len < sizeof(*ev) + ev->length)
++			break;
++
+ 		evt_type = __le16_to_cpu(ev->evt_type);
+ 		legacy_evt_type = ext_evt_type_to_legacy(hdev, evt_type);
+ 		if (legacy_evt_type != LE_ADV_INVALID) {
+@@ -5860,7 +5884,7 @@ static void hci_le_ext_adv_report_evt(struct hci_dev *hdev, struct sk_buff *skb)
+ 					   !(evt_type & LE_EXT_ADV_LEGACY_PDU));
+ 		}
+ 
+-		ptr += sizeof(*ev) + ev->length;
++		skb_pull(skb, sizeof(*ev) + ev->length);
+ 	}
+ 
+ 	hci_dev_unlock(hdev);

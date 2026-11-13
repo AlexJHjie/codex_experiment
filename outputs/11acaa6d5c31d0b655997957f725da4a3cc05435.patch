@@ -1,0 +1,14 @@
+diff --git a/fs/btrfs/ctree.h b/fs/btrfs/ctree.h
+index 727595eee..4e5390865 100644
+--- a/fs/btrfs/ctree.h
++++ b/fs/btrfs/ctree.h
+@@ -3804,7 +3804,8 @@ do {								\
+ 	if (!test_and_set_bit(BTRFS_FS_STATE_TRANS_ABORTED,	\
+ 			&((trans)->fs_info->fs_state))) {	\
+ 		first = true;					\
+-		if ((errno) != -EIO && (errno) != -EROFS) {		\
++		if ((errno) != -EIO && (errno) != -EROFS &&		\
++		    (errno) != -ENOMEM) {				\
+ 			WARN(1, KERN_DEBUG				\
+ 			"BTRFS: Transaction aborted (error %d)\n",	\
+ 			(errno));					\

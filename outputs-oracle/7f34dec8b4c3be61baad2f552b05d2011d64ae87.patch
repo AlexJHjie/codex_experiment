@@ -1,0 +1,52 @@
+diff --git a/drivers/media/v4l2-core/v4l2-ctrls.c b/drivers/media/v4l2-core/v4l2-ctrls.c
+index 5cbe0ffbf..89c8aeb7e 100644
+--- a/drivers/media/v4l2-core/v4l2-ctrls.c
++++ b/drivers/media/v4l2-core/v4l2-ctrls.c
+@@ -8,6 +8,7 @@
+ 
+ #define pr_fmt(fmt) "v4l2-ctrls: " fmt
+ 
++#include <linux/bitops.h>
+ #include <linux/ctype.h>
+ #include <linux/export.h>
+ #include <linux/mm.h>
+@@ -32,6 +33,11 @@
+ 
+ static const union v4l2_ctrl_ptr ptr_null;
+ 
++static bool menu_item_is_skipped(u64 mask, s64 index)
++{
++	return (u64)index < BITS_PER_TYPE(mask) && (mask & BIT_ULL(index));
++}
++
+ /* Internal temporary helper struct, one for each v4l2_ext_control */
+ struct v4l2_ctrl_helper {
+ 	/* Pointer to the control reference of the master control */
+@@ -2165,7 +2171,8 @@ static int std_validate(const struct v4l2_ctrl *ctrl, u32 idx,
+ 	case V4L2_CTRL_TYPE_INTEGER_MENU:
+ 		if (ptr.p_s32[idx] < ctrl->minimum || ptr.p_s32[idx] > ctrl->maximum)
+ 			return -ERANGE;
+-		if (ctrl->menu_skip_mask & (1ULL << ptr.p_s32[idx]))
++		if (menu_item_is_skipped(ctrl->menu_skip_mask,
++					 ptr.p_s32[idx]))
+ 			return -EINVAL;
+ 		if (ctrl->type == V4L2_CTRL_TYPE_MENU &&
+ 		    ctrl->qmenu[ptr.p_s32[idx]][0] == '\0')
+@@ -2455,7 +2462,7 @@ static int check_range(enum v4l2_ctrl_type type,
+ 			return -ERANGE;
+ 		/* Note: step == menu_skip_mask for menu controls.
+ 		   So here we check if the default value is masked out. */
+-		if (step && ((1 << def) & step))
++		if (menu_item_is_skipped(step, def))
+ 			return -EINVAL;
+ 		return 0;
+ 	case V4L2_CTRL_TYPE_STRING:
+@@ -3505,7 +3512,7 @@ int v4l2_querymenu(struct v4l2_ctrl_handler *hdl, struct v4l2_querymenu *qm)
+ 		return -EINVAL;
+ 
+ 	/* Use mask to see if this menu item should be skipped */
+-	if (ctrl->menu_skip_mask & (1ULL << i))
++	if (menu_item_is_skipped(ctrl->menu_skip_mask, i))
+ 		return -EINVAL;
+ 	/* Empty menu items should also be skipped */
+ 	if (ctrl->type == V4L2_CTRL_TYPE_MENU) {

@@ -1,0 +1,76 @@
+diff --git a/net/netfilter/nfnetlink_cttimeout.c b/net/netfilter/nfnetlink_cttimeout.c
+index e7a50af1b..7ad649584 100644
+--- a/net/netfilter/nfnetlink_cttimeout.c
++++ b/net/netfilter/nfnetlink_cttimeout.c
+@@ -59,10 +59,14 @@ ctnl_timeout_parse_policy(void *timeout,
+ 	if (!tb)
+ 		return -ENOMEM;
+ 
+-	ret = nla_parse_nested(tb, l4proto->ctnl_timeout.nlattr_max, attr,
+-			       l4proto->ctnl_timeout.nla_policy, NULL);
+-	if (ret < 0)
+-		goto err;
++	if (attr) {
++		ret = nla_parse_nested(tb, l4proto->ctnl_timeout.nlattr_max,
++				       attr,
++				       l4proto->ctnl_timeout.nla_policy,
++				       NULL);
++		if (ret < 0)
++			goto err;
++	}
+ 
+ 	ret = l4proto->ctnl_timeout.nlattr_to_obj(tb, net, timeout);
+ 
+@@ -388,8 +392,17 @@ cttimeout_default_fill_info(struct net *net, struct sk_buff *skb, u32 portid,
+ 	struct nfgenmsg *nfmsg;
+ 	unsigned int flags = portid ? NLM_F_MULTI : 0;
+ 	struct nlattr *nest_parms;
++	void *timeouts;
+ 	int ret;
+ 
++	timeouts = kzalloc(l4proto->ctnl_timeout.obj_size, GFP_KERNEL);
++	if (!timeouts)
++		return -ENOMEM;
++
++	ret = ctnl_timeout_parse_policy(timeouts, l4proto, net, NULL);
++	if (ret < 0)
++		goto err;
++
+ 	event = nfnl_msg_type(NFNL_SUBSYS_CTNETLINK_TIMEOUT, event);
+ 	nlh = nlmsg_put(skb, portid, seq, event, sizeof(*nfmsg), flags);
+ 	if (nlh == NULL)
+@@ -408,19 +421,23 @@ cttimeout_default_fill_info(struct net *net, struct sk_buff *skb, u32 portid,
+ 	if (!nest_parms)
+ 		goto nla_put_failure;
+ 
+-	ret = l4proto->ctnl_timeout.obj_to_nlattr(skb, NULL);
++	ret = l4proto->ctnl_timeout.obj_to_nlattr(skb, timeouts);
+ 	if (ret < 0)
+ 		goto nla_put_failure;
+ 
+ 	nla_nest_end(skb, nest_parms);
+ 
+ 	nlmsg_end(skb, nlh);
++	kfree(timeouts);
+ 	return skb->len;
+ 
+ nlmsg_failure:
+ nla_put_failure:
+ 	nlmsg_cancel(skb, nlh);
+-	return -1;
++	ret = -1;
++err:
++	kfree(timeouts);
++	return ret;
+ }
+ 
+ static int cttimeout_default_get(struct net *net, struct sock *ctnl,
+@@ -469,6 +486,8 @@ static int cttimeout_default_get(struct net *net, struct sock *ctnl,
+ 	if (ret > 0)
+ 		ret = 0;
+ 
++	nf_ct_l4proto_put(l4proto);
++
+ 	/* this avoids a loop in nfnetlink. */
+ 	return ret == -EAGAIN ? -ENOBUFS : ret;
+ err:

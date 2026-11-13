@@ -1,0 +1,13 @@
+diff --git a/drivers/iommu/iommufd/selftest.c b/drivers/iommu/iommufd/selftest.c
+index 74c207610..b91f1e303 100644
+--- a/drivers/iommu/iommufd/selftest.c
++++ b/drivers/iommu/iommufd/selftest.c
+@@ -759,7 +759,7 @@ static int iommufd_test_check_pages(void __user *uptr, struct page **pages,
+ 		rc = get_user_pages_fast((uintptr_t)uptr, 1, 0, tmp_pages);
+ 		if (rc < 0)
+ 			return rc;
+-		if (WARN_ON(rc != 1))
++		if (rc != 1)
+ 			return -EFAULT;
+ 		put_page(tmp_pages[0]);
+ 		if (tmp_pages[0] != *pages)

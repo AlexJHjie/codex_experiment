@@ -1,0 +1,14 @@
+diff --git a/drivers/usb/class/usbtmc.c b/drivers/usb/class/usbtmc.c
+index 4bb6d304e..9cabe36f4 100644
+--- a/drivers/usb/class/usbtmc.c
++++ b/drivers/usb/class/usbtmc.c
+@@ -1929,7 +1929,8 @@ static int usbtmc_ioctl_request(struct usbtmc_device_data *data,
+ 	if (request.req.wLength > USBTMC_BUFSIZE)
+ 		return -EMSGSIZE;
+ 
+-	is_in = request.req.bRequestType & USB_DIR_IN;
++	is_in = request.req.wLength &&
++		(request.req.bRequestType & USB_DIR_IN);
+ 
+ 	if (request.req.wLength) {
+ 		buffer = kmalloc(request.req.wLength, GFP_KERNEL);

@@ -1,0 +1,46 @@
+diff --git a/fs/btrfs/extent-io-tree.c b/fs/btrfs/extent-io-tree.c
+index 83cb03780..420ccaee6 100644
+--- a/fs/btrfs/extent-io-tree.c
++++ b/fs/btrfs/extent-io-tree.c
+@@ -554,7 +554,7 @@ int __clear_extent_bit(struct extent_io_tree *tree, u64 start, u64 end,
+ 	struct extent_state *cached;
+ 	struct extent_state *prealloc = NULL;
+ 	u64 last_end;
+-	int err;
++	int err = 0;
+ 	int clear = 0;
+ 	int wake;
+ 	int delete = (bits & EXTENT_CLEAR_ALL_BITS);
+@@ -636,7 +636,10 @@ int __clear_extent_bit(struct extent_io_tree *tree, u64 start, u64 end,
+ 
+ 	if (state->start < start) {
+ 		prealloc = alloc_extent_state_atomic(prealloc);
+-		BUG_ON(!prealloc);
++		if (!prealloc) {
++			err = -ENOMEM;
++			goto out;
++		}
+ 		err = split_state(tree, state, prealloc, start);
+ 		if (err)
+ 			extent_io_tree_panic(tree, err);
+@@ -657,7 +660,10 @@ int __clear_extent_bit(struct extent_io_tree *tree, u64 start, u64 end,
+ 	 */
+ 	if (state->start <= end && state->end > end) {
+ 		prealloc = alloc_extent_state_atomic(prealloc);
+-		BUG_ON(!prealloc);
++		if (!prealloc) {
++			err = -ENOMEM;
++			goto out;
++		}
+ 		err = split_state(tree, state, prealloc, end + 1);
+ 		if (err)
+ 			extent_io_tree_panic(tree, err);
+@@ -692,7 +698,7 @@ int __clear_extent_bit(struct extent_io_tree *tree, u64 start, u64 end,
+ 	if (prealloc)
+ 		free_extent_state(prealloc);
+ 
+-	return 0;
++	return err;
+ 
+ }
+ 

@@ -1,0 +1,16 @@
+diff --git a/drivers/media/common/videobuf2/videobuf2-core.c b/drivers/media/common/videobuf2/videobuf2-core.c
+index 975ff5669..0b1710c16 100644
+--- a/drivers/media/common/videobuf2/videobuf2-core.c
++++ b/drivers/media/common/videobuf2/videobuf2-core.c
+@@ -808,6 +808,11 @@ int vb2_core_create_bufs(struct vb2_queue *q, enum vb2_memory memory,
+ 		return -ENOBUFS;
+ 	}
+ 
++	if (q->num_buffers && q->memory != memory) {
++		dprintk(1, "memory model mismatch\n");
++		return -EINVAL;
++	}
++
+ 	if (!q->num_buffers) {
+ 		memset(q->alloc_devs, 0, sizeof(q->alloc_devs));
+ 		q->memory = memory;

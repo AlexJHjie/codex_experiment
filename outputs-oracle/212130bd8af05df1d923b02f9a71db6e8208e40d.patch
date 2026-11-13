@@ -1,0 +1,104 @@
+diff --git a/drivers/block/loop.c b/drivers/block/loop.c
+index 19fe19eaa..7aad9be11 100644
+--- a/drivers/block/loop.c
++++ b/drivers/block/loop.c
+@@ -1088,7 +1088,7 @@ static int loop_configure(struct loop_device *lo, fmode_t mode,
+ 	return error;
+ }
+ 
+-static void __loop_clr_fd(struct loop_device *lo, bool release)
++static void __loop_clr_fd(struct loop_device *lo)
+ {
+ 	struct file *filp;
+ 	gfp_t gfp = lo->old_gfp_mask;
+@@ -1159,19 +1159,9 @@ static void __loop_clr_fd(struct loop_device *lo, bool release)
+ 	if (lo->lo_flags & LO_FLAGS_PARTSCAN) {
+ 		int err;
+ 
+-		/*
+-		 * open_mutex has been held already in release path, so don't
+-		 * acquire it if this function is called in such case.
+-		 *
+-		 * If the reread partition isn't from release path, lo_refcnt
+-		 * must be at least one and it can only become zero when the
+-		 * current holder is released.
+-		 */
+-		if (!release)
+-			mutex_lock(&lo->lo_disk->open_mutex);
++		mutex_lock(&lo->lo_disk->open_mutex);
+ 		err = bdev_disk_changed(lo->lo_disk, false);
+-		if (!release)
+-			mutex_unlock(&lo->lo_disk->open_mutex);
++		mutex_unlock(&lo->lo_disk->open_mutex);
+ 		if (err)
+ 			pr_warn("%s: partition scan of loop%d failed (rc=%d)\n",
+ 				__func__, lo->lo_number, err);
+@@ -1199,6 +1189,14 @@ static void __loop_clr_fd(struct loop_device *lo, bool release)
+ 	fput(filp);
+ }
+ 
++static void loop_rundown_workfn(struct work_struct *work)
++{
++	struct loop_device *lo =
++		container_of(work, struct loop_device, rundown_work);
++
++	__loop_clr_fd(lo);
++}
++
+ static int loop_clr_fd(struct loop_device *lo)
+ {
+ 	int err;
+@@ -1228,7 +1226,7 @@ static int loop_clr_fd(struct loop_device *lo)
+ 	lo->lo_state = Lo_rundown;
+ 	mutex_unlock(&lo->lo_mutex);
+ 
+-	__loop_clr_fd(lo, false);
++	__loop_clr_fd(lo);
+ 	return 0;
+ }
+ 
+@@ -1750,10 +1748,13 @@ static void lo_release(struct gendisk *disk, fmode_t mode)
+ 		lo->lo_state = Lo_rundown;
+ 		mutex_unlock(&lo->lo_mutex);
+ 		/*
+-		 * In autoclear mode, stop the loop thread
+-		 * and remove configuration after last close.
++		 * In autoclear mode, stop the loop thread and remove the
++		 * configuration after the last close.  The release callback is
++		 * invoked with disk->open_mutex held, so defer the teardown: it
++		 * has to drain the loop workqueue, which can depend on
++		 * disk->open_mutex.
+ 		 */
+-		__loop_clr_fd(lo, true);
++		schedule_work(&lo->rundown_work);
+ 		return;
+ 	} else if (lo->lo_state == Lo_bound) {
+ 		/*
+@@ -2030,6 +2031,7 @@ static int loop_add(int i)
+ 		disk->flags |= GENHD_FL_NO_PART;
+ 	atomic_set(&lo->lo_refcnt, 0);
+ 	mutex_init(&lo->lo_mutex);
++	INIT_WORK(&lo->rundown_work, loop_rundown_workfn);
+ 	lo->lo_number		= i;
+ 	spin_lock_init(&lo->lo_lock);
+ 	spin_lock_init(&lo->lo_work_lock);
+@@ -2070,6 +2072,7 @@ static int loop_add(int i)
+ 
+ static void loop_remove(struct loop_device *lo)
+ {
++	cancel_work_sync(&lo->rundown_work);
+ 	/* Make this loop device unreachable from pathname. */
+ 	del_gendisk(lo->lo_disk);
+ 	blk_cleanup_disk(lo->lo_disk);
+diff --git a/drivers/block/loop.h b/drivers/block/loop.h
+index 082d4b6bf..b14dd2200 100644
+--- a/drivers/block/loop.h
++++ b/drivers/block/loop.h
+@@ -43,6 +43,7 @@ struct loop_device {
+ 	int			lo_state;
+ 	spinlock_t              lo_work_lock;
+ 	struct workqueue_struct *workqueue;
++	struct work_struct      rundown_work;
+ 	struct work_struct      rootcg_work;
+ 	struct list_head        rootcg_cmd_list;
+ 	struct list_head        idle_worker_list;

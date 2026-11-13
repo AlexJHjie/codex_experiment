@@ -1,0 +1,14 @@
+diff --git a/net/hsr/hsr_device.c b/net/hsr/hsr_device.c
+index 478852ef9..7da0674e1 100644
+--- a/net/hsr/hsr_device.c
++++ b/net/hsr/hsr_device.c
+@@ -480,7 +480,9 @@ int hsr_dev_finalize(struct net_device *hsr_dev, struct net_device *slave[2],
+ 	return 0;
+ 
+ err_add_slaves:
++	hsr_del_ports(hsr);
+ 	unregister_netdevice(hsr_dev);
++	goto err_add_master;
+ err_unregister:
+ 	hsr_del_ports(hsr);
+ err_add_master:

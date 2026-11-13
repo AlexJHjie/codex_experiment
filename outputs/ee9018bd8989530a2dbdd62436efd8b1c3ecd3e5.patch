@@ -1,0 +1,17 @@
+diff --git a/net/bluetooth/rfcomm/sock.c b/net/bluetooth/rfcomm/sock.c
+index 4bf4ea6cb..9730e2d9b 100644
+--- a/net/bluetooth/rfcomm/sock.c
++++ b/net/bluetooth/rfcomm/sock.c
+@@ -217,7 +217,12 @@ static void __rfcomm_sock_close(struct sock *sk)
+ 	case BT_CONNECT2:
+ 	case BT_CONFIG:
+ 	case BT_CONNECTED:
++		/* rfcomm_dlc_close() can call rfcomm_sk_state_change(),
++		 * which will take the socket lock.
++		 */
++		release_sock(sk);
+ 		rfcomm_dlc_close(d, 0);
++		lock_sock(sk);
+ 		fallthrough;
+ 
+ 	default:

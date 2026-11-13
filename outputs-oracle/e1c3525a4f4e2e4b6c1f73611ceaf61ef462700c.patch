@@ -1,0 +1,22 @@
+diff --git a/drivers/hid/hid-thrustmaster.c b/drivers/hid/hid-thrustmaster.c
+index 03b935ff0..50cff3df9 100644
+--- a/drivers/hid/hid-thrustmaster.c
++++ b/drivers/hid/hid-thrustmaster.c
+@@ -147,12 +147,16 @@ static const struct usb_ctrlrequest change_request = {
+ static void thrustmaster_interrupts(struct hid_device *hdev)
+ {
+ 	int ret, trans, i, b_ep;
+-	u8 *send_buf = kmalloc(256, GFP_KERNEL);
++	u8 *send_buf;
+ 	struct usb_host_endpoint *ep;
+ 	struct device *dev = &hdev->dev;
+ 	struct usb_interface *usbif = to_usb_interface(dev->parent);
+ 	struct usb_device *usbdev = interface_to_usbdev(usbif);
+ 
++	if (usbif->cur_altsetting->desc.bNumEndpoints < 2)
++		return;
++
++	send_buf = kmalloc(256, GFP_KERNEL);
+ 	if (!send_buf) {
+ 		hid_err(hdev, "failed allocating send buffer\n");
+ 		return;

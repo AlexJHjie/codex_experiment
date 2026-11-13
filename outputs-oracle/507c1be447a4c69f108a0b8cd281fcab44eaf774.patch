@@ -1,0 +1,20 @@
+diff --git a/fs/io_uring.c b/fs/io_uring.c
+index 77b9c7e47..8862aef3f 100644
+--- a/fs/io_uring.c
++++ b/fs/io_uring.c
+@@ -7919,11 +7919,15 @@ static __cold int io_rsrc_ref_quiesce(struct io_rsrc_data *data,
+ 		/* kill initial ref, already quiesced if zero */
+ 		if (atomic_dec_and_test(&data->refs))
+ 			break;
++	wait:
+ 		mutex_unlock(&ctx->uring_lock);
+ 		flush_delayed_work(&ctx->rsrc_put_work);
+ 		ret = wait_for_completion_interruptible(&data->done);
+ 		if (!ret) {
+ 			mutex_lock(&ctx->uring_lock);
++			/* refs may have been revived before we got the lock */
++			if (atomic_read(&data->refs))
++				goto wait;
+ 			break;
+ 		}
+ 

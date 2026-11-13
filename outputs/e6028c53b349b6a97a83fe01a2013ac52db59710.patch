@@ -1,0 +1,15 @@
+diff --git a/net/9p/trans_fd.c b/net/9p/trans_fd.c
+index 13cd683a6..9c49b0366 100644
+--- a/net/9p/trans_fd.c
++++ b/net/9p/trans_fd.c
+@@ -804,7 +804,9 @@ static int p9_fd_open(struct p9_client *client, int rfd, int wfd)
+ 
+ 	ts->rd = fget(rfd);
+ 	ts->wr = fget(wfd);
+-	if (!ts->rd || !ts->wr) {
++	if (!ts->rd || !ts->wr ||
++	    !(ts->rd->f_mode & FMODE_READ) ||
++	    !(ts->wr->f_mode & FMODE_WRITE)) {
+ 		if (ts->rd)
+ 			fput(ts->rd);
+ 		if (ts->wr)

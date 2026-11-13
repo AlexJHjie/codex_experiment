@@ -1,0 +1,13 @@
+diff --git a/fs/f2fs/extent_cache.c b/fs/f2fs/extent_cache.c
+index 0e2d49140..3d2913c5b 100644
+--- a/fs/f2fs/extent_cache.c
++++ b/fs/f2fs/extent_cache.c
+@@ -1094,7 +1094,7 @@ static void __drop_extent_tree(struct inode *inode, enum extent_type type)
+ 	struct extent_tree *et = F2FS_I(inode)->extent_tree[type];
+ 	bool updated = false;
+ 
+-	if (!__may_extent_tree(inode, type))
++	if (!__may_extent_tree(inode, type) || !et)
+ 		return;
+ 
+ 	write_lock(&et->lock);

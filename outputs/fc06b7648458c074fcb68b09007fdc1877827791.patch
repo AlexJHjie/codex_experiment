@@ -1,0 +1,63 @@
+diff --git a/net/qrtr/qrtr.c b/net/qrtr/qrtr.c
+index 90c558f89..066bae3a7 100644
+--- a/net/qrtr/qrtr.c
++++ b/net/qrtr/qrtr.c
+@@ -154,7 +154,7 @@ static int qrtr_local_enqueue(struct qrtr_node *node, struct sk_buff *skb,
+ static int qrtr_bcast_enqueue(struct qrtr_node *node, struct sk_buff *skb,
+ 			      int type, struct sockaddr_qrtr *from,
+ 			      struct sockaddr_qrtr *to);
+-static struct qrtr_sock *qrtr_port_lookup(int port);
++static struct qrtr_sock *qrtr_port_lookup(u32 port);
+ static void qrtr_port_put(struct qrtr_sock *ipc);
+ 
+ /* Release node resources and free the node.
+@@ -621,7 +621,7 @@ EXPORT_SYMBOL_GPL(qrtr_endpoint_unregister);
+  *
+  * Callers must release with qrtr_port_put()
+  */
+-static struct qrtr_sock *qrtr_port_lookup(int port)
++static struct qrtr_sock *qrtr_port_lookup(u32 port)
+ {
+ 	struct qrtr_sock *ipc;
+ 
+@@ -648,7 +648,7 @@ static void qrtr_port_remove(struct qrtr_sock *ipc)
+ {
+ 	struct qrtr_ctrl_pkt *pkt;
+ 	struct sk_buff *skb;
+-	int port = ipc->us.sq_port;
++	u32 port = ipc->us.sq_port;
+ 	struct sockaddr_qrtr to;
+ 
+ 	to.sq_family = AF_QIPCRTR;
+@@ -690,7 +690,7 @@ static void qrtr_port_remove(struct qrtr_sock *ipc)
+  *   <QRTR_MIN_EPH_SOCKET: Specified; requires CAP_NET_ADMIN
+  *   >QRTR_MIN_EPH_SOCKET: Specified; available to all
+  */
+-static int qrtr_port_assign(struct qrtr_sock *ipc, int *port)
++static int qrtr_port_assign(struct qrtr_sock *ipc, u32 *port)
+ {
+ 	u32 min_port;
+ 	int rc;
+@@ -728,10 +728,11 @@ static int qrtr_port_assign(struct qrtr_sock *ipc, int *port)
+ static void qrtr_reset_ports(void)
+ {
+ 	struct qrtr_sock *ipc;
+-	int id;
++	unsigned long id;
++	unsigned long tmp;
+ 
+ 	mutex_lock(&qrtr_port_lock);
+-	idr_for_each_entry(&qrtr_ports, ipc, id) {
++	idr_for_each_entry_ul(&qrtr_ports, ipc, tmp, id) {
+ 		/* Don't reset control port */
+ 		if (id == 0)
+ 			continue;
+@@ -753,7 +754,7 @@ static int __qrtr_bind(struct socket *sock,
+ {
+ 	struct qrtr_sock *ipc = qrtr_sk(sock->sk);
+ 	struct sock *sk = sock->sk;
+-	int port;
++	u32 port;
+ 	int rc;
+ 
+ 	/* rebinding ok */

@@ -1,0 +1,22 @@
+diff --git a/drivers/hid/uhid.c b/drivers/hid/uhid.c
+index 3c5507313..4be2667da 100644
+--- a/drivers/hid/uhid.c
++++ b/drivers/hid/uhid.c
+@@ -22,6 +22,7 @@
+ #include <linux/poll.h>
+ #include <linux/sched.h>
+ #include <linux/spinlock.h>
++#include <linux/uaccess.h>
+ #include <linux/uhid.h>
+ #include <linux/wait.h>
+ 
+@@ -535,6 +536,9 @@ static int uhid_dev_create(struct uhid_device *uhid,
+ {
+ 	struct uhid_create_req orig;
+ 
++	if (uaccess_kernel())
++		return -EOPNOTSUPP;
++
+ 	orig = ev->u.create;
+ 
+ 	if (orig.rd_size <= 0 || orig.rd_size > HID_MAX_DESCRIPTOR_SIZE)

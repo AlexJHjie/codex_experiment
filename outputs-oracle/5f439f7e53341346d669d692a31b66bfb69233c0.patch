@@ -1,0 +1,26 @@
+diff --git a/net/ipv4/ip_output.c b/net/ipv4/ip_output.c
+index ac880beda..3d3dc342b 100644
+--- a/net/ipv4/ip_output.c
++++ b/net/ipv4/ip_output.c
+@@ -1121,6 +1121,8 @@ static int __ip_append_data(struct sock *sk,
+ 
+ 	if (wmem_alloc_delta)
+ 		refcount_add(wmem_alloc_delta, &sk->sk_wmem_alloc);
++	if (uarg && extra_uref)
++		sock_zerocopy_put(uarg);
+ 	return 0;
+ 
+ error_efault:
+diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
+index adef2236a..51f4a4c6f 100644
+--- a/net/ipv6/ip6_output.c
++++ b/net/ipv6/ip6_output.c
+@@ -1580,6 +1580,8 @@ static int __ip6_append_data(struct sock *sk,
+ 
+ 	if (wmem_alloc_delta)
+ 		refcount_add(wmem_alloc_delta, &sk->sk_wmem_alloc);
++	if (uarg && extra_uref)
++		sock_zerocopy_put(uarg);
+ 	return 0;
+ 
+ error_efault:

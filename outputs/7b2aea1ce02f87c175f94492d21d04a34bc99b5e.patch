@@ -1,0 +1,16 @@
+diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+index 59edb5a1f..3f6df9927 100644
+--- a/drivers/vhost/vhost.c
++++ b/drivers/vhost/vhost.c
+@@ -1095,6 +1095,11 @@ static int vhost_process_iotlb_msg(struct vhost_dev *dev,
+ {
+ 	int ret = 0;
+ 
++	if ((msg->type == VHOST_IOTLB_UPDATE ||
++	     msg->type == VHOST_IOTLB_INVALIDATE) &&
++	    (!msg->size || msg->iova > U64_MAX - msg->size + 1))
++		return -EINVAL;
++
+ 	mutex_lock(&dev->mutex);
+ 	vhost_dev_lock_vqs(dev);
+ 	switch (msg->type) {

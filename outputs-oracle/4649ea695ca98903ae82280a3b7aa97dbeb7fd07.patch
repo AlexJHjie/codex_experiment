@@ -1,0 +1,15 @@
+diff --git a/net/ipv4/nexthop.c b/net/ipv4/nexthop.c
+index cc8049b10..2194f7a90 100644
+--- a/net/ipv4/nexthop.c
++++ b/net/ipv4/nexthop.c
+@@ -451,6 +451,10 @@ static int nh_check_attr_group(struct net *net, struct nlattr *tb[],
+ 			       "Invalid length for nexthop group attribute");
+ 		return -EINVAL;
+ 	}
++	if (!len) {
++		NL_SET_ERR_MSG(extack, "Nexthop group can not be empty");
++		return -EINVAL;
++	}
+ 
+ 	/* convert len to number of nexthop ids */
+ 	len /= sizeof(*nhg);

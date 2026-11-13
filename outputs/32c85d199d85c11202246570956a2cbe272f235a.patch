@@ -1,0 +1,13 @@
+diff --git a/net/wireless/reg.c b/net/wireless/reg.c
+index 446c76d44..f3ed06ef9 100644
+--- a/net/wireless/reg.c
++++ b/net/wireless/reg.c
+@@ -2933,6 +2933,8 @@ int regulatory_hint_user(const char *alpha2,
+ 
+ 	if (WARN_ON(!alpha2))
+ 		return -EINVAL;
++	if (!is_world_regdom(alpha2) && !is_an_alpha2(alpha2))
++		return -EINVAL;
+ 
+ 	request = kzalloc(sizeof(struct regulatory_request), GFP_KERNEL);
+ 	if (!request)

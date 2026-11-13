@@ -1,0 +1,20 @@
+diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
+index bdc95bd7a..7814d38b8 100644
+--- a/net/can/j1939/transport.c
++++ b/net/can/j1939/transport.c
+@@ -1079,10 +1079,12 @@ static bool j1939_session_deactivate(struct j1939_session *session)
+ 	bool active;
+ 
+ 	j1939_session_list_lock(priv);
+-	/* This function should be called with a session ref-count of at
+-	 * least 2.
++	/* An active session must be held by both the caller and the active
++	 * session list.
+ 	 */
+-	WARN_ON_ONCE(kref_read(&session->kref) < 2);
++	if (session->state >= J1939_SESSION_ACTIVE &&
++	    session->state < J1939_SESSION_ACTIVE_MAX)
++		WARN_ON_ONCE(kref_read(&session->kref) < 2);
+ 	active = j1939_session_deactivate_locked(session);
+ 	j1939_session_list_unlock(priv);
+ 

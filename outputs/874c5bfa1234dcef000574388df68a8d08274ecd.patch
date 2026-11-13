@@ -1,0 +1,12 @@
+diff --git a/fs/hfsplus/btree.c b/fs/hfsplus/btree.c
+index 9e1732a2b..e3bc78e3d 100644
+--- a/fs/hfsplus/btree.c
++++ b/fs/hfsplus/btree.c
+@@ -276,6 +276,7 @@ void hfs_btree_close(struct hfs_btree *tree)
+ 			tree->node_hash_cnt--;
+ 		}
+ 	}
++	tree->inode->i_mapping->a_ops = &hfsplus_aops;
+ 	iput(tree->inode);
+ 	kfree(tree);
+ }

@@ -1,0 +1,12 @@
+diff --git a/fs/hfsplus/inode.c b/fs/hfsplus/inode.c
+index aeab83ed1..6440d00c6 100644
+--- a/fs/hfsplus/inode.c
++++ b/fs/hfsplus/inode.c
+@@ -432,7 +432,6 @@ struct inode *hfsplus_new_inode(struct super_block *sb, struct inode *dir,
+ 	} else
+ 		sbi->file_count++;
+ 	insert_inode_hash(inode);
+-	mark_inode_dirty(inode);
+ 	hfsplus_mark_mdb_dirty(sb);
+ 
+ 	return inode;

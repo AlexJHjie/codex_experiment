@@ -1,0 +1,14 @@
+diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
+index 7647ecfa0..bb10234ac 100644
+--- a/net/netfilter/nf_tables_api.c
++++ b/net/netfilter/nf_tables_api.c
+@@ -7546,7 +7546,8 @@ static int nf_tables_commit(struct net *net, struct sk_buff *skb)
+ 		switch (trans->msg_type) {
+ 		case NFT_MSG_NEWTABLE:
+ 			if (nft_trans_table_update(trans)) {
+-				if (!nft_trans_table_enable(trans)) {
++				if (!nft_trans_table_enable(trans) &&
++				    nft_is_active(net, trans->ctx.table)) {
+ 					nf_tables_table_disable(net,
+ 								trans->ctx.table);
+ 					trans->ctx.table->flags |= NFT_TABLE_F_DORMANT;

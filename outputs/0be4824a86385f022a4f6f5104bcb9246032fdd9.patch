@@ -1,0 +1,29 @@
+diff --git a/sound/core/oss/pcm_plugin.c b/sound/core/oss/pcm_plugin.c
+index 061ba06bc..b3815bb6d 100644
+--- a/sound/core/oss/pcm_plugin.c
++++ b/sound/core/oss/pcm_plugin.c
+@@ -25,6 +25,7 @@
+ #endif
+ 
+ #include <linux/slab.h>
++#include <linux/overflow.h>
+ #include <linux/time.h>
+ #include <linux/vmalloc.h>
+ #include <sound/core.h>
+@@ -62,10 +63,15 @@ static int snd_pcm_plugin_alloc(struct snd_pcm_plugin *plugin, snd_pcm_uframes_t
+ 	width = snd_pcm_format_physical_width(format->format);
+ 	if (width < 0)
+ 		return width;
+-	size = frames * format->channels * width;
++	if (check_mul_overflow((size_t)frames, (size_t)format->channels,
++			       &size) ||
++	    check_mul_overflow(size, (size_t)width, &size))
++		return -ENOMEM;
+ 	if (snd_BUG_ON(size % 8))
+ 		return -ENXIO;
+ 	size /= 8;
++	if (size > INT_MAX)
++		return -ENOMEM;
+ 	if (plugin->buf_frames < frames) {
+ 		kvfree(plugin->buf);
+ 		plugin->buf = kvzalloc(size, GFP_KERNEL);

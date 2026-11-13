@@ -1,0 +1,65 @@
+diff --git a/net/netfilter/nfnetlink_cttimeout.c b/net/netfilter/nfnetlink_cttimeout.c
+index e7a50af1b..c46e454d7 100644
+--- a/net/netfilter/nfnetlink_cttimeout.c
++++ b/net/netfilter/nfnetlink_cttimeout.c
+@@ -388,8 +388,24 @@ cttimeout_default_fill_info(struct net *net, struct sk_buff *skb, u32 portid,
+ 	struct nfgenmsg *nfmsg;
+ 	unsigned int flags = portid ? NLM_F_MULTI : 0;
+ 	struct nlattr *nest_parms;
++	struct nlattr **tb;
++	void *timeout;
+ 	int ret;
+ 
++	timeout = kmalloc(l4proto->ctnl_timeout.obj_size, GFP_KERNEL);
++	if (!timeout)
++		return -ENOMEM;
++
++	tb = kcalloc(l4proto->ctnl_timeout.nlattr_max + 1, sizeof(*tb),
++		     GFP_KERNEL);
++	if (!tb)
++		goto err_free_timeout;
++
++	ret = l4proto->ctnl_timeout.nlattr_to_obj(tb, net, timeout);
++	kfree(tb);
++	if (ret < 0)
++		goto err_free_timeout;
++
+ 	event = nfnl_msg_type(NFNL_SUBSYS_CTNETLINK_TIMEOUT, event);
+ 	nlh = nlmsg_put(skb, portid, seq, event, sizeof(*nfmsg), flags);
+ 	if (nlh == NULL)
+@@ -408,18 +424,21 @@ cttimeout_default_fill_info(struct net *net, struct sk_buff *skb, u32 portid,
+ 	if (!nest_parms)
+ 		goto nla_put_failure;
+ 
+-	ret = l4proto->ctnl_timeout.obj_to_nlattr(skb, NULL);
++	ret = l4proto->ctnl_timeout.obj_to_nlattr(skb, timeout);
+ 	if (ret < 0)
+ 		goto nla_put_failure;
+ 
+ 	nla_nest_end(skb, nest_parms);
+ 
+ 	nlmsg_end(skb, nlh);
++	kfree(timeout);
+ 	return skb->len;
+ 
+ nlmsg_failure:
+ nla_put_failure:
+ 	nlmsg_cancel(skb, nlh);
++err_free_timeout:
++	kfree(timeout);
+ 	return -1;
+ }
+ 
+@@ -470,7 +489,11 @@ static int cttimeout_default_get(struct net *net, struct sock *ctnl,
+ 		ret = 0;
+ 
+ 	/* this avoids a loop in nfnetlink. */
+-	return ret == -EAGAIN ? -ENOBUFS : ret;
++	if (ret == -EAGAIN)
++		ret = -ENOBUFS;
++
++	nf_ct_l4proto_put(l4proto);
++	return ret;
+ err:
+ 	nf_ct_l4proto_put(l4proto);
+ 	return err;
