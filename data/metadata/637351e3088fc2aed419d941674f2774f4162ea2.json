@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "637351e3088fc2aed419d941674f2774f4162ea2",
+  "title": "BUG: bad usercopy in con_font_op",
+  "display-title": "BUG: bad usercopy in con_font_op",
+  "status": "fixed",
+  "subsystems": [
+    "hardening",
+    "mm"
+  ],
+  "crashes": [
+    {
+      "title": "BUG: bad usercopy in con_font_op",
+      "syz-reproducer": "/text?tag=ReproSyz&x=10b71504c80000",
+      "c-reproducer": "/text?tag=ReproC&x=16f02d9cc80000",
+      "kernel-config": "/text?tag=KernelConfig&x=cab35c936731a347",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=2eb29d59ddf02e39774abfb60b2030b0b7e27c1f",
+      "kernel-source-commit": "2eb29d59ddf02e39774abfb60b2030b0b7e27c1f",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/f8902b5747fbe3d5b860bd782eec63fc9c7da6e7",
+      "syzkaller-commit": "f8902b5747fbe3d5b860bd782eec63fc9c7da6e7",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=16d6d282c80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

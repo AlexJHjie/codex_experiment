@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "c861c927f694825cea94240c7acf698eccb2a8c2",
+  "title": "general protection fault in nilfs_palloc_commit_free_entry",
+  "display-title": "general protection fault in nilfs_palloc_commit_free_entry",
+  "status": "fixed",
+  "subsystems": [
+    "nilfs"
+  ],
+  "crashes": [
+    {
+      "title": "general protection fault in nilfs_palloc_commit_free_entry",
+      "syz-reproducer": "/text?tag=ReproSyz&x=15d81572880000",
+      "c-reproducer": "/text?tag=ReproC&x=162b0a36880000",
+      "kernel-config": "/text?tag=KernelConfig&x=afc317c0f52ce670",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=440b7895c990a63869a9d55e5c2502dd501a124e",
+      "kernel-source-commit": "440b7895c990a63869a9d55e5c2502dd501a124e",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/c0b80a55c9c8cfe75e77c555ed0d4ae7aa373cc2",
+      "syzkaller-commit": "c0b80a55c9c8cfe75e77c555ed0d4ae7aa373cc2",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=11c81ad6880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

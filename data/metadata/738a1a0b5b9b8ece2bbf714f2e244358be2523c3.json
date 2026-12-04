@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "738a1a0b5b9b8ece2bbf714f2e244358be2523c3",
+  "title": "INFO: task hung in pipe_release",
+  "display-title": "INFO: task hung in pipe_release (4)",
+  "status": "fixed",
+  "subsystems": [
+    "fs"
+  ],
+  "crashes": [
+    {
+      "title": "INFO: task hung in pipe_release",
+      "syz-reproducer": "/text?tag=ReproSyz&x=12a86682a80000",
+      "c-reproducer": "/text?tag=ReproC&x=1520ab6ca80000",
+      "kernel-config": "/text?tag=KernelConfig&x=150188feee7071a7",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=3f01e9fed8454dcd89727016c3e5b2fbb8f8e50c",
+      "kernel-source-commit": "3f01e9fed8454dcd89727016c3e5b2fbb8f8e50c",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/2f19aa4f873578acf44b3bf4d4ae98e52c2817ca",
+      "syzkaller-commit": "2f19aa4f873578acf44b3bf4d4ae98e52c2817ca",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=15d7ddf8a80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

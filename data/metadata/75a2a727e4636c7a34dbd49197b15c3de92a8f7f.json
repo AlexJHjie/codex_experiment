@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "75a2a727e4636c7a34dbd49197b15c3de92a8f7f",
+  "title": "WARNING in hugetlb_wp",
+  "display-title": "WARNING in hugetlb_wp",
+  "status": "fixed",
+  "subsystems": [
+    "mm"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in hugetlb_wp",
+      "syz-reproducer": "/text?tag=ReproSyz&x=112217b4880000",
+      "c-reproducer": "/text?tag=ReproC&x=105f4616880000",
+      "kernel-config": "/text?tag=KernelConfig&x=a66c6c673fb555e8",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=247f34f7b80357943234f93f247a1ae6b6c3a740",
+      "kernel-source-commit": "247f34f7b80357943234f93f247a1ae6b6c3a740",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/ff2fe65db3b673b60a5c11df17a3de7f1ec2b96e",
+      "syzkaller-commit": "ff2fe65db3b673b60a5c11df17a3de7f1ec2b96e",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=173c39ba880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

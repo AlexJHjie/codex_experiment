@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "accafa9281766c4630ea5aeaad0d83decd70406d",
+  "title": "KASAN: slab-use-after-free Read in nilfs_load_inode_block",
+  "display-title": "KASAN: slab-use-after-free Read in nilfs_load_inode_block (2)",
+  "status": "fixed",
+  "subsystems": [
+    "nilfs"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: slab-use-after-free Read in nilfs_load_inode_block",
+      "syz-reproducer": "/text?tag=ReproSyz&x=15176d81a80000",
+      "c-reproducer": "/text?tag=ReproC&x=132d93d9a80000",
+      "kernel-config": "/text?tag=KernelConfig&x=5d10d93e1ae1f229",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=5f0bc0b042fc77ff70e14c790abdec960cde4ec1",
+      "kernel-source-commit": "5f0bc0b042fc77ff70e14c790abdec960cde4ec1",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/41fe1bae463b32861fb14e967372da7e318bc6e1",
+      "syzkaller-commit": "41fe1bae463b32861fb14e967372da7e318bc6e1",
+      "compiler-description": "Debian clang version 15.0.6, GNU ld (GNU Binutils for Debian) 2.40",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=15c7ca86a80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

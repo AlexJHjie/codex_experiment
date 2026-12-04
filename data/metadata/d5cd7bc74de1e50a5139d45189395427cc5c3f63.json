@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "d5cd7bc74de1e50a5139d45189395427cc5c3f63",
+  "title": "general protection fault in btf_array_resolve",
+  "display-title": "general protection fault in btf_array_resolve",
+  "status": "fixed",
+  "subsystems": [
+    "bpf"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=17695e31a00000",
+      "c-reproducer": "/text?tag=ReproC&x=1000362aa00000",
+      "kernel-config": "/text?tag=KernelConfig&x=28ec3437a5394ee0",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=bed3c0d84e7e25c8e0964d297794f4c215b01f33",
+      "kernel-source-commit": "bed3c0d84e7e25c8e0964d297794f4c215b01f33",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/34bf9440bd06034f86b5d9ac8afbf078129cbdae",
+      "syzkaller-commit": "34bf9440bd06034f86b5d9ac8afbf078129cbdae",
+      "compiler-description": "clang version 9.0.0 (/home/glider/llvm/clang 80fee25776c2fb61e74c1ecb1a523375c2500b69)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=106376c6a00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

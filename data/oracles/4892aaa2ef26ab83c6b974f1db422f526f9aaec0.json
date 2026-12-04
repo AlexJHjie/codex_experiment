@@ -1,0 +1,9 @@
+{
+  "case_id": "4892aaa2ef26ab83c6b974f1db422f526f9aaec0",
+  "files": [
+    "drivers/video/fbdev/core/bitblit.c",
+    "drivers/video/fbdev/core/fbcon_ccw.c",
+    "drivers/video/fbdev/core/fbcon_cw.c",
+    "drivers/video/fbdev/core/fbcon_ud.c"
+  ]
+}

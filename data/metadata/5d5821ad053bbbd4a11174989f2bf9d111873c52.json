@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "5d5821ad053bbbd4a11174989f2bf9d111873c52",
+  "title": "kernel BUG in fou_build_udp",
+  "display-title": "kernel BUG in fou_build_udp",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "kernel BUG in fou_build_udp",
+      "syz-reproducer": "/text?tag=ReproSyz&x=14943588280000",
+      "c-reproducer": "/text?tag=ReproC&x=175b5b3c280000",
+      "kernel-config": "/text?tag=KernelConfig&x=a498c8d56f06ff6c",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=89b7fd5d7f3ceda236cc1d0026986a5f57ecaf4a",
+      "kernel-source-commit": "89b7fd5d7f3ceda236cc1d0026986a5f57ecaf4a",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/b591883083486fa625ad707452e97a9a8f282a64",
+      "syzkaller-commit": "b591883083486fa625ad707452e97a9a8f282a64",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=16a77938280000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

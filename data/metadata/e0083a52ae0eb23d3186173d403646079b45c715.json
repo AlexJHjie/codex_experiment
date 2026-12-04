@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "e0083a52ae0eb23d3186173d403646079b45c715",
+  "title": "KASAN: slab-out-of-bounds Write in usb_hcd_poll_rh_status",
+  "display-title": "KASAN: slab-out-of-bounds Write in usb_hcd_poll_rh_status (2)",
+  "status": "fixed",
+  "subsystems": [
+    "usb"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: slab-out-of-bounds Write in usb_hcd_poll_rh_status",
+      "syz-reproducer": "/text?tag=ReproSyz&x=11b14c1bb00000",
+      "c-reproducer": "/text?tag=ReproC&x=12ab99edb00000",
+      "kernel-config": "/text?tag=KernelConfig&x=2ebd4b29568807bc",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=eec4df26e24e978e49ccf9bcf49ca0f2ccdaeffe",
+      "kernel-source-commit": "eec4df26e24e978e49ccf9bcf49ca0f2ccdaeffe",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/2e49f10dbbcec83bf0aa7651c827503e1faec44c",
+      "syzkaller-commit": "2e49f10dbbcec83bf0aa7651c827503e1faec44c",
+      "compiler-description": "Debian clang version 11.0.1-2, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=17468659b00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "4f6ce6f5223c2c8e75c92ce8cb619b227a8b0277",
+  "title": "KASAN: use-after-free Read in tipc_nl_node_dump_link",
+  "display-title": "KASAN: use-after-free Read in tipc_nl_node_dump_link",
+  "status": "fixed",
+  "subsystems": [
+    "tipc"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=17b1b023100000",
+      "c-reproducer": "/text?tag=ReproC&x=1181ecb1100000",
+      "kernel-config": "/text?tag=KernelConfig&x=bf3aec367b9ab569",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=4a21185cda0fbb860580eeeb4f1a70a9cda332a4",
+      "kernel-source-commit": "4a21185cda0fbb860580eeeb4f1a70a9cda332a4",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/aea82c003a1826ebd9bf53194bb40fe911f9c23e",
+      "syzkaller-commit": "aea82c003a1826ebd9bf53194bb40fe911f9c23e",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=13ff4b75100000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "cd246a3e7f0fd69a115b910b3b2cf6fa96351278",
+  "title": "general protection fault in nilfs_btree_insert",
+  "display-title": "general protection fault in nilfs_btree_insert",
+  "status": "fixed",
+  "subsystems": [
+    "nilfs"
+  ],
+  "crashes": [
+    {
+      "title": "general protection fault in nilfs_btree_insert",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1243578c480000",
+      "c-reproducer": "/text?tag=ReproC&x=1506f1ac480000",
+      "kernel-config": "/text?tag=KernelConfig&x=4e2d7bfa2d6d5a76",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=51094a24b85e29138b7fa82ef1e1b4fe19c90046",
+      "kernel-source-commit": "51094a24b85e29138b7fa82ef1e1b4fe19c90046",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/9da18ae8fa827d046ef8da48cc23c97418553c23",
+      "syzkaller-commit": "9da18ae8fa827d046ef8da48cc23c97418553c23",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1236caa8480000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "fc06b7648458c074fcb68b09007fdc1877827791",
+  "title": "WARNING in idr_get_next",
+  "display-title": "WARNING in idr_get_next",
+  "status": "fixed",
+  "subsystems": [
+    "arm-msm",
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=17a1352e900000",
+      "c-reproducer": "/text?tag=ReproC&x=11fdaf41900000",
+      "kernel-config": "/text?tag=KernelConfig&x=891ca5711a9f1650",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=4d41ead6ead97c3730bbd186a601a64828668f01",
+      "kernel-source-commit": "4d41ead6ead97c3730bbd186a601a64828668f01",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/d5a3ae1f760e7cb2cd5a721d9645ae22eae114fe",
+      "syzkaller-commit": "d5a3ae1f760e7cb2cd5a721d9645ae22eae114fe",
+      "compiler-description": "clang version 10.0.0 (https://github.com/llvm/llvm-project/ c2443155a0fb245c8f17f2c1c72b6ea391e86e81)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=179f19de900000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

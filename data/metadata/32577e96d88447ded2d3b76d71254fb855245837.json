@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "32577e96d88447ded2d3b76d71254fb855245837",
+  "title": "KASAN: use-after-free Read in bit_putcs",
+  "display-title": "KASAN: use-after-free Read in bit_putcs",
+  "status": "fixed",
+  "subsystems": [
+    "fbdev"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=143d11d3900000",
+      "c-reproducer": "/text?tag=ReproC&x=150d16e5900000",
+      "kernel-config": "/text?tag=KernelConfig&x=240e2ebab67245c7",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=171d4ff79f965c1f164705ef0aaea102a6ad238b",
+      "kernel-source-commit": "171d4ff79f965c1f164705ef0aaea102a6ad238b",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/4a006f636cdc7ecce6c16385b5aee54ddb717c2a",
+      "syzkaller-commit": "4a006f636cdc7ecce6c16385b5aee54ddb717c2a",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=10c2f79b900000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,6 @@
+{
+  "case_id": "cfaa72b0f8cf807081aad90d4fe7c2442f0bf12b",
+  "files": [
+    "net/vmw_vsock/vsock_loopback.c"
+  ]
+}

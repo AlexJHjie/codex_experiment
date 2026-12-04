@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "0987d64a09e1eb9642824a088eb331dbdb2db644",
+  "title": "WARNING in check_map_prog_compatibility",
+  "display-title": "WARNING in check_map_prog_compatibility",
+  "status": "fixed",
+  "subsystems": [
+    "bpf"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in check_map_prog_compatibility",
+      "syz-reproducer": "/text?tag=ReproSyz&x=14960370f00000",
+      "c-reproducer": "/text?tag=ReproC&x=1412ff0f700000",
+      "kernel-config": "/text?tag=KernelConfig&x=9ac56d6828346c4e",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=ce522ba9ef7e2d9fb22a39eb3371c0c64e2a433e",
+      "kernel-source-commit": "ce522ba9ef7e2d9fb22a39eb3371c0c64e2a433e",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/af01ee7dda3c1b644f43230ae466b6dc7ceb97c3",
+      "syzkaller-commit": "af01ee7dda3c1b644f43230ae466b6dc7ceb97c3",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=16c4c538f00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

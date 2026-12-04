@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "08d09127d5fca845e6d94dea344c5b758bc45615",
+  "title": "WARNING: bad unlock balance in rxrpc_do_sendmsg",
+  "display-title": "WARNING: bad unlock balance in rxrpc_do_sendmsg",
+  "status": "fixed",
+  "subsystems": [
+    "afs",
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING: bad unlock balance in rxrpc_do_sendmsg",
+      "syz-reproducer": "/text?tag=ReproSyz&x=10a9dd99b00000",
+      "c-reproducer": "/text?tag=ReproC&x=12fdd6fdb00000",
+      "kernel-config": "/text?tag=KernelConfig&x=48863e33ecce99a5",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=438645193e59e91761ccb3fa55f6ce70b615ff93",
+      "kernel-source-commit": "438645193e59e91761ccb3fa55f6ce70b615ff93",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/e4f103c49590d5ff0c7e416ade15a99f54029f8d",
+      "syzkaller-commit": "e4f103c49590d5ff0c7e416ade15a99f54029f8d",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=14676a0bb00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

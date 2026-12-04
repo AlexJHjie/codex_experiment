@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "fea1767458f80cd02b783a4a317e76c229ffddab",
+  "title": "general protection fault in icmp_timeout_obj_to_nlattr",
+  "display-title": "general protection fault in icmp_timeout_obj_to_nlattr",
+  "status": "fixed",
+  "subsystems": [
+    "netfilter"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=10443183400000",
+      "c-reproducer": "/text?tag=ReproC&x=12bbbe83400000",
+      "kernel-config": "/text?tag=KernelConfig&x=13e789936c182ce7",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=310c7585e8300ddc46211df0757c11e4299ec482",
+      "kernel-source-commit": "310c7585e8300ddc46211df0757c11e4299ec482",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/897810904389a6c30278f70a21669dbf7843bd70",
+      "syzkaller-commit": "897810904389a6c30278f70a21669dbf7843bd70",
+      "compiler-description": "gcc (GCC) 8.0.1 20180413 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1384290b400000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

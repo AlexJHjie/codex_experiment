@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "31a3f2ad09a571fb7a5212efc400ce6bfc82e04c",
+  "title": "kernel BUG in ext4_es_cache_extent",
+  "display-title": "kernel BUG in ext4_es_cache_extent",
+  "status": "fixed",
+  "subsystems": [
+    "ext4"
+  ],
+  "crashes": [
+    {
+      "title": "kernel BUG in ext4_es_cache_extent",
+      "syz-reproducer": "/text?tag=ReproSyz&x=124e0abfb00000",
+      "c-reproducer": "/text?tag=ReproC&x=1758f610700000",
+      "kernel-config": "/text?tag=KernelConfig&x=b4a89edfcc8f7c74",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=9f7fb8de5d9bac17b6392a14af40baf555d9129b",
+      "kernel-source-commit": "9f7fb8de5d9bac17b6392a14af40baf555d9129b",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/4ebb27982f8984ed57466f87099acc0b250a1b5c",
+      "syzkaller-commit": "4ebb27982f8984ed57466f87099acc0b250a1b5c",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12d1da24700000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

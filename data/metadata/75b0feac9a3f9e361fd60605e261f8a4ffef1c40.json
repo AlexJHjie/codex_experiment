@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "75b0feac9a3f9e361fd60605e261f8a4ffef1c40",
+  "title": "BUG: unable to handle kernel paging request in truncate_inode_partial_folio",
+  "display-title": "BUG: unable to handle kernel paging request in truncate_inode_partial_folio",
+  "status": "fixed",
+  "subsystems": [
+    "fs",
+    "mm"
+  ],
+  "crashes": [
+    {
+      "title": "BUG: unable to handle kernel paging request in truncate_inode_partial_folio",
+      "syz-reproducer": "/text?tag=ReproSyz&x=140f9ba8080000",
+      "c-reproducer": "/text?tag=ReproC&x=15495188080000",
+      "kernel-config": "/text?tag=KernelConfig&x=833001d0819ddbc9",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=941e3e7912696b9fbe3586083a7c2e102cee7a87",
+      "kernel-source-commit": "941e3e7912696b9fbe3586083a7c2e102cee7a87",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/ef82eb2c4a4a718bdb87ccd783a1d6431ec2faf8",
+      "syzkaller-commit": "ef82eb2c4a4a718bdb87ccd783a1d6431ec2faf8",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=146fef90080000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

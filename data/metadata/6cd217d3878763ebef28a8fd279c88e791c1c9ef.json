@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "6cd217d3878763ebef28a8fd279c88e791c1c9ef",
+  "title": "memory leak in copy_process",
+  "display-title": "memory leak in copy_process (5)",
+  "status": "fixed",
+  "subsystems": [
+    "kernel"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in copy_process",
+      "syz-reproducer": "/text?tag=ReproSyz&x=14cb6df2c80000",
+      "c-reproducer": "/text?tag=ReproC&x=177b81e4c80000",
+      "kernel-config": "/text?tag=KernelConfig&x=f5733ca1757172ad",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=2eb29d59ddf02e39774abfb60b2030b0b7e27c1f",
+      "kernel-source-commit": "2eb29d59ddf02e39774abfb60b2030b0b7e27c1f",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/f8902b5747fbe3d5b860bd782eec63fc9c7da6e7",
+      "syzkaller-commit": "f8902b5747fbe3d5b860bd782eec63fc9c7da6e7",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=16544754c80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

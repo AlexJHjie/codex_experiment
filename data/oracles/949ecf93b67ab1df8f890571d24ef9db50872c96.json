@@ -1,0 +1,7 @@
+{
+  "case_id": "949ecf93b67ab1df8f890571d24ef9db50872c96",
+  "files": [
+    "fs/afs/main.c",
+    "net/rxrpc/af_rxrpc.c"
+  ]
+}

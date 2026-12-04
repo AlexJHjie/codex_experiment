@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "47ff89a13ed39d393e043ec2715452a5b23ce8b2",
+  "title": "INFO: task hung in write_cache_pages",
+  "display-title": "INFO: task hung in write_cache_pages (2)",
+  "status": "fixed",
+  "subsystems": [
+    "mm",
+    "fs"
+  ],
+  "crashes": [
+    {
+      "title": "INFO: task hung in write_cache_pages",
+      "syz-reproducer": "/text?tag=ReproSyz&x=16dc6960c80000",
+      "c-reproducer": "/text?tag=ReproC&x=16f39d50c80000",
+      "kernel-config": "/text?tag=KernelConfig&x=cbfa7a73c540248d",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=489fa31ea873282b41046d412ec741f93946fc2d",
+      "kernel-source-commit": "489fa31ea873282b41046d412ec741f93946fc2d",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/ee50e71ca65deab5f014ff0481809c7b2afa5427",
+      "syzkaller-commit": "ee50e71ca65deab5f014ff0481809c7b2afa5427",
+      "compiler-description": "Debian clang version 15.0.7, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=149dd650c80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

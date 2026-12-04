@@ -1,0 +1,51 @@
+Warning: Permanently added '10.128.0.114' (ECDSA) to the list of known hosts.
+executing program
+executing program
+BUG: memory leak
+unreferenced object 0xffff888108d3e100 (size 128):
+  comm "syz-executor481", pid 3600, jiffies 4294946055 (age 12.610s)
+  hex dump (first 32 bytes):
+    97 2b 7b 85 ff ff ff ff c8 70 67 04 81 88 ff ff  .+{......pg.....
+    04 00 00 00 a4 01 00 00 00 00 00 00 00 00 00 00  ................
+  backtrace:
+    [<ffffffff814aa033>] kmemdup+0x23/0x50 mm/util.c:128
+    [<ffffffff841ce044>] kmemdup include/linux/fortify-string.h:304 [inline]
+    [<ffffffff841ce044>] smc_sysctl_net_init+0x34/0xe0 net/smc/smc_sysctl.c:39
+    [<ffffffff841a03a3>] smc_net_init+0x13/0x40 net/smc/af_smc.c:3184
+    [<ffffffff8380508e>] ops_init+0x4e/0x190 net/core/net_namespace.c:134
+    [<ffffffff838053b1>] setup_net+0x1e1/0x3f0 net/core/net_namespace.c:325
+    [<ffffffff83805be0>] copy_net_ns+0x1a0/0x3e0 net/core/net_namespace.c:471
+    [<ffffffff81279c59>] create_new_namespaces+0x199/0x4f0 kernel/nsproxy.c:110
+    [<ffffffff8127a5bb>] unshare_nsproxy_namespaces+0x9b/0x120 kernel/nsproxy.c:226
+    [<ffffffff8123adbe>] ksys_unshare+0x2fe/0x600 kernel/fork.c:3129
+    [<ffffffff8123b0d2>] __do_sys_unshare kernel/fork.c:3200 [inline]
+    [<ffffffff8123b0d2>] __se_sys_unshare kernel/fork.c:3198 [inline]
+    [<ffffffff8123b0d2>] __x64_sys_unshare+0x12/0x20 kernel/fork.c:3198
+    [<ffffffff8452c7b5>] do_syscall_x64 arch/x86/entry/common.c:50 [inline]
+    [<ffffffff8452c7b5>] do_syscall_64+0x35/0xb0 arch/x86/entry/common.c:80
+    [<ffffffff84600068>] entry_SYSCALL_64_after_hwframe+0x44/0xae
+
+BUG: memory leak
+unreferenced object 0xffff888108dfdf00 (size 128):
+  comm "syz-executor481", pid 3603, jiffies 4294946581 (age 7.350s)
+  hex dump (first 32 bytes):
+    97 2b 7b 85 ff ff ff ff c8 70 67 04 81 88 ff ff  .+{......pg.....
+    04 00 00 00 a4 01 00 00 00 00 00 00 00 00 00 00  ................
+  backtrace:
+    [<ffffffff814aa033>] kmemdup+0x23/0x50 mm/util.c:128
+    [<ffffffff841ce044>] kmemdup include/linux/fortify-string.h:304 [inline]
+    [<ffffffff841ce044>] smc_sysctl_net_init+0x34/0xe0 net/smc/smc_sysctl.c:39
+    [<ffffffff841a03a3>] smc_net_init+0x13/0x40 net/smc/af_smc.c:3184
+    [<ffffffff8380508e>] ops_init+0x4e/0x190 net/core/net_namespace.c:134
+    [<ffffffff838053b1>] setup_net+0x1e1/0x3f0 net/core/net_namespace.c:325
+    [<ffffffff83805be0>] copy_net_ns+0x1a0/0x3e0 net/core/net_namespace.c:471
+    [<ffffffff81279c59>] create_new_namespaces+0x199/0x4f0 kernel/nsproxy.c:110
+    [<ffffffff8127a5bb>] unshare_nsproxy_namespaces+0x9b/0x120 kernel/nsproxy.c:226
+    [<ffffffff8123adbe>] ksys_unshare+0x2fe/0x600 kernel/fork.c:3129
+    [<ffffffff8123b0d2>] __do_sys_unshare kernel/fork.c:3200 [inline]
+    [<ffffffff8123b0d2>] __se_sys_unshare kernel/fork.c:3198 [inline]
+    [<ffffffff8123b0d2>] __x64_sys_unshare+0x12/0x20 kernel/fork.c:3198
+    [<ffffffff8452c7b5>] do_syscall_x64 arch/x86/entry/common.c:50 [inline]
+    [<ffffffff8452c7b5>] do_syscall_64+0x35/0xb0 arch/x86/entry/common.c:80
+    [<ffffffff84600068>] entry_SYSCALL_64_after_hwframe+0x44/0xae
+

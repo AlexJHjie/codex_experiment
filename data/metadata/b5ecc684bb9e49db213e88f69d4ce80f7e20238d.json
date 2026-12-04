@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "b5ecc684bb9e49db213e88f69d4ce80f7e20238d",
+  "title": "possible deadlock in nci_start_poll",
+  "display-title": "possible deadlock in nci_start_poll",
+  "status": "fixed",
+  "subsystems": [
+    "net",
+    "nfc"
+  ],
+  "crashes": [
+    {
+      "title": "possible deadlock in nci_start_poll",
+      "syz-reproducer": "/text?tag=ReproSyz&x=177ba9ae880000",
+      "c-reproducer": "/text?tag=ReproC&x=17458169880000",
+      "kernel-config": "/text?tag=KernelConfig&x=31242cbb858881d2",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=094226ad94f471a9f19e8f8e7140a09c2625abaa",
+      "kernel-source-commit": "094226ad94f471a9f19e8f8e7140a09c2625abaa",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/943f4cb8411ec16e466b0bb48bd6bcdbc526f442",
+      "syzkaller-commit": "943f4cb8411ec16e466b0bb48bd6bcdbc526f442",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=171296b9880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "4ed0d6eea4561854b366170155a78652da4cef29",
+  "title": "UBSAN: shift-out-of-bounds in vhci_hub_control",
+  "display-title": "UBSAN: shift-out-of-bounds in vhci_hub_control",
+  "status": "fixed",
+  "subsystems": [
+    "usb"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=15f4f137500000",
+      "c-reproducer": "/text?tag=ReproC&x=1115f30f500000",
+      "kernel-config": "/text?tag=KernelConfig&x=f7c39e7211134bc0",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=a409ed156a90093a03fe6a93721ddf4c591eac87",
+      "kernel-source-commit": "a409ed156a90093a03fe6a93721ddf4c591eac87",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/04201c0669446145fd9c347c5538da0ca13ff29b",
+      "syzkaller-commit": "04201c0669446145fd9c347c5538da0ca13ff29b",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=16443487500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

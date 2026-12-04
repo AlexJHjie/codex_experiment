@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "0d0ea881c98701d8dcee7f48b634a84962689fa1",
+  "title": "memory leak in hwsim_new_radio_nl",
+  "display-title": "memory leak in hwsim_new_radio_nl",
+  "status": "fixed",
+  "subsystems": [
+    "wireless"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in hwsim_new_radio_nl",
+      "syz-reproducer": "/text?tag=ReproSyz&x=10b4577c280000",
+      "c-reproducer": "/text?tag=ReproC&x=14a9e29e280000",
+      "kernel-config": "/text?tag=KernelConfig&x=fa9562c0bfb72fa2",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=105131df9c3b27673392a6b7ff356360188dc869",
+      "kernel-source-commit": "105131df9c3b27673392a6b7ff356360188dc869",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/adb9a3cd3732374cec4a7914bb6db944c1b16ef2",
+      "syzkaller-commit": "adb9a3cd3732374cec4a7914bb6db944c1b16ef2",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=17223b4c280000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "52eac4b79cfb13db9907627c1afc185252168cdc",
+  "title": "UBSAN: shift-out-of-bounds in snd_usbmidi_get_ms_info",
+  "display-title": "UBSAN: shift-out-of-bounds in snd_usbmidi_get_ms_info",
+  "status": "fixed",
+  "subsystems": [
+    "alsa",
+    "usb"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1421ec47500000",
+      "c-reproducer": "/text?tag=ReproC&x=12bfa077500000",
+      "kernel-config": "/text?tag=KernelConfig&x=98408202fed1f636",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=8653b778e454a7708847aeafe689bce07aeeb94e",
+      "kernel-source-commit": "8653b778e454a7708847aeafe689bce07aeeb94e",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/04201c0669446145fd9c347c5538da0ca13ff29b",
+      "syzkaller-commit": "04201c0669446145fd9c347c5538da0ca13ff29b",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=16822ea3500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

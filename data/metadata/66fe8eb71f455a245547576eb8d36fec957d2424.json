@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "66fe8eb71f455a245547576eb8d36fec957d2424",
+  "title": "memory leak in hub_event",
+  "display-title": "memory leak in hub_event",
+  "status": "fixed",
+  "subsystems": [
+    "usb"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=14925089500000",
+      "c-reproducer": "/text?tag=ReproC&x=16810051500000",
+      "kernel-config": "/text?tag=KernelConfig&x=c5353ac514ca5a43",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=4d02da974ea85a62074efedf354e82778f910d82",
+      "kernel-source-commit": "4d02da974ea85a62074efedf354e82778f910d82",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/0767f13fbd87c99aea7893eb64199b76be42cd61",
+      "syzkaller-commit": "0767f13fbd87c99aea7893eb64199b76be42cd61",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1117ad0e500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

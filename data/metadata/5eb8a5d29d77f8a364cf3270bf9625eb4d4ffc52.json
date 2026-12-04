@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "5eb8a5d29d77f8a364cf3270bf9625eb4d4ffc52",
+  "title": "UBSAN: shift-out-of-bounds in dbAllocBits",
+  "display-title": "UBSAN: shift-out-of-bounds in dbAllocBits",
+  "status": "fixed",
+  "subsystems": [
+    "jfs"
+  ],
+  "crashes": [
+    {
+      "title": "UBSAN: shift-out-of-bounds in dbAllocBits",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1322ae34880000",
+      "c-reproducer": "/text?tag=ReproC&x=10403c94880000",
+      "kernel-config": "/text?tag=KernelConfig&x=d19f5d16783f901",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=a6afa4199d3d038fbfdff5511f7523b0e30cb774",
+      "kernel-source-commit": "a6afa4199d3d038fbfdff5511f7523b0e30cb774",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/aea5da898f473385f3b66c94f8aa49ca9a1c9744",
+      "syzkaller-commit": "aea5da898f473385f3b66c94f8aa49ca9a1c9744",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12d88984880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

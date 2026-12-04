@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "1bc76a5779300075e3466a0e2abcd753df212779",
+  "title": "KASAN: null-ptr-deref Write in __pm_runtime_resume",
+  "display-title": "KASAN: null-ptr-deref Write in __pm_runtime_resume",
+  "status": "fixed",
+  "subsystems": [
+    "pm"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: null-ptr-deref Write in __pm_runtime_resume",
+      "syz-reproducer": "/text?tag=ReproSyz&x=16fde215300000",
+      "c-reproducer": "/text?tag=ReproC&x=11aa9149300000",
+      "kernel-config": "/text?tag=KernelConfig&x=9c32e23fada3a0e4",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=835d31d319d9c8c4eb6cac074643360ba0ecab10",
+      "kernel-source-commit": "835d31d319d9c8c4eb6cac074643360ba0ecab10",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/7eb7e15259fddd67759f90feb2b016da878f76c7",
+      "syzkaller-commit": "7eb7e15259fddd67759f90feb2b016da878f76c7",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.1",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=11980fad300000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

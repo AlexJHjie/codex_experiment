@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "ca2299cf11b3e3d3d0f44ac479410a14eecbd326",
+  "title": "WARNING in idr_alloc",
+  "display-title": "WARNING in idr_alloc",
+  "status": "fixed",
+  "subsystems": [
+    "arm-msm",
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=15252c4b100000",
+      "c-reproducer": "/text?tag=ReproC&x=10159291100000",
+      "kernel-config": "/text?tag=KernelConfig&x=d195fe572fb15312",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=7ae77150d94d3b535c7b85e6b3647113095e79bf",
+      "kernel-source-commit": "7ae77150d94d3b535c7b85e6b3647113095e79bf",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/54566aff1679fc74487d3efb9f7bbfbc21beed4b",
+      "syzkaller-commit": "54566aff1679fc74487d3efb9f7bbfbc21beed4b",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1578cbd1100000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

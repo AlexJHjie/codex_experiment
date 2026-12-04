@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "8dba39eccdf108d625bf6acb2bea1aa0c7e1fd61",
+  "title": "general protection fault in xt_rateest_put",
+  "display-title": "general protection fault in xt_rateest_put",
+  "status": "fixed",
+  "subsystems": [
+    "netfilter"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=13dbd58ee00000",
+      "c-reproducer": "/text?tag=ReproC&x=15eff9e1e00000",
+      "kernel-config": "/text?tag=KernelConfig&x=18698c0c240ba616",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=e69ec487b2c7c82ef99b4b15122f58a2a99289a3",
+      "kernel-source-commit": "e69ec487b2c7c82ef99b4b15122f58a2a99289a3",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/4de4e9f01d7139b72102ae0b8a1e810730467774",
+      "syzkaller-commit": "4de4e9f01d7139b72102ae0b8a1e810730467774",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=15272d49e00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

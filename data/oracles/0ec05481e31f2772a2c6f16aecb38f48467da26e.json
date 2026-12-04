@@ -1,0 +1,7 @@
+{
+  "case_id": "0ec05481e31f2772a2c6f16aecb38f48467da26e",
+  "files": [
+    "kernel/bpf/verifier.c",
+    "tools/testing/selftests/bpf/test_verifier.c"
+  ]
+}

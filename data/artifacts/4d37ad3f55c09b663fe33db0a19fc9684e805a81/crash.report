@@ -1,0 +1,36 @@
+NILFS (loop0): segctord starting. Construction interval = 5 seconds, CP frequency < 30 seconds
+------------[ cut here ]------------
+WARNING: CPU: 0 PID: 3609 at fs/nilfs2/dat.c:186 nilfs_dat_commit_end+0x56b/0x610
+Modules linked in:
+CPU: 0 PID: 3609 Comm: segctord Not tainted 6.0.0-rc7-syzkaller-00081-gc3e0e1e23c70 #0
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 09/22/2022
+RIP: 0010:nilfs_dat_commit_end+0x56b/0x610 fs/nilfs2/dat.c:186
+Code: 48 89 ee 48 83 c4 38 5b 41 5c 41 5d 41 5e 41 5f 5d e9 69 77 03 00 e8 14 49 40 fe e8 0f 46 b9 fd e9 24 fd ff ff e8 05 49 40 fe <0f> 0b e9 75 fc ff ff e8 f9 48 40 fe e8 f4 45 b9 fd 43 80 7c 25 00
+RSP: 0018:ffffc9000389f2a8 EFLAGS: 00010293
+RAX: ffffffff8347407b RBX: ffff888079c311a0 RCX: ffff8880775a9d80
+RDX: 0000000000000000 RSI: 0000000000000003 RDI: 000023d50af30002
+RBP: 0000000000000003 R08: ffffffff83473ce9 R09: ffffed100f211f9b
+R10: ffffed100f211f9b R11: 1ffff1100f211f9a R12: ffff8880723fda40
+R13: ffffc9000389f3b8 R14: ffff888074fb8180 R15: 000023d50af30002
+FS:  0000000000000000(0000) GS:ffff8880b9a00000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fec40ab81d0 CR3: 000000000c88e000 CR4: 00000000003506f0
+DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+DR3: 0000000000000000 DR6: 00000000fffe0ff0 DR7: 0000000000000400
+Call Trace:
+ <TASK>
+ nilfs_dat_commit_update+0x25/0x40 fs/nilfs2/dat.c:236
+ nilfs_direct_propagate+0x215/0x390 fs/nilfs2/direct.c:277
+ nilfs_bmap_propagate+0x6d/0x120 fs/nilfs2/bmap.c:337
+ nilfs_collect_file_data+0x49/0xc0 fs/nilfs2/segment.c:568
+ nilfs_segctor_apply_buffers+0x192/0x380 fs/nilfs2/segment.c:1012
+ nilfs_segctor_scan_file+0x842/0xaf0 fs/nilfs2/segment.c:1061
+ nilfs_segctor_collect_blocks fs/nilfs2/segment.c:1170 [inline]
+ nilfs_segctor_collect fs/nilfs2/segment.c:1497 [inline]
+ nilfs_segctor_do_construct+0x1cce/0x6fe0 fs/nilfs2/segment.c:2039
+ nilfs_segctor_construct+0x143/0x8d0 fs/nilfs2/segment.c:2375
+ nilfs_segctor_thread_construct fs/nilfs2/segment.c:2483 [inline]
+ nilfs_segctor_thread+0x534/0x1180 fs/nilfs2/segment.c:2566
+ kthread+0x266/0x300 kernel/kthread.c:376
+ ret_from_fork+0x1f/0x30 arch/x86/entry/entry_64.S:306
+ </TASK>

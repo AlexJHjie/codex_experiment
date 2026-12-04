@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "26cb120b31cd24d984fc16da67f50fb375c432a7",
+  "title": "KASAN: slab-out-of-bounds Read in pfkey_add",
+  "display-title": "KASAN: slab-out-of-bounds Read in pfkey_add",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=15025687800000",
+      "c-reproducer": "/text?tag=ReproC&x=15704d27800000",
+      "kernel-config": "/text?tag=KernelConfig&x=8525b44abc777c17",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=18b7fd1c93e5204355ddbf2608a097d64df81b88",
+      "kernel-source-commit": "18b7fd1c93e5204355ddbf2608a097d64df81b88",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/7a67784ca8bdc3b26cce2f0ec9a40d2dd9ec9396",
+      "syzkaller-commit": "7a67784ca8bdc3b26cce2f0ec9a40d2dd9ec9396",
+      "compiler-description": "gcc (GCC) 8.0.1 20180413 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=152fce87800000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "44fa54548362cb84e26da7c1bbd356c86c54f36d",
+  "title": "KASAN: stack-out-of-bounds Read in xfrm_state_find",
+  "display-title": "KASAN: stack-out-of-bounds Read in xfrm_state_find (5)",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1231c30b800000",
+      "c-reproducer": "/text?tag=ReproC&x=17c1c37b800000",
+      "kernel-config": "/text?tag=KernelConfig&x=d9b0d91297e224bc",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=10b84daddbec72c6b440216a69de9a9605127f7a",
+      "kernel-source-commit": "10b84daddbec72c6b440216a69de9a9605127f7a",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/dc88925771c47ef787f6f3a7b6756b8f0ce40af5",
+      "syzkaller-commit": "dc88925771c47ef787f6f3a7b6756b8f0ce40af5",
+      "compiler-description": "gcc (GCC) 7.1.1 20170620",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=14a8582b800000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

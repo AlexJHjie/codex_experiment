@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "bb281e89381b9ed55728c274447a575e69a96c35",
+  "title": "general protection fault in ovl_dentry_upper",
+  "display-title": "general protection fault in ovl_dentry_upper",
+  "status": "fixed",
+  "subsystems": [
+    "overlayfs"
+  ],
+  "crashes": [
+    {
+      "title": "general protection fault in ovl_dentry_upper",
+      "syz-reproducer": "/text?tag=ReproSyz&x=10a320fd880000",
+      "c-reproducer": "/text?tag=ReproC&x=10e6b6ed880000",
+      "kernel-config": "/text?tag=KernelConfig&x=6f9416d398342c83",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=fe24a97cf2543e8832e7a2124802e5c32aac05aa",
+      "kernel-source-commit": "fe24a97cf2543e8832e7a2124802e5c32aac05aa",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/5bb7001449cd1dae6cbff2d660374d6d17cbd2c4",
+      "syzkaller-commit": "5bb7001449cd1dae6cbff2d660374d6d17cbd2c4",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12032fe9880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

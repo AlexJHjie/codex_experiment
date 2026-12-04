@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "ffb9228cab75ad9d812af93d19e9637873d18439",
+  "title": "WARNING in ipgre_xmit",
+  "display-title": "WARNING in ipgre_xmit",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in ipgre_xmit",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1770c94df00000",
+      "c-reproducer": "/text?tag=ReproC&x=13b09efbf00000",
+      "kernel-config": "/text?tag=KernelConfig&x=b2eecf68227151e3",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=17d8e3d90b6989419806c1926b894d7d7483a25b",
+      "kernel-source-commit": "17d8e3d90b6989419806c1926b894d7d7483a25b",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/02dddea803b3dcfa0e472bb94d3e540e8f1b457b",
+      "syzkaller-commit": "02dddea803b3dcfa0e472bb94d3e540e8f1b457b",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1704c04ff00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

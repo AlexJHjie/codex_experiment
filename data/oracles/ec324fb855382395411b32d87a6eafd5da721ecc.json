@@ -1,0 +1,6 @@
+{
+  "case_id": "ec324fb855382395411b32d87a6eafd5da721ecc",
+  "files": [
+    "net/sctp/socket.c"
+  ]
+}

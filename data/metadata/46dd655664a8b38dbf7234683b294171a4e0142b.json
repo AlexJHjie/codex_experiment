@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "46dd655664a8b38dbf7234683b294171a4e0142b",
+  "title": "memory leak in class_create",
+  "display-title": "memory leak in class_create",
+  "status": "fixed",
+  "subsystems": [
+    "usb"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in class_create",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1599a2b4280000",
+      "c-reproducer": "/text?tag=ReproC&x=14eb395fc80000",
+      "kernel-config": "/text?tag=KernelConfig&x=5046ebeca744dd40",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=22b8cc3e78f5448b4c5df00303817a9137cd663f",
+      "kernel-source-commit": "22b8cc3e78f5448b4c5df00303817a9137cd663f",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/62df2017e3b1edd786a4c737bd4ccba2b4581d88",
+      "syzkaller-commit": "62df2017e3b1edd786a4c737bd4ccba2b4581d88",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=102048dfc80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

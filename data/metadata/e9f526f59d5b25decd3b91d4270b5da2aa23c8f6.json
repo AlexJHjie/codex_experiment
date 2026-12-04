@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "e9f526f59d5b25decd3b91d4270b5da2aa23c8f6",
+  "title": "general protection fault in __vb2_queue_free",
+  "display-title": "general protection fault in __vb2_queue_free",
+  "status": "fixed",
+  "subsystems": [
+    "media"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=158fdbcb400000",
+      "c-reproducer": "/text?tag=ReproC&x=11d7d06d400000",
+      "kernel-config": "/text?tag=KernelConfig&x=93932074d01b4a5",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=11743c56785c751c087eecdb98713eef796609e0",
+      "kernel-source-commit": "11743c56785c751c087eecdb98713eef796609e0",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/8dbb755a2ec29c46434f3fb35b7bef3aac0c6b3e",
+      "syzkaller-commit": "8dbb755a2ec29c46434f3fb35b7bef3aac0c6b3e",
+      "compiler-description": "gcc (GCC) 8.0.1 20180413 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=119278d5400000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

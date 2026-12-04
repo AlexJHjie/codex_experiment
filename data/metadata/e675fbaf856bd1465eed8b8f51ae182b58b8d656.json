@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "e675fbaf856bd1465eed8b8f51ae182b58b8d656",
+  "title": "KASAN: null-ptr-deref Read in ida_free",
+  "display-title": "KASAN: null-ptr-deref Read in ida_free (3)",
+  "status": "fixed",
+  "subsystems": [
+    "fs"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: null-ptr-deref Read in ida_free",
+      "syz-reproducer": "/text?tag=ReproSyz&x=11639815c80000",
+      "c-reproducer": "/text?tag=ReproC&x=12128b1ec80000",
+      "kernel-config": "/text?tag=KernelConfig&x=acdb62bf488a8fe5",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=da8e7da11e4ba758caf4c149cc8d8cd555aefe5f",
+      "kernel-source-commit": "da8e7da11e4ba758caf4c149cc8d8cd555aefe5f",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/fbf0499acc828df26995835e51d83c3a0117e716",
+      "syzkaller-commit": "fbf0499acc828df26995835e51d83c3a0117e716",
+      "compiler-description": "Debian clang version 15.0.7, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1621e31ec80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

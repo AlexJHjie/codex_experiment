@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "49b6f675bead6969f913a3f7dcef4d28fdd13296",
+  "title": "kernel BUG in validate_mm",
+  "display-title": "kernel BUG in validate_mm (2)",
+  "status": "fixed",
+  "subsystems": [
+    "mm"
+  ],
+  "crashes": [
+    {
+      "title": "kernel BUG in validate_mm",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1511d490a80000",
+      "c-reproducer": "/text?tag=ReproC&x=130e5cfb280000",
+      "kernel-config": "/text?tag=KernelConfig&x=f5e1158c5b2f83bb",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=a901a3568fd26ca9c4a82d8bc5ed5b3ed844d451",
+      "kernel-source-commit": "a901a3568fd26ca9c4a82d8bc5ed5b3ed844d451",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/6e553898b1a72d31248a221bb0bff5bc62fce879",
+      "syzkaller-commit": "6e553898b1a72d31248a221bb0bff5bc62fce879",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=146aa484a80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

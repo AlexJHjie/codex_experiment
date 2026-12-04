@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "b32fa08468c9e84e361296e1bc502283ea202ec6",
+  "title": "KASAN: invalid-free in packet_set_ring",
+  "display-title": "KASAN: invalid-free in packet_set_ring",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: invalid-free in packet_set_ring",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1065ce4db00000",
+      "c-reproducer": "/text?tag=ReproC&x=13760cf5b00000",
+      "kernel-config": "/text?tag=KernelConfig&x=5247c9e141823545",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=a763d5a5abd65797aec3dd1bf01fe2ccbec32967",
+      "kernel-source-commit": "a763d5a5abd65797aec3dd1bf01fe2ccbec32967",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/49ca1f59e37fcf63dc38a6bd2b60fcc47a0a708e",
+      "syzkaller-commit": "49ca1f59e37fcf63dc38a6bd2b60fcc47a0a708e",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=10dac069b00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

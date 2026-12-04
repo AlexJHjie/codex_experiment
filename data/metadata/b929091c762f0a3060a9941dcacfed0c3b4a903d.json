@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "b929091c762f0a3060a9941dcacfed0c3b4a903d",
+  "title": "possible deadlock in j1939_sk_errqueue",
+  "display-title": "possible deadlock in j1939_sk_errqueue",
+  "status": "fixed",
+  "subsystems": [
+    "can"
+  ],
+  "crashes": [
+    {
+      "title": "possible deadlock in j1939_sk_errqueue",
+      "syz-reproducer": "/text?tag=ReproSyz&x=163611bff00000",
+      "c-reproducer": "/text?tag=ReproC&x=157d01e7f00000",
+      "kernel-config": "/text?tag=KernelConfig&x=70e1a4d352a3c6ae",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=24625f7d91fb86b91e14749633a7f022f5866116",
+      "kernel-source-commit": "24625f7d91fb86b91e14749633a7f022f5866116",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/127d1fafc7d808f8bfcbb50170aa1f00b0209dad",
+      "syzkaller-commit": "127d1fafc7d808f8bfcbb50170aa1f00b0209dad",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=16dbd1d7f00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

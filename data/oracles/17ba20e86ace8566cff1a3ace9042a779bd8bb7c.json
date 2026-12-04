@@ -1,0 +1,6 @@
+{
+  "case_id": "17ba20e86ace8566cff1a3ace9042a779bd8bb7c",
+  "files": [
+    "drivers/char/hw_random/virtio-rng.c"
+  ]
+}

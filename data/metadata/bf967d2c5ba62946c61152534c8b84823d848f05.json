@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "bf967d2c5ba62946c61152534c8b84823d848f05",
+  "title": "KASAN: use-after-free Write in dst_release",
+  "display-title": "KASAN: use-after-free Write in dst_release",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1113d54b800000",
+      "c-reproducer": "/text?tag=ReproC&x=1198a8db800000",
+      "kernel-config": "/text?tag=KernelConfig&x=5e630e8cb6d3da36",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=86bbbebac1933e6e95e8234c4f7d220c5ddd38bc",
+      "kernel-source-commit": "86bbbebac1933e6e95e8234c4f7d220c5ddd38bc",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/676bd07e7e80f8a270af7f0276443c68f4a99e25",
+      "syzkaller-commit": "676bd07e7e80f8a270af7f0276443c68f4a99e25",
+      "compiler-description": "gcc (GCC) 7.1.1 20170620",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=11bd77ab800000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

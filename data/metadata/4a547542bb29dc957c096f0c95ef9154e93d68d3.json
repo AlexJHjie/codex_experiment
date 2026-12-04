@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "4a547542bb29dc957c096f0c95ef9154e93d68d3",
+  "title": "kernel BUG in ext4_ind_remove_space",
+  "display-title": "kernel BUG in ext4_ind_remove_space",
+  "status": "fixed",
+  "subsystems": [
+    "ext4"
+  ],
+  "crashes": [
+    {
+      "title": "kernel BUG in ext4_ind_remove_space",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1205b189700000",
+      "c-reproducer": "/text?tag=ReproC&x=15dda4fe700000",
+      "kernel-config": "/text?tag=KernelConfig&x=d35f9bc6884af6c9",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=09688c0166e76ce2fb85e86b9d99be8b0084cdf9",
+      "kernel-source-commit": "09688c0166e76ce2fb85e86b9d99be8b0084cdf9",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/9e8eaa75a18a5cf8102e862be692c0781759e51b",
+      "syzkaller-commit": "9e8eaa75a18a5cf8102e862be692c0781759e51b",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=151b6361700000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

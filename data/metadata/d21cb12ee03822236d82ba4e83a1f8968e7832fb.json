@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "d21cb12ee03822236d82ba4e83a1f8968e7832fb",
+  "title": "KASAN: null-ptr-deref Read in filemap_fault",
+  "display-title": "KASAN: null-ptr-deref Read in filemap_fault",
+  "status": "fixed",
+  "subsystems": [
+    "mm",
+    "udf"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: null-ptr-deref Read in filemap_fault",
+      "syz-reproducer": "/text?tag=ReproSyz&x=137594c4280000",
+      "c-reproducer": "/text?tag=ReproC&x=10cfd602280000",
+      "kernel-config": "/text?tag=KernelConfig&x=d1c8518c09009bad",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=865fdb08197e657c59e74a35fa32362b12397f58",
+      "kernel-source-commit": "865fdb08197e657c59e74a35fa32362b12397f58",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/52d40fd252bb12a2d5ec5573ce4d03b63682dfdc",
+      "syzkaller-commit": "52d40fd252bb12a2d5ec5573ce4d03b63682dfdc",
+      "compiler-description": "Debian clang version 15.0.7, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=15452b1c280000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

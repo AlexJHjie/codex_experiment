@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "ee107e687b29b99d101ba328f28abfad4e58a91a",
+  "title": "memory leak in bsg_register_queue",
+  "display-title": "memory leak in bsg_register_queue",
+  "status": "fixed",
+  "subsystems": [
+    "usb"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in bsg_register_queue",
+      "syz-reproducer": "/text?tag=ReproSyz&x=15b2e115300000",
+      "c-reproducer": "/text?tag=ReproC&x=10f2147d300000",
+      "kernel-config": "/text?tag=KernelConfig&x=4d196bb8b1e038c0",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=0319b848b155185815724e1b46103c550627a845",
+      "kernel-source-commit": "0319b848b155185815724e1b46103c550627a845",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/d236a457274375e5273ac4e958722659929c469f",
+      "syzkaller-commit": "d236a457274375e5273ac4e958722659929c469f",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.1",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=13b15ab5300000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

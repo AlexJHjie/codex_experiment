@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "b0932be9507e30fc4cbd16bf05cd3bea03b325d7",
+  "title": "KASAN: use-after-free Read in disk_release_events",
+  "display-title": "KASAN: use-after-free Read in disk_release_events",
+  "status": "fixed",
+  "subsystems": [
+    "block",
+    "fuse"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: use-after-free Read in disk_release_events",
+      "syz-reproducer": "/text?tag=ReproSyz&x=158aa0bab00000",
+      "kernel-config": "/text?tag=KernelConfig&x=221ffc09e39ebbd1",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=c741e49150dbb0c0aebe234389f4aa8b47958fa8",
+      "kernel-source-commit": "c741e49150dbb0c0aebe234389f4aa8b47958fa8",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/4d4ce9bc2a12073dcc8b917f9fc2a4ecba26c4c5",
+      "syzkaller-commit": "4d4ce9bc2a12073dcc8b917f9fc2a4ecba26c4c5",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12f0a3e5b00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

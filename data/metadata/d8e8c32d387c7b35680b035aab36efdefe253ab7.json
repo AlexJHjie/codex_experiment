@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "d8e8c32d387c7b35680b035aab36efdefe253ab7",
+  "title": "WARNING in do_chunk_alloc",
+  "display-title": "WARNING in do_chunk_alloc",
+  "status": "fixed",
+  "subsystems": [
+    "btrfs"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in do_chunk_alloc",
+      "syz-reproducer": "/text?tag=ReproSyz&x=10b80ab1880000",
+      "c-reproducer": "/text?tag=ReproC&x=12dd6d45880000",
+      "kernel-config": "/text?tag=KernelConfig&x=8cdf448d3b35234",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=eb7081409f94a9a8608593d0fb63a1aa3d6f95d8",
+      "kernel-source-commit": "eb7081409f94a9a8608593d0fb63a1aa3d6f95d8",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/9da37ae85383e0dda5fc114ec808909f72fe038d",
+      "syzkaller-commit": "9da37ae85383e0dda5fc114ec808909f72fe038d",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=154b366e880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "2e1943a94647f7732dd6fc60368642d6e8dc91b1",
+  "title": "KASAN: use-after-free Read in hci_send_acl",
+  "display-title": "KASAN: use-after-free Read in hci_send_acl",
+  "status": "fixed",
+  "subsystems": [
+    "bluetooth"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=152f1904900000",
+      "c-reproducer": "/text?tag=ReproC&x=1482dfca900000",
+      "kernel-config": "/text?tag=KernelConfig&x=c0cfcf935bcc94d2",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=ac3a0c8472969a03c0496ae774b3a29eb26c8d5a",
+      "kernel-source-commit": "ac3a0c8472969a03c0496ae774b3a29eb26c8d5a",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/63a7334112fa63edb0c0a3f317d3d92135a6ead9",
+      "syzkaller-commit": "63a7334112fa63edb0c0a3f317d3d92135a6ead9",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=16aeb8fc900000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

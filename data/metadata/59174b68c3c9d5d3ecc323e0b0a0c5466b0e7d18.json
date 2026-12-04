@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "59174b68c3c9d5d3ecc323e0b0a0c5466b0e7d18",
+  "title": "INFO: task hung in nilfs_segctor_thread",
+  "display-title": "INFO: task hung in nilfs_segctor_thread",
+  "status": "fixed",
+  "subsystems": [
+    "nilfs"
+  ],
+  "crashes": [
+    {
+      "title": "INFO: task hung in nilfs_segctor_thread",
+      "syz-reproducer": "/text?tag=ReproSyz&x=14ba7207480000",
+      "c-reproducer": "/text?tag=ReproC&x=15fd30d0c80000",
+      "kernel-config": "/text?tag=KernelConfig&x=42ba4da8e1e6af9f",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=f6feea56f66d34259c4222fa02e8171c4f2673d1",
+      "kernel-source-commit": "f6feea56f66d34259c4222fa02e8171c4f2673d1",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/93ae7e0a1ca84fd2df902b7c8d94cdedb671bed6",
+      "syzkaller-commit": "93ae7e0a1ca84fd2df902b7c8d94cdedb671bed6",
+      "compiler-description": "Debian clang version 15.0.7, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=10bff957480000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

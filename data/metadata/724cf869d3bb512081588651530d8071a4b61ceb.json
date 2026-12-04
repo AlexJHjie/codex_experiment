@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "724cf869d3bb512081588651530d8071a4b61ceb",
+  "title": "general protection fault in start_transaction",
+  "display-title": "general protection fault in start_transaction",
+  "status": "fixed",
+  "subsystems": [
+    "btrfs"
+  ],
+  "crashes": [
+    {
+      "title": "general protection fault in start_transaction",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1382a02a480000",
+      "c-reproducer": "/text?tag=ReproC&x=15c7f2c2480000",
+      "kernel-config": "/text?tag=KernelConfig&x=9babfdc3dd4772d0",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=69b41ac87e4a664de78a395ff97166f0b2943210",
+      "kernel-source-commit": "69b41ac87e4a664de78a395ff97166f0b2943210",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/1dac8c7a01e2bdd35cb04eb4901ddb157291ac2d",
+      "syzkaller-commit": "1dac8c7a01e2bdd35cb04eb4901ddb157291ac2d",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=17b0d6e6480000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

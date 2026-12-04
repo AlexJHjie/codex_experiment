@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "11cb6eec3ac0b37e657e8af0612342e140379e49",
+  "title": "memory leak in vhci_write",
+  "display-title": "memory leak in vhci_write",
+  "status": "fixed",
+  "subsystems": [
+    "bluetooth"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in vhci_write",
+      "syz-reproducer": "/text?tag=ReproSyz&x=11e8bd97080000",
+      "c-reproducer": "/text?tag=ReproC&x=143c9fc3080000",
+      "kernel-config": "/text?tag=KernelConfig&x=6e4b25d26c713a1b",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=7ebfc85e2cd7b08f518b526173e9a33b56b3913b",
+      "kernel-source-commit": "7ebfc85e2cd7b08f518b526173e9a33b56b3913b",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/7a7cb3044bb1ce0ba83e549d64c152bb5dacb98a",
+      "syzkaller-commit": "7a7cb3044bb1ce0ba83e549d64c152bb5dacb98a",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12960e3d080000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

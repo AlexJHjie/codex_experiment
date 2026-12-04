@@ -1,0 +1,6 @@
+{
+  "case_id": "92a742e993c8b9e769f8502a0497c88c0afa78af",
+  "files": [
+    "drivers/net/can/usb/gs_usb.c"
+  ]
+}

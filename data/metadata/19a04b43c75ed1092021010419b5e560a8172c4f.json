@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "19a04b43c75ed1092021010419b5e560a8172c4f",
+  "title": "memory leak in hidraw_report_event",
+  "display-title": "memory leak in hidraw_report_event",
+  "status": "fixed",
+  "subsystems": [
+    "input",
+    "usb"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in hidraw_report_event",
+      "syz-reproducer": "/text?tag=ReproSyz&x=14d91de5f00000",
+      "c-reproducer": "/text?tag=ReproC&x=10522639f00000",
+      "kernel-config": "/text?tag=KernelConfig&x=fb563a60820e68b9",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=aa051d36ce4ae23b488489f6b15abad68b59ca23",
+      "kernel-source-commit": "aa051d36ce4ae23b488489f6b15abad68b59ca23",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/647c0e2737b12e092ce23948537ddf7dd3992c53",
+      "syzkaller-commit": "647c0e2737b12e092ce23948537ddf7dd3992c53",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1123c5d6f00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

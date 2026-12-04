@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "f0ec9a394925aafbdf13d0a7e6af4cff860f0ed6",
+  "title": "BUG: corrupted list in kobject_add_internal",
+  "display-title": "BUG: corrupted list in kobject_add_internal",
+  "status": "fixed",
+  "subsystems": [
+    "bluetooth"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=14b73afc900000",
+      "c-reproducer": "/text?tag=ReproC&x=124893a4900000",
+      "kernel-config": "/text?tag=KernelConfig&x=c0cfcf935bcc94d2",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=5a30a78924ecd97b0335d2e1d3e01a5023c1a3d8",
+      "kernel-source-commit": "5a30a78924ecd97b0335d2e1d3e01a5023c1a3d8",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/196277c4035b5442b7a259953677543566c9b9a9",
+      "syzkaller-commit": "196277c4035b5442b7a259953677543566c9b9a9",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=156bac2a900000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

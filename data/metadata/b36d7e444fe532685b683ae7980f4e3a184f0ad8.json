@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "b36d7e444fe532685b683ae7980f4e3a184f0ad8",
+  "title": "BUG: unable to handle kernel paging request in ethnl_update_bitset32",
+  "display-title": "BUG: unable to handle kernel paging request in ethnl_update_bitset32",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=10e2fde9e00000",
+      "c-reproducer": "/text?tag=ReproC&x=14543a7ee00000",
+      "kernel-config": "/text?tag=KernelConfig&x=3b8906eb6a7d6028",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=d2eee25858f246051b49c42c411629c78513e2a8",
+      "kernel-source-commit": "d2eee25858f246051b49c42c411629c78513e2a8",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/d801cb0223da621d7abb7af8b96a848d8976cc9f",
+      "syzkaller-commit": "d801cb0223da621d7abb7af8b96a848d8976cc9f",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=13615de9e00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

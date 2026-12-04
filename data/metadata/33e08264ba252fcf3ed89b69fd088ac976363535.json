@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "33e08264ba252fcf3ed89b69fd088ac976363535",
+  "title": "WARNING in udf_setsize",
+  "display-title": "WARNING in udf_setsize",
+  "status": "fixed",
+  "subsystems": [
+    "udf"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in udf_setsize",
+      "syz-reproducer": "/text?tag=ReproSyz&x=11c41f07880000",
+      "c-reproducer": "/text?tag=ReproC&x=137b3913880000",
+      "kernel-config": "/text?tag=KernelConfig&x=8c59170b68d26a55",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=764822972d64e7f3e6792278ecc7a3b3c81087cd",
+      "kernel-source-commit": "764822972d64e7f3e6792278ecc7a3b3c81087cd",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/67be1ae742603edad9c97d30b6ed69f9bbe2ffa8",
+      "syzkaller-commit": "67be1ae742603edad9c97d30b6ed69f9bbe2ffa8",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12930a8f880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

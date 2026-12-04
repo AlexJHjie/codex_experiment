@@ -1,0 +1,8 @@
+{
+  "case_id": "95277dbea9484baea60662d0243a93011a21ceb5",
+  "files": [
+    "net/bridge/netfilter/ebtables.c",
+    "net/ipv4/netfilter/ip_tables.c",
+    "net/ipv6/netfilter/ip6_tables.c"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "cdf00205127303ca523678fbb9d7eb7613632dba",
+  "title": "WARNING in io_ring_ctx_wait_and_kill",
+  "display-title": "WARNING in io_ring_ctx_wait_and_kill",
+  "status": "fixed",
+  "subsystems": [
+    "fs"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=16286007500000",
+      "c-reproducer": "/text?tag=ReproC&x=107fc7fb500000",
+      "kernel-config": "/text?tag=KernelConfig&x=c60c9ff9cc916cbc",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=7c53f6b671f4aba70ff15e1b05148b10d58c2837",
+      "kernel-source-commit": "7c53f6b671f4aba70ff15e1b05148b10d58c2837",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/2c1f2513486f21d26b1942ce77ffc782677fbf4e",
+      "syzkaller-commit": "2c1f2513486f21d26b1942ce77ffc782677fbf4e",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=17895648d00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

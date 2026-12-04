@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "6c4345574ac937d9ccc195fdadb44f7cc95a19f9",
+  "title": "memory leak in nft_chain_parse_hook",
+  "display-title": "memory leak in nft_chain_parse_hook",
+  "status": "fixed",
+  "subsystems": [
+    "netfilter"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in nft_chain_parse_hook",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1263c283080000",
+      "c-reproducer": "/text?tag=ReproC&x=111b6545080000",
+      "kernel-config": "/text?tag=KernelConfig&x=b1831d905b683446",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=4c612826bec1441214816827979b62f84a097e91",
+      "kernel-source-commit": "4c612826bec1441214816827979b62f84a097e91",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/15195ea3c66cc18f348576f4cfb94d03dd13c747",
+      "syzkaller-commit": "15195ea3c66cc18f348576f4cfb94d03dd13c747",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=164d6e4d080000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

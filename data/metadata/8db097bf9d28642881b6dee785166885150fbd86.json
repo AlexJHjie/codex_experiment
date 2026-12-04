@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "8db097bf9d28642881b6dee785166885150fbd86",
+  "title": "WARNING in nilfs_dat_prepare_end",
+  "display-title": "WARNING in nilfs_dat_prepare_end",
+  "status": "fixed",
+  "subsystems": [
+    "nilfs"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in nilfs_dat_prepare_end",
+      "syz-reproducer": "/text?tag=ReproSyz&x=165b2f98880000",
+      "c-reproducer": "/text?tag=ReproC&x=12c20e82880000",
+      "kernel-config": "/text?tag=KernelConfig&x=ba0d23aa7e1ffaf5",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=a962b54e162c2977ff37905726cab29728380835",
+      "kernel-source-commit": "a962b54e162c2977ff37905726cab29728380835",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/feb5635181eb12a6e3516172a3f5af06a3bc93e1",
+      "syzkaller-commit": "feb5635181eb12a6e3516172a3f5af06a3bc93e1",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=103d4b04880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

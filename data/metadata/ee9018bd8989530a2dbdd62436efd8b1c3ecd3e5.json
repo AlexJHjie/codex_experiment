@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "ee9018bd8989530a2dbdd62436efd8b1c3ecd3e5",
+  "title": "INFO: task hung in rfcomm_process_sessions",
+  "display-title": "INFO: task hung in rfcomm_process_sessions (2)",
+  "status": "fixed",
+  "subsystems": [
+    "bluetooth"
+  ],
+  "crashes": [
+    {
+      "title": "INFO: task hung in rfcomm_process_sessions",
+      "syz-reproducer": "/text?tag=ReproSyz&x=103e2107700000",
+      "c-reproducer": "/text?tag=ReproC&x=149c7ec7700000",
+      "kernel-config": "/text?tag=KernelConfig&x=69c8957f4ac2dea6",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=cffb2b72d3ed47f5093d128bd44d9ce136b6b5af",
+      "kernel-source-commit": "cffb2b72d3ed47f5093d128bd44d9ce136b6b5af",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/6bdac76629d4d80501671c0c312d6b81411481e7",
+      "syzkaller-commit": "6bdac76629d4d80501671c0c312d6b81411481e7",
+      "compiler-description": "Debian clang version 11.0.1-2, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12aba673700000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "f080ff8eb73ae6a29960594307de8e732db389d3",
+  "title": "general protection fault in __drop_extent_tree",
+  "display-title": "general protection fault in __drop_extent_tree",
+  "status": "fixed",
+  "subsystems": [
+    "f2fs"
+  ],
+  "crashes": [
+    {
+      "title": "general protection fault in __drop_extent_tree",
+      "syz-reproducer": "/text?tag=ReproSyz&x=157567a6280000",
+      "c-reproducer": "/text?tag=ReproC&x=13d301f9280000",
+      "kernel-config": "/text?tag=KernelConfig&x=bda401fa9c6b4502",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=d635f6cc934bcd467c5d67148ece74632fd96abf",
+      "kernel-source-commit": "d635f6cc934bcd467c5d67148ece74632fd96abf",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/4bce1a3e705a8b62de8194bdb28f5eef89c8feec",
+      "syzkaller-commit": "4bce1a3e705a8b62de8194bdb28f5eef89c8feec",
+      "compiler-description": "Debian clang version 15.0.7, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=16aa2e91280000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

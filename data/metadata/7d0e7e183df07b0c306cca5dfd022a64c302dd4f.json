@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "7d0e7e183df07b0c306cca5dfd022a64c302dd4f",
+  "title": "KASAN: slab-out-of-bounds Write in record_print_text",
+  "display-title": "KASAN: slab-out-of-bounds Write in record_print_text",
+  "status": "fixed",
+  "subsystems": [
+    "fs"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: slab-out-of-bounds Write in record_print_text",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1575e6b4d00000",
+      "c-reproducer": "/text?tag=ReproC&x=17aea4e8d00000",
+      "kernel-config": "/text?tag=KernelConfig&x=be33d8015c9de024",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=e68061375f792af245fefbc13e3e078fa92d3539",
+      "kernel-source-commit": "e68061375f792af245fefbc13e3e078fa92d3539",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/52e3731913ab2677be27c29ed8142b04e8f28521",
+      "syzkaller-commit": "52e3731913ab2677be27c29ed8142b04e8f28521",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=171346b4d00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

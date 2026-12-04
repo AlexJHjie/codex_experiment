@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "14f3125f37b7c76896b25c222159f6c205ff7e08",
+  "title": "UBSAN: array-index-out-of-bounds in ieee80211_del_key",
+  "display-title": "UBSAN: array-index-out-of-bounds in ieee80211_del_key (2)",
+  "status": "fixed",
+  "subsystems": [
+    "wireless"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1440c58d500000",
+      "c-reproducer": "/text?tag=ReproC&x=1743351d500000",
+      "kernel-config": "/text?tag=KernelConfig&x=cb8d1a3819ba4356",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=aae5ab854e38151e69f261dbf0e3b7e396403178",
+      "kernel-source-commit": "aae5ab854e38151e69f261dbf0e3b7e396403178",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/a0092f9dfdd33924abe5cf5565e4ec4748217c7b",
+      "syzkaller-commit": "a0092f9dfdd33924abe5cf5565e4ec4748217c7b",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12c6fae9500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

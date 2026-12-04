@@ -1,0 +1,7 @@
+{
+  "case_id": "d6fce0d2ff8fac6127ae3c5c9a8afa55fa30cf3a",
+  "files": [
+    "net/mac80211/ieee80211_i.h",
+    "net/mac80211/iface.c"
+  ]
+}

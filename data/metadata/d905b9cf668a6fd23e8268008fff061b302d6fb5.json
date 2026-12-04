@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "d905b9cf668a6fd23e8268008fff061b302d6fb5",
+  "title": "WARNING in mntput_no_expire",
+  "display-title": "WARNING in mntput_no_expire (3)",
+  "status": "fixed",
+  "subsystems": [
+    "fs"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in mntput_no_expire",
+      "syz-reproducer": "/text?tag=ReproSyz&x=125039fef00000",
+      "c-reproducer": "/text?tag=ReproC&x=17a27b71f00000",
+      "kernel-config": "/text?tag=KernelConfig&x=79caa0035f59d385",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=feb9c5e19e913b53cb536a7aa7c9f20107bb51ec",
+      "kernel-source-commit": "feb9c5e19e913b53cb536a7aa7c9f20107bb51ec",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/8d7b3b6714cdbd8094249db5679c08af0dbee351",
+      "syzkaller-commit": "8d7b3b6714cdbd8094249db5679c08af0dbee351",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12cb3d66f00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

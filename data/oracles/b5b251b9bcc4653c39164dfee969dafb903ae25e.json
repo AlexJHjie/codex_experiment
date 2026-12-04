@@ -1,0 +1,6 @@
+{
+  "case_id": "b5b251b9bcc4653c39164dfee969dafb903ae25e",
+  "files": [
+    "drivers/usb/gadget/udc/dummy_hcd.c"
+  ]
+}

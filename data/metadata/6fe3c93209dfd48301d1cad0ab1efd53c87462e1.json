@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "6fe3c93209dfd48301d1cad0ab1efd53c87462e1",
+  "title": "general protection fault in sys_finit_module",
+  "display-title": "general protection fault in sys_finit_module",
+  "status": "fixed",
+  "subsystems": [
+    "modules"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: vmalloc-out-of-bounds Read in sys_finit_module",
+      "syz-reproducer": "/text?tag=ReproSyz&x=17d6670ca80000",
+      "c-reproducer": "/text?tag=ReproC&x=103be50b280000",
+      "kernel-config": "/text?tag=KernelConfig&x=71a52faf60231bc7",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=995b406c7e972fab181a4bb57f3b95e59b8e5bf3",
+      "kernel-source-commit": "995b406c7e972fab181a4bb57f3b95e59b8e5bf3",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/bfc478367b83b3fda580f54964aa9f3651beeb3d",
+      "syzkaller-commit": "bfc478367b83b3fda580f54964aa9f3651beeb3d",
+      "compiler-description": "Debian clang version 15.0.7, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12d83bbf280000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

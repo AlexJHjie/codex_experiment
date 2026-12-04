@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "39ab3e5efebf884fd72eef1df306285bffcdaa56",
+  "title": "KMSAN: uninit-value in ieee80211_rx_handlers",
+  "display-title": "KMSAN: uninit-value in ieee80211_rx_handlers",
+  "status": "fixed",
+  "subsystems": [
+    "wireless"
+  ],
+  "crashes": [
+    {
+      "title": "KMSAN: uninit-value in ieee80211_rx_handlers",
+      "syz-reproducer": "/text?tag=ReproSyz&x=12a5f4eea80000",
+      "c-reproducer": "/text?tag=ReproC&x=143b7009a80000",
+      "kernel-config": "/text?tag=KernelConfig&x=6271275e6c8ac3e0",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=12214540ad87ce824a8a791a3f063e6121ec5b66",
+      "kernel-source-commit": "12214540ad87ce824a8a791a3f063e6121ec5b66",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/924768299f97ac88b84f09eb979919305c8af5bb",
+      "syzkaller-commit": "924768299f97ac88b84f09eb979919305c8af5bb",
+      "compiler-description": "Debian clang version 15.0.6, GNU ld (GNU Binutils for Debian) 2.40",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=14f0f67ea80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

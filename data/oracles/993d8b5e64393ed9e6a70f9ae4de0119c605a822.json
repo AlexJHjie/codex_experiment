@@ -1,0 +1,6 @@
+{
+  "case_id": "993d8b5e64393ed9e6a70f9ae4de0119c605a822",
+  "files": [
+    "drivers/vhost/vsock.c"
+  ]
+}

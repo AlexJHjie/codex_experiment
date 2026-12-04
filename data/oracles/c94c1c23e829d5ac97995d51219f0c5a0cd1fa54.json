@@ -1,0 +1,6 @@
+{
+  "case_id": "c94c1c23e829d5ac97995d51219f0c5a0cd1fa54",
+  "files": [
+    "drivers/net/can/usb/mcba_usb.c"
+  ]
+}

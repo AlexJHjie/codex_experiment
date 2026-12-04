@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "0264f823322ea8600fbe3fb7e9e016569ca542d8",
+  "title": "KASAN: use-after-free Write in __vb2_cleanup_fileio",
+  "display-title": "KASAN: use-after-free Write in __vb2_cleanup_fileio",
+  "status": "fixed",
+  "subsystems": [
+    "media"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1346e183400000",
+      "c-reproducer": "/text?tag=ReproC&x=117c2713400000",
+      "kernel-config": "/text?tag=KernelConfig&x=62118286bb772a24",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=9f51ae62c84a23ade0ba86457d30a30c9db0c50f",
+      "kernel-source-commit": "9f51ae62c84a23ade0ba86457d30a30c9db0c50f",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/7df9db2eb2c94fd6324472f2ff0045cbcee9b74e",
+      "syzkaller-commit": "7df9db2eb2c94fd6324472f2ff0045cbcee9b74e",
+      "compiler-description": "gcc (GCC) 8.0.1 20180413 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=178307cb400000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

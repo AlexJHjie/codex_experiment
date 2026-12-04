@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "641c688b5c5a0c80d5d5832c5cd9f361c1cbb0a9",
+  "title": "memory leak in raw_open",
+  "display-title": "memory leak in raw_open",
+  "status": "fixed",
+  "subsystems": [
+    "usb"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in raw_open",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1776519ca80000",
+      "c-reproducer": "/text?tag=ReproC&x=117f9778a80000",
+      "kernel-config": "/text?tag=KernelConfig&x=832b404e095b70c0",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=1c7873e3364570ec89343ff4877e0f27a7b21a61",
+      "kernel-source-commit": "1c7873e3364570ec89343ff4877e0f27a7b21a61",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/668cb1fa42960ece96b7da8d9204e486ba6dcdf6",
+      "syzkaller-commit": "668cb1fa42960ece96b7da8d9204e486ba6dcdf6",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=115e3154a80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

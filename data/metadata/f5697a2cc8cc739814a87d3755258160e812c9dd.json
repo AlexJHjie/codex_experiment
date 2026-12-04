@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "f5697a2cc8cc739814a87d3755258160e812c9dd",
+  "title": "KASAN: use-after-free Read in ipvlan_queue_xmit",
+  "display-title": "KASAN: use-after-free Read in ipvlan_queue_xmit (3)",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=13d71287500000",
+      "c-reproducer": "/text?tag=ReproC&x=129d7137500000",
+      "kernel-config": "/text?tag=KernelConfig&x=8aff533d6c635e6",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=2c85ebc57b3e1817b6ce1a6b703928e113a90442",
+      "kernel-source-commit": "2c85ebc57b3e1817b6ce1a6b703928e113a90442",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/97183ed760478c5b970c8c549d99c8147a72e293",
+      "syzkaller-commit": "97183ed760478c5b970c8c549d99c8147a72e293",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=10151b4b500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "4f4531908efc47fa22cc64aacbb920d7afb4e222",
+  "title": "WARNING in ext4_xattr_block_set",
+  "display-title": "WARNING in ext4_xattr_block_set",
+  "status": "fixed",
+  "subsystems": [
+    "ext4"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in ext4_xattr_block_set",
+      "syz-reproducer": "/text?tag=ReproSyz&x=168cc339880000",
+      "c-reproducer": "/text?tag=ReproC&x=119ac77a880000",
+      "kernel-config": "/text?tag=KernelConfig&x=1d3548a4365ba17d",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=b229b6ca5abbd63ff40c1396095b1b36b18139c3",
+      "kernel-source-commit": "b229b6ca5abbd63ff40c1396095b1b36b18139c3",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/7a2ebf95abdfd7af12ac4453060f347771375b07",
+      "syzkaller-commit": "7a2ebf95abdfd7af12ac4453060f347771375b07",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12e70e41880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

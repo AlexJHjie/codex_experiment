@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "544afab64e441605326c54f7c2d4aa9bab2419ff",
+  "title": "memory leak in nr_create",
+  "display-title": "memory leak in nr_create (2)",
+  "status": "fixed",
+  "subsystems": [
+    "hams"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in nr_create",
+      "syz-reproducer": "/text?tag=ReproSyz&x=161b4535480000",
+      "c-reproducer": "/text?tag=ReproC&x=12e167e1480000",
+      "kernel-config": "/text?tag=KernelConfig&x=f834da413c16c4aa",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=c96618275234ad03d44eafe9f8844305bb44fda4",
+      "kernel-source-commit": "c96618275234ad03d44eafe9f8844305bb44fda4",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/9dfcf09cf38eb123a007af28c5ee2562718893a0",
+      "syzkaller-commit": "9dfcf09cf38eb123a007af28c5ee2562718893a0",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=13e4fad1480000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

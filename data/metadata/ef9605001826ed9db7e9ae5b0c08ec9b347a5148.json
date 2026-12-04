@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "ef9605001826ed9db7e9ae5b0c08ec9b347a5148",
+  "title": "general protection fault in io_uring_show_fdinfo",
+  "display-title": "general protection fault in io_uring_show_fdinfo",
+  "status": "fixed",
+  "subsystems": [
+    "io-uring"
+  ],
+  "crashes": [
+    {
+      "title": "general protection fault in io_uring_show_fdinfo",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1749fa10680000",
+      "c-reproducer": "/text?tag=ReproC&x=10211c10680000",
+      "kernel-config": "/text?tag=KernelConfig&x=cce54b04d9a3d05b",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=99d99825fc075fd24b60cc9cf0fb1e20b9c16b0f",
+      "kernel-source-commit": "99d99825fc075fd24b60cc9cf0fb1e20b9c16b0f",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/696ea0d2f4fdaa17db929e152edba19bf7666d84",
+      "syzkaller-commit": "696ea0d2f4fdaa17db929e152edba19bf7666d84",
+      "compiler-description": "Debian clang version 15.0.6, GNU ld (GNU Binutils for Debian) 2.40",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12f0bd88680000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

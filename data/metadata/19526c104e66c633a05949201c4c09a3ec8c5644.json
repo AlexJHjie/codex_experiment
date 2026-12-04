@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "19526c104e66c633a05949201c4c09a3ec8c5644",
+  "title": "general protection fault in __ext4_journal_get_write_access",
+  "display-title": "general protection fault in __ext4_journal_get_write_access",
+  "status": "fixed",
+  "subsystems": [
+    "fuse",
+    "ext4"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1655f8ad900000",
+      "c-reproducer": "/text?tag=ReproC&x=10fe9c03900000",
+      "kernel-config": "/text?tag=KernelConfig&x=5f4c828c9e3cef97",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=98477740630f270aecf648f1d6a9dbc6027d4ff1",
+      "kernel-source-commit": "98477740630f270aecf648f1d6a9dbc6027d4ff1",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/9e1fa68ee1625a7f0ef03906ee1abb40cb987fbf",
+      "syzkaller-commit": "9e1fa68ee1625a7f0ef03906ee1abb40cb987fbf",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=130f3cc3900000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

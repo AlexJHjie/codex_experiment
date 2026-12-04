@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "b3dc989f84068f0d7b59f01722e2bf2dc0db65e1",
+  "title": "memory leak in packet_set_ring",
+  "display-title": "memory leak in packet_set_ring",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=169a2e69a00000",
+      "c-reproducer": "/text?tag=ReproC&x=11a8941aa00000",
+      "kernel-config": "/text?tag=KernelConfig&x=56f1da14935c3cce",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=abf02e2964b3aaf1d5197c5d7c671e771b0e109e",
+      "kernel-source-commit": "abf02e2964b3aaf1d5197c5d7c671e771b0e109e",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/34bf9440bd06034f86b5d9ac8afbf078129cbdae",
+      "syzkaller-commit": "34bf9440bd06034f86b5d9ac8afbf078129cbdae",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=11ee3016a00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

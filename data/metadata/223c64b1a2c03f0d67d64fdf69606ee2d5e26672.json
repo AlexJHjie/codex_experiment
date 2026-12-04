@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "223c64b1a2c03f0d67d64fdf69606ee2d5e26672",
+  "title": "WARNING in batadv_nc_mesh_free",
+  "display-title": "WARNING in batadv_nc_mesh_free",
+  "status": "fixed",
+  "subsystems": [
+    "batman"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in batadv_nc_mesh_free",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1026ef2cb00000",
+      "c-reproducer": "/text?tag=ReproC&x=15c9c162b00000",
+      "kernel-config": "/text?tag=KernelConfig&x=d95853dad8472c91",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=2f111a6fd5b5297b4e92f53798ca086f7c7d33a4",
+      "kernel-source-commit": "2f111a6fd5b5297b4e92f53798ca086f7c7d33a4",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/c5cb7da830c941bb15b077cb5e4591b2e2e54554",
+      "syzkaller-commit": "c5cb7da830c941bb15b077cb5e4591b2e2e54554",
+      "compiler-description": "Debian clang version 11.0.1-2, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1563eef0b00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "76c0afb6e24e6dc4093c36801d0b3a61b486ec4d",
+  "title": "WARNING in nilfs_segctor_do_construct",
+  "display-title": "WARNING in nilfs_segctor_do_construct (2)",
+  "status": "fixed",
+  "subsystems": [
+    "nilfs"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in nilfs_segctor_do_construct",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1438dcc6280000",
+      "c-reproducer": "/text?tag=ReproC&x=124666a2280000",
+      "kernel-config": "/text?tag=KernelConfig&x=38526bf24c8d961b",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=9a48d604672220545d209e9996c2a1edbb5637f6",
+      "kernel-source-commit": "9a48d604672220545d209e9996c2a1edbb5637f6",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/2b9ba477a18ed0cc53e6b29a9641292709a7ba24",
+      "syzkaller-commit": "2b9ba477a18ed0cc53e6b29a9641292709a7ba24",
+      "compiler-description": "Debian clang version 15.0.7, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=10c07646280000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

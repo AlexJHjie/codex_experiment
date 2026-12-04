@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "943853d124b5c70143eb385e993d35cb42a883c7",
+  "title": "WARNING: refcount bug in qrtr_recvmsg",
+  "display-title": "WARNING: refcount bug in qrtr_recvmsg (2)",
+  "status": "fixed",
+  "subsystems": [
+    "arm-msm",
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING: refcount bug in qrtr_recvmsg",
+      "syz-reproducer": "/text?tag=ReproSyz&x=13c9f8a4c80000",
+      "c-reproducer": "/text?tag=ReproC&x=10e8fe2cc80000",
+      "kernel-config": "/text?tag=KernelConfig&x=6c84f77790aba2eb",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=9c1bec9c0b08abeac72ed6214b723adc224013bf",
+      "kernel-source-commit": "9c1bec9c0b08abeac72ed6214b723adc224013bf",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/18b586030b9a7e7f4c7208f44be8994740608841",
+      "syzkaller-commit": "18b586030b9a7e7f4c7208f44be8994740608841",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1282f12ac80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

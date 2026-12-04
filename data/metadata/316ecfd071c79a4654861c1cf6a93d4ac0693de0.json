@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "316ecfd071c79a4654861c1cf6a93d4ac0693de0",
+  "title": "general protection fault in smc_getname",
+  "display-title": "general protection fault in smc_getname",
+  "status": "fixed",
+  "subsystems": [
+    "net",
+    "s390"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=164d3f87800000",
+      "c-reproducer": "/text?tag=ReproC&x=111066c7800000",
+      "kernel-config": "/text?tag=KernelConfig&x=191a2635dcad1c46",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=83beed7b2b26f232d782127792dd0cd4362fdc41",
+      "kernel-source-commit": "83beed7b2b26f232d782127792dd0cd4362fdc41",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/ca03d6881a7d4c39ef72950dae72dbdbe886f959",
+      "syzkaller-commit": "ca03d6881a7d4c39ef72950dae72dbdbe886f959",
+      "compiler-description": "gcc (GCC) 8.0.1 20180413 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1167476b800000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

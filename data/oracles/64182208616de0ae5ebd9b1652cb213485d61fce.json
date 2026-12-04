@@ -1,0 +1,8 @@
+{
+  "case_id": "64182208616de0ae5ebd9b1652cb213485d61fce",
+  "files": [
+    "drivers/nfc/st-nci/se.c",
+    "drivers/nfc/st21nfca/se.c",
+    "net/nfc/netlink.c"
+  ]
+}

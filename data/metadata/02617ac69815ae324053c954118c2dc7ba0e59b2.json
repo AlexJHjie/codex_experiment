@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "02617ac69815ae324053c954118c2dc7ba0e59b2",
+  "title": "KASAN: slab-out-of-bounds Read in decrypt_internal",
+  "display-title": "KASAN: slab-out-of-bounds Read in decrypt_internal",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: slab-out-of-bounds Read in decrypt_internal",
+      "syz-reproducer": "/text?tag=ReproSyz&x=16d818d3b00000",
+      "c-reproducer": "/text?tag=ReproC&x=125f7353b00000",
+      "kernel-config": "/text?tag=KernelConfig&x=32f9fa260d7413b4",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=ddec8ed2d4905d0967ce2ec432e440e582aa52c6",
+      "kernel-source-commit": "ddec8ed2d4905d0967ce2ec432e440e582aa52c6",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/2ca0d3855c36da0994766801f4b5067a74824437",
+      "syzkaller-commit": "2ca0d3855c36da0994766801f4b5067a74824437",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=13026a3bb00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

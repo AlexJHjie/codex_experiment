@@ -1,0 +1,7 @@
+{
+  "case_id": "a1a049fcf154a2c466232111c09a030ac656a833",
+  "files": [
+    "drivers/net/wireguard/device.c",
+    "drivers/net/wireguard/send.c"
+  ]
+}

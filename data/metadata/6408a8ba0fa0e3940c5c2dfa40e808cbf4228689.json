@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "6408a8ba0fa0e3940c5c2dfa40e808cbf4228689",
+  "title": "possible deadlock in userfaultfd_release",
+  "display-title": "possible deadlock in userfaultfd_release",
+  "status": "fixed",
+  "subsystems": [],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1111f2eb400000",
+      "c-reproducer": "/text?tag=ReproC&x=13e874f5400000",
+      "kernel-config": "/text?tag=KernelConfig&x=5c0a49d2b5210087",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=345671ea0f9258f410eb057b9ced9cefbbe5dc78",
+      "kernel-source-commit": "345671ea0f9258f410eb057b9ced9cefbbe5dc78",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/a8292de95851bd79cba2006dd032e28142f06c25",
+      "syzkaller-commit": "a8292de95851bd79cba2006dd032e28142f06c25",
+      "compiler-description": "gcc (GCC) 8.0.1 20180413 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=17a47233400000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

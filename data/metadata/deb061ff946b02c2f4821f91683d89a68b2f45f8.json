@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "deb061ff946b02c2f4821f91683d89a68b2f45f8",
+  "title": "WARNING in hfsplus_cat_write_inode",
+  "display-title": "WARNING in hfsplus_cat_write_inode",
+  "status": "fixed",
+  "subsystems": [
+    "hfs"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in hfsplus_cat_write_inode",
+      "syz-reproducer": "/text?tag=ReproSyz&x=10708b9b880000",
+      "c-reproducer": "/text?tag=ReproC&x=10127353880000",
+      "kernel-config": "/text?tag=KernelConfig&x=8d01b6e3197974dd",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=08ad43d554bacb9769c6a69d5f771f02f5ba411c",
+      "kernel-source-commit": "08ad43d554bacb9769c6a69d5f771f02f5ba411c",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/f4470a7b5efeb021c66c8fb38656bcb2b1597974",
+      "syzkaller-commit": "f4470a7b5efeb021c66c8fb38656bcb2b1597974",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=13107603880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

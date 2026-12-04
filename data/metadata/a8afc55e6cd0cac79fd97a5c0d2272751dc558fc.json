@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "a8afc55e6cd0cac79fd97a5c0d2272751dc558fc",
+  "title": "INFO: task hung in flush_workqueue",
+  "display-title": "INFO: task hung in flush_workqueue",
+  "status": "fixed",
+  "subsystems": [
+    "media"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=12c67583400000",
+      "c-reproducer": "/text?tag=ReproC&x=15ce682b400000",
+      "kernel-config": "/text?tag=KernelConfig&x=9384ecb1c973baed",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=d2ff0ff2c23f1bacd35073bf50e6c18298a8d530",
+      "kernel-source-commit": "d2ff0ff2c23f1bacd35073bf50e6c18298a8d530",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/8bd6bd63656d411729c450d452e1355b42adf900",
+      "syzkaller-commit": "8bd6bd63656d411729c450d452e1355b42adf900",
+      "compiler-description": "gcc (GCC) 8.0.1 20180413 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=10e4485d400000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

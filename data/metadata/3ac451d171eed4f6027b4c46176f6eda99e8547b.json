@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "3ac451d171eed4f6027b4c46176f6eda99e8547b",
+  "title": "possible deadlock in f_getown",
+  "display-title": "possible deadlock in f_getown",
+  "status": "fixed",
+  "subsystems": [
+    "fs"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=11b43d79500000",
+      "c-reproducer": "/text?tag=ReproC&x=16f2ed79500000",
+      "kernel-config": "/text?tag=KernelConfig&x=b3a044ccf5b03ac4",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=b65054597872ce3aefbc6a666385eabdf9e288da",
+      "kernel-source-commit": "b65054597872ce3aefbc6a666385eabdf9e288da",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/a0092f9dfdd33924abe5cf5565e4ec4748217c7b",
+      "syzkaller-commit": "a0092f9dfdd33924abe5cf5565e4ec4748217c7b",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=14ddd4ab500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

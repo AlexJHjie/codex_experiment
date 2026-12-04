@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "96e0ffd75bd9a59edf367decb7583c8994e48cd6",
+  "title": "WARNING in wnd_init",
+  "display-title": "WARNING in wnd_init",
+  "status": "fixed",
+  "subsystems": [
+    "ntfs3"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in wnd_init",
+      "syz-reproducer": "/text?tag=ReproSyz&x=11cad4e0880000",
+      "c-reproducer": "/text?tag=ReproC&x=1303781f080000",
+      "kernel-config": "/text?tag=KernelConfig&x=ba0d23aa7e1ffaf5",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=49c13ed0316d55d73f1c81c66a7e2abd743f9ae6",
+      "kernel-source-commit": "49c13ed0316d55d73f1c81c66a7e2abd743f9ae6",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/a41a2080e3ec52c9f7bd25156b59666dcfab13e5",
+      "syzkaller-commit": "a41a2080e3ec52c9f7bd25156b59666dcfab13e5",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=156847ff080000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

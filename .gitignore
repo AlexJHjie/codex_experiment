@@ -9,9 +9,6 @@ work/
 !work/cache/downloads
 platform/toolchains/
 report/
-outputs-multiround/
-runs/
-data/
 tests/
 .codex-cli/
 .codex/

@@ -1,0 +1,7 @@
+{
+  "case_id": "08d09127d5fca845e6d94dea344c5b758bc45615",
+  "files": [
+    "net/rxrpc/call_object.c",
+    "net/rxrpc/sendmsg.c"
+  ]
+}

@@ -104,5 +104,5 @@ fi
 
 - `work/runs/CASE_ID/report.json` 记录基线、逐轮结果和最终状态。
 - `work/runs/CASE_ID/log/` 保存隔离检查、基线和每轮日志。
-- `outputs-multiround/CASE_ID.patch` 保存最后一份候选补丁，验证结果以报告为准。
+- `work/runs/CASE_ID/rounds/NN/candidate.patch` 保存每轮候选补丁，验证结果以报告为准。
 - `work/logs/` 保存跨 case 汇总 `multiround-results.jsonl` 和自测结果 `selftest.json`。

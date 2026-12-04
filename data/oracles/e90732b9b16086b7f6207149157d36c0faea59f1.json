@@ -1,0 +1,8 @@
+{
+  "case_id": "e90732b9b16086b7f6207149157d36c0faea59f1",
+  "files": [
+    "fs/crypto/keyring.c",
+    "fs/super.c",
+    "include/linux/fscrypt.h"
+  ]
+}

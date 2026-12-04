@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "e93dddbf164fb5dea44a6e6dbdec8fece1613543",
+  "title": "memory leak in garp_request_join",
+  "display-title": "memory leak in garp_request_join",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=15d86b35e00000",
+      "c-reproducer": "/text?tag=ReproC&x=1043d769e00000",
+      "kernel-config": "/text?tag=KernelConfig&x=698d5ad38dda6cb6",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=d5226fa6dbae0569ee43ecfc08bdcd6770fc4755",
+      "kernel-source-commit": "d5226fa6dbae0569ee43ecfc08bdcd6770fc4755",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/dd56146d2611f7de0fbb7d8db6c016d3dcdc6371",
+      "syzkaller-commit": "dd56146d2611f7de0fbb7d8db6c016d3dcdc6371",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=123a0111e00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

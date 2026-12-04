@@ -1,0 +1,6 @@
+{
+  "case_id": "e1c3525a4f4e2e4b6c1f73611ceaf61ef462700c",
+  "files": [
+    "drivers/hid/hid-thrustmaster.c"
+  ]
+}

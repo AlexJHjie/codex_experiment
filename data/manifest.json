@@ -1,0 +1,3350 @@
+[
+  {
+    "case_id": "0084fd109a7a10011e183a357715c91cff2cacb0",
+    "crash_commit": "cf76c364a1e1e5224af80edf70a1e3023e1fcf8c",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "246dc2636dfab673b51951d14b733e2ca8e72572c74cbeb441f3a6510b84e282",
+      "crash.report": "8aa368c9817e84ef42f870cc8401991e2811514648278c1ef56f5462bce80bef"
+    },
+    "metadata_sha256": "7ddc38082ed82c023977e7fb973027a5c7381dffc67ab9cb53797d07818730b4",
+    "oracle_sha256": "b4b029615d68fb5367e6831ce07da9855110516dca23691475781cf7744bffdd"
+  },
+  {
+    "case_id": "01383b29d139cf9c9f9d9bd6e9947474ffe657a6",
+    "crash_commit": "f8566aa4f1766bb0267b7a0ed89c1d2c4a82ee1a",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "6d6f7d28d2b90d78b56fcaccb046bbc829497d8bb411b9180a022f6dd96aabb2",
+      "crash.report": "fc2a43023f951d59e4c00fbca4c8284ca03c0af810ad3a3d3cf2ef5f55d9a0fe"
+    },
+    "metadata_sha256": "ad26161fe49482a3866d26c2a3de7da2d5db16acc2c671895e9df270279077fd",
+    "oracle_sha256": "318041798b458426cb1bbf3db7e0e2aaf1175d886dd90cc8b1dbd45bcb236e83"
+  },
+  {
+    "case_id": "02617ac69815ae324053c954118c2dc7ba0e59b2",
+    "crash_commit": "ddec8ed2d4905d0967ce2ec432e440e582aa52c6",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "c2ce7bc699028731f6eb63901ff5e07f8d59a16119130767676e8cfead903c59",
+      "crash.report": "14da5ff03fe00ec5e9814e150a9e178e641495fa685885f2dc06d7924a166490"
+    },
+    "metadata_sha256": "1c7119970384acb632d71c5398382c55e6a720ea3054041b48ddbc38f3571182",
+    "oracle_sha256": "84782130d616c4da93a2761d9de5e129b86c7f4c18a8925567b3e5f996d020cf"
+  },
+  {
+    "case_id": "0264f823322ea8600fbe3fb7e9e016569ca542d8",
+    "crash_commit": "9f51ae62c84a23ade0ba86457d30a30c9db0c50f",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "e74d5fd9afc0c7cdb977966ce0e90023e4034e2f36ebc2ca05480a82122b7936",
+      "crash.report": "1e5d6fc5954a6bba70a45e96367286d17fb2c177b6e0c8d8a355b061d0275726"
+    },
+    "metadata_sha256": "0bc66525740f00804d1b6e5ab55b4ffe95edee28b45a916688c2a9d723e1b327",
+    "oracle_sha256": "460fab4e412e2bd320b4ca8d6f4f7eb1a48f0d462b4af873d064bdcc48ff881e"
+  },
+  {
+    "case_id": "032c91d1b0189a2a36f47141f9c3331f8c09d7b1",
+    "crash_commit": "42cf58c272ee1dae902e8cc1166c246589abd1d8",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "ae0b0e318f505f2522721b2dad5939fd627a764281c9bd954254ac6348459a58",
+      "crash.report": "30fd7434de03cdcf218c51329cf7b14c1fa395168f45424682cc3bab8b93ede7"
+    },
+    "metadata_sha256": "0118ee8d698b40f8626f3b0cc30b0528eae2dd97454467349a4d85158d44a9b9",
+    "oracle_sha256": "290a9813b9f0d76fc1fe99412751c9cdac2c842b043c8980ea340d7440729223"
+  },
+  {
+    "case_id": "0518799fc2250353125d212fc510c44adbde73c3",
+    "crash_commit": "1b929c02afd37871d5afb9d498426f83432e71c2",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "9a409747659ea727246660f73cd7d74ee6eae89a5f81fd4af7e143a6aed73d92",
+      "crash.report": "593a171e086b7248c732acee3faa68d8455ea715dc412e338955acd66fb52f90"
+    },
+    "metadata_sha256": "09d204993a85bc2fe93000d2ae2adb1befb39f572c5e06121407b880cf86359d",
+    "oracle_sha256": "00170b6e9aef4b09457b767237c62b91f8c29200e33e19c38cb31ad80cf31399"
+  },
+  {
+    "case_id": "05d0def6cba37ae08ca4138a8e49d01191e87b71",
+    "crash_commit": "f49aa1de98363b6c5fba4637678d6b0ba3d18065",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "d9c8feaf6bc9fe63e7caa93ce1c0461b892827ba81341dfcd6059b46e23df212",
+      "crash.report": "922da857571a765875ce06fbb78b722a29fb0d0cd4ecfcb248dfecb8b8e3315a"
+    },
+    "metadata_sha256": "d419addb7694bd3a1e2bf6ed50228af9f9d9ba04eafc0c96ee52147c9ea4ffee",
+    "oracle_sha256": "61c85c38d1fdc646a284bdb7ae936c8ff7e30b32c9801ba8c7cb88f5396cd3f8"
+  },
+  {
+    "case_id": "0784eb04ffd5b9955880826669badef2ffb32285",
+    "crash_commit": "3f01e9fed8454dcd89727016c3e5b2fbb8f8e50c",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "2b8faf4c42ea04bc1ca9e4c7be900a49cdf0fea611a8405ff6bb009b2e786da3",
+      "crash.report": "89d0bd5d60a484c005903948f13d771a443c5b46a9c21aae81918d6e3cb3aea8"
+    },
+    "metadata_sha256": "5e7d39316527589b3526f042084109872c97c1051133e085e8171ad303a55ca3",
+    "oracle_sha256": "2912fc677d1f86ec4dd27bb68bc141d843dfd1e7c8d993df75557d6a8cc3dfff"
+  },
+  {
+    "case_id": "07c9d71dc1a215b19c6a245c68f502bc57dbdb83",
+    "crash_commit": "7ae77150d94d3b535c7b85e6b3647113095e79bf",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "29083cb5cda6641ac5399086cf7e04610451edfb6e83e4c72864b6cbcbfd5a29",
+      "crash.report": "221bd5dccac125081a3f4d75347d899db629762a098df3a47a4d8ded6479f701"
+    },
+    "metadata_sha256": "e1662b07966e3fd6bff2474323393e97f0c535322687c297368f166fecb5406e",
+    "oracle_sha256": "b30a6d130ca0b3061245368175d3b004acffcbdad40b895918c4aa676cebce44"
+  },
+  {
+    "case_id": "08bcc3eb4d1892c93490ce2924713568b1fed364",
+    "crash_commit": "c192ac7357683f78c2e6d6e75adfcc29deb8c4ae",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "cc3ee9640a79bac237302d6aedda4deef93b3ea962cc45db949b41b45166c58a",
+      "crash.report": "014c65ca59426c9de1f4584e3796bdf91ba189887a253dfe33cc0335a4c39ce9"
+    },
+    "metadata_sha256": "eca5ab5f365e75e4bcdcd6cb857fb4900c72e58878ddf627a8f153928691d118",
+    "oracle_sha256": "30895ec1f0aa4b216c70f40b410c746b58ecd0d27497ba206bbf8835eeb00a82"
+  },
+  {
+    "case_id": "08d09127d5fca845e6d94dea344c5b758bc45615",
+    "crash_commit": "438645193e59e91761ccb3fa55f6ce70b615ff93",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "6022a20b6c7d7dc97ffa16001266c1126702389363e8f14d8a97d2a9a83e05cb",
+      "crash.report": "12a8a424c53a7a21acf11acddb36944152487f991bdf29de9ef45a544e7cc6df"
+    },
+    "metadata_sha256": "72e1082a083b35e8985daeba2d08c16ac3581bfed3920e19a450632ada321cae",
+    "oracle_sha256": "e873f09fdc05355bcff2df6c046d6de8ceef66699811e1d7660a50e67fd89a7f"
+  },
+  {
+    "case_id": "093e7092e01bed192b564b04528826cc6f1dbf91",
+    "crash_commit": "5f21585384a4a69b8bfdd2cae7e3648ae805f57d",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "31eba923fca6043064e37f5715020ddf04df0591479e033c5f2db5ad182b5f3e",
+      "crash.report": "3dbd9e1041c4b1515d08f1ddb48bc26d330f4608fcae99d6ea19e6c5b04002dc"
+    },
+    "metadata_sha256": "1e378eb2156d9138d4be33c9ea7f20af5d4cf4f07a898038c0779878c48c79cb",
+    "oracle_sha256": "373372192ac24c9abfd997c990c80fcb99da1cd8313b075b5ca48a6e6b75e3ad"
+  },
+  {
+    "case_id": "0987d64a09e1eb9642824a088eb331dbdb2db644",
+    "crash_commit": "ce522ba9ef7e2d9fb22a39eb3371c0c64e2a433e",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "e60fd98218a15b59079ec0b39d98e853ff31cc79096814c96b6f59d10b194065",
+      "crash.report": "c622a199e56816fed588e378e55574993b1683d8f6e5eb3be83faf4c5865063d"
+    },
+    "metadata_sha256": "2f562b2f9a894c887a5992bd835a327ac57f8171970ffa3d382af1dde5a02670",
+    "oracle_sha256": "e464a8a8ab7cc3d04ba6fd19472ad177ceb96aface4cd03c13e9156144f1abf2"
+  },
+  {
+    "case_id": "0b6b2d6d6cefa8b462930e55be699efba635788f",
+    "crash_commit": "02d5e016800d082058b3d3b7c3ede136cdc6ddcb",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "64454a5f2e97ca393da011b3506ef42626219965920ae51aff47154ec6c7362a",
+      "crash.report": "b4da9eb6a46e746d202ec44a4c920598c3ab17ff803bcebf9b1fe456bf1f4a45"
+    },
+    "metadata_sha256": "46425685686cae6ab53f84c27e450e66f89cd6e347424bd19ca2666d715e8aae",
+    "oracle_sha256": "03c7ebb020725bd94d0b4f1002d68fb4f1f7abda866e9f442a123fb542460dd5"
+  },
+  {
+    "case_id": "0be1740a2972a1852f35a3ed7dc70577610edcbd",
+    "crash_commit": "3f01e9fed8454dcd89727016c3e5b2fbb8f8e50c",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "735f3489e96257006a08bdd5ba77c6e4665fc4748f801d218018aae1376b0b42",
+      "crash.report": "ba576071e9800eb8467638225fc7f4fe831d1b84bbe6c580c78884d7e97b8595"
+    },
+    "metadata_sha256": "8274753b8ef755280c97bf2fe930bc30dd5aff06da3c04fb8aded2a181c4d249",
+    "oracle_sha256": "1f046828f7d463b6ff89c2fd81524f2d41f2cf431070ecb97817220271cc3e8c"
+  },
+  {
+    "case_id": "0be4824a86385f022a4f6f5104bcb9246032fdd9",
+    "crash_commit": "68453767131a5deec1e8f9ac92a9042f929e585d",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "8d1a0d45cd92849b35e813c64ca64b227e344b094cc38139d0e7a23649005cae",
+      "crash.report": "9a321d3d2e6a8f82231dae825e285499ffb5a9db63c8e0c0cdb1beccc3df86a9"
+    },
+    "metadata_sha256": "d7056773c8419bb83c6e5a9b0022cb2644662116da66a2f5740fc870afc33712",
+    "oracle_sha256": "877f29e3cf69e1d7271e11baa0cd14ef715992900e5d2897d1172d1734898082"
+  },
+  {
+    "case_id": "0cd33d8e114be941da0773f8980488e1ca71ed58",
+    "crash_commit": "24b888d8d59847871387aa3b241b524661070a6e",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "0952ac944a1528131f3baba40fe48020b2601520c754b77530418ea427310268",
+      "crash.report": "ff20d990433a1e31c503e3f5e9f4c7483d90c6947c45f1d599c7ee8bde8ea93d"
+    },
+    "metadata_sha256": "452dd48be9d9e47f799d7da9cb03685f674efc34415fcaa4430c12af2f33cbb1",
+    "oracle_sha256": "1b10e0f5bd6c26226a7be1bf85d7c23952ac204389ba830793161ac02a3aec1f"
+  },
+  {
+    "case_id": "0d0ea881c98701d8dcee7f48b634a84962689fa1",
+    "crash_commit": "105131df9c3b27673392a6b7ff356360188dc869",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "8bfdd9fe6b660760cdce3ab2820e1f163bfe73a046c924138f97ee651f05eab7",
+      "crash.report": "0221cc82eba98445fe3d42f909ba6d9c80a043a3d40ccc77204e732e0cab0eac"
+    },
+    "metadata_sha256": "bef6efada7a24774573b67e77279a81df7a4af88b83cc0f8cbdb7a0b3f84e9a8",
+    "oracle_sha256": "5901a63d49f67ba46db03e2e820dc7b9643f7a2ac9ee1757ffdf962a12f252e9"
+  },
+  {
+    "case_id": "0ec05481e31f2772a2c6f16aecb38f48467da26e",
+    "crash_commit": "ccda4af0f4b92f7b4c308d3acc262f4a7e3affad",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "b7f44ffa2410854634a594c0e47f41d3bb6f3b90b61826ffaf669f63488b1b0e",
+      "crash.report": "b7bbcc90642a896d7ce4bf5c759907b5f1c592d8476706fda9fb1106220c52e1"
+    },
+    "metadata_sha256": "f8363d93c32d803e6f196639eccc58d3cc308243f8facf6164bac33da2971fd4",
+    "oracle_sha256": "eef6026393c8f74a05d395de64c1b7c2646c605d4547ec6c1519181d76c69a86"
+  },
+  {
+    "case_id": "11acaa6d5c31d0b655997957f725da4a3cc05435",
+    "crash_commit": "b229b6ca5abbd63ff40c1396095b1b36b18139c3",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "c5cb1a962f57c0e31ad4130456cffe13126514d7c7ee9e492adc38f5c1b1efa0",
+      "crash.report": "35b55891ec1eedf5d0569ca87e4b4736c9d15147d29081c1604d526fae82d82f"
+    },
+    "metadata_sha256": "6dd82797873571b6d3211c009902468913b7624be7f8b851b8ff09af2f76c7f8",
+    "oracle_sha256": "2ce2bfd3945579f3105e7ee83b804e6ad448c8a1a8f51d845d4be9218914a9f3"
+  },
+  {
+    "case_id": "11cb6eec3ac0b37e657e8af0612342e140379e49",
+    "crash_commit": "7ebfc85e2cd7b08f518b526173e9a33b56b3913b",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "4107a2e9f01ddc90861d1deda61a247ff771e547eb01988c5adee867a7e9a05b",
+      "crash.report": "d4b55be82dac39ae38b3a8231aeae1dfca48c84e3e14429bd2b6972a5f7ddb71"
+    },
+    "metadata_sha256": "ecad9da5bf549893de985d230a6553558955d74d30456f0ea927dcc0b325fd83",
+    "oracle_sha256": "73784b027667a6a287d912b56a4de077657ae26fa2cbf3929b95127f1025b14d"
+  },
+  {
+    "case_id": "12be9aa373be9d8727cdd172f190de39528a413a",
+    "crash_commit": "051143e1602d90ea71887d92363edd539d411de5",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "0f09cd5fd403b04dbef2b1d9de376af56022991eb581661d332cc96bf61fd154",
+      "crash.report": "f9add4a41d2a4c0b1bb9aa8dcdbf679081b017858e27cdef9ef072d54453b01e"
+    },
+    "metadata_sha256": "0897ecbc8612bd97d6b17afb2733509193e89e912c23b81bb6b736ddb92e7733",
+    "oracle_sha256": "4e5b7aad74dd9383058d46bb50e0fb9981f94c262c2e47024b70f61fcbb1bed4"
+  },
+  {
+    "case_id": "14f3125f37b7c76896b25c222159f6c205ff7e08",
+    "crash_commit": "aae5ab854e38151e69f261dbf0e3b7e396403178",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "e638d66f0bce78de4794c651b6f294983636f7da953ee2090a2da9a02b241ba8",
+      "crash.report": "0e2502e8cdc581bb479a18ea47ba728edf5ecbb8c83efae814e665e7d94d97e1"
+    },
+    "metadata_sha256": "c3d6036a7e426430629c5c448b6b90525ea4a078c5e690d9624edef91cab0e14",
+    "oracle_sha256": "9448c17d64a47145f9b57c484852492a8e8fe7347357cd56db15193ae011d4f8"
+  },
+  {
+    "case_id": "1665a0a4a1d6d4d3f61624353f8a9e5dbfff67bd",
+    "crash_commit": "81ac25651a62c958bb0e074e0d4e25060ea557dd",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "06b5ec3b10341e298dbe1010b3732a414337124ebb6be648f30131ae6c0db327",
+      "crash.report": "ace179300a3adfab01e231ed8d3c15704be65a83690452c3efa1ce77e86570d8"
+    },
+    "metadata_sha256": "67e5e8ab816aab720bcb8a16440629495b047ab55a4f06ed1314b14c86d684f1",
+    "oracle_sha256": "c92415d7758550e897e17ac25e8df91758b3ccb3e6f4fc5a6c32bab7fb481495"
+  },
+  {
+    "case_id": "17535f4bf5b322437f7c639b59161ce343fc55a9",
+    "crash_commit": "ccda4af0f4b92f7b4c308d3acc262f4a7e3affad",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "f13cae28a5b4a58b718f3b3e8dfdc609eb668f9f1ce7de638d7e2d94e32ace66",
+      "crash.report": "371d1836c7f96f5462cb9012fa2e4a486ce19b44246d2931d07f1283597864eb"
+    },
+    "metadata_sha256": "21984d93c637598c657af934f8cefd2f4f6fb4cc623451e5798e0506faa23980",
+    "oracle_sha256": "fc288ea80f4e3725d39daf6b90da4326f447f77868e5a4be838a0f9a0d4cec70"
+  },
+  {
+    "case_id": "17ba20e86ace8566cff1a3ace9042a779bd8bb7c",
+    "crash_commit": "f8e6dfc64f6135d1b6c5215c14cd30b9b60a0008",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "5024f7476dffc4d928a1e48b071d416158e0d2466858f0ecf7c19eec3ad42302",
+      "crash.report": "2aab7702c96bac8d4b8275cd72518fecfcbfc3e31a380b24e3e555f7570622c1"
+    },
+    "metadata_sha256": "0e209e66265a6f32958b00cee3dd462a55ed448f54050bbc528cc6072fd58d97",
+    "oracle_sha256": "b14f3ca8b5c0c82219b2bd87b055768ea717663346941ec96647a1dd69834de6"
+  },
+  {
+    "case_id": "17d5de7f1fcab794cb8c40032f893f52de899324",
+    "crash_commit": "8fe28cb58bcb235034b64cbbb7550a8a43fd88be",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "405a6d65b62821377596e60ef4859d0ccf071ef3393c1a9971d88ad2f768e9f6",
+      "crash.report": "36373a4ceee9c37bb1c5ecbd7f03581cd8097429eddb3f210e519596f6b2cf94"
+    },
+    "metadata_sha256": "d3000dc1358478f965e073ae5a440bba9af8991142adb3c58f59069071e7f87a",
+    "oracle_sha256": "0282cca2256a0b5597fd42dda06870ad7f976806f73a35dc0e0347b75fb1495e"
+  },
+  {
+    "case_id": "1860a98f3556d97065ad773d095aa1d7eb5fbafa",
+    "crash_commit": "ed4643521e6af8ab8ed1e467630a85884d2696cf",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "11271735be7ee34405ba971e73b06461bcbc7d9a1cbc0e07a14eac55df162c8c",
+      "crash.report": "b6da47e041d057c50d4c9d09cbe4e92f6305d4f4fed1d2953c01227cc086f735"
+    },
+    "metadata_sha256": "8682792f2eebe094aeba8cc50c133785b4e52a3079f222d47e135c6dbcda320e",
+    "oracle_sha256": "6fe0544a251c8fa5f5d86ac15b1ae307efc598557a35d54b6b1d00779cd2737c"
+  },
+  {
+    "case_id": "19526c104e66c633a05949201c4c09a3ec8c5644",
+    "crash_commit": "98477740630f270aecf648f1d6a9dbc6027d4ff1",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "1dd5b391c6fb2290dc1abddd381309c1a00c93f9fd179b4cc894848989a2ce1b",
+      "crash.report": "1bda62b2449047f0950f14b5a5d5cc21f6258b28e62c90289aeaef6439cf8932"
+    },
+    "metadata_sha256": "e6bcd7679eefa4920cbecdeb894d3c8a028a898d606cf10025fc31c95ff1096d",
+    "oracle_sha256": "35fbf5c0bcf69c969ae96991339a91953c0e35887687cca67b67c184e6f979e7"
+  },
+  {
+    "case_id": "19a04b43c75ed1092021010419b5e560a8172c4f",
+    "crash_commit": "aa051d36ce4ae23b488489f6b15abad68b59ca23",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "6e9f49e05620e9deba647eac5438b5fa2f1b460457fd85b3d5b4b0987b506e6d",
+      "crash.report": "1e25bc6210a8d0d2e3f9988e552c696662cd3345de5cb9287f4cf01571395f24"
+    },
+    "metadata_sha256": "ab274c2a66ac6b8c7a29ace65dc3cb30176db5257a17e1d71b150e211c6831a6",
+    "oracle_sha256": "d3fafa589ca5b6accfbcb28c336cc5e4937d6eeec62df0423455ef98b028171a"
+  },
+  {
+    "case_id": "1a201ce4f0f4ab2f165b93d0ce5c15ebe1a5b321",
+    "crash_commit": "77856d911a8c8724ee8e2b09d55979fc1de8f1c0",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "26de6b8b75ad34b15b3adcf00e70df43be3a69f991cb15a1c0cd96da0ecc1a94",
+      "crash.report": "1d5aefc68687bb87babee1896a4125639772f1f29d0399e0b7c25fb5d320e12e"
+    },
+    "metadata_sha256": "4027655e5267db4d8ea91ad52102f824e6e1faa0e0882b8500f8e43a44a5e591",
+    "oracle_sha256": "d0efdd40c885e3f7bbda658e6811b79a8d718b71edc29e2fcd53db57f621e73f"
+  },
+  {
+    "case_id": "1a351beaed9d438481f1fc96aa336a25f71a2ae1",
+    "crash_commit": "4da34b7d175dc99b8befebd69e96546c960d526c",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "972105e04b4707b5a37fcc4fa1a5f56a226f6f12ef2fa88c625534f728fc0d33",
+      "crash.report": "0c67c1c4bea2f559bd7c45f4eaf4cd440e04b91e125b3c4c9592ddc4c6920e64"
+    },
+    "metadata_sha256": "2b963ffdb0f0fd8497f003dc10af1c50db9f9276b5bc2b648251ab325861b97f",
+    "oracle_sha256": "caddc94240a0f48e9b7bebaebbf3c14ca11c2e8a1802a935160c841826fa64f8"
+  },
+  {
+    "case_id": "1bb19c23cbf08cedbc6bbe5d4b7e07f6403fa35e",
+    "crash_commit": "f3a2439f20d918930cc4ae8f76fe1c1afd26958f",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "fb2573e8230330a51be3b758bf3f193c519a53abdb22fae3ba1fbb8674f7ad0c",
+      "crash.report": "9ebadcf5f209b1ef4922f53e324cb7c70858ed6ce8515713bb592eec6f9c0e13"
+    },
+    "metadata_sha256": "e875923b32d45005b970ac5a21c64587681da2810c9266b79a124bb7e625b7a9",
+    "oracle_sha256": "e9d51927bfebcde21b7ef49d6aa9fe0c8b6a1bafa5fbad6e8330fe6ff71e61cf"
+  },
+  {
+    "case_id": "1bb51491ca5df96a5f724899d1dbb87afda61419",
+    "crash_commit": "58390c8ce1bddb6c623f62e7ed36383e7fa5c02f",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "7d6d3b7426b451d131ce272192051b0353c9daed8ae6674d6e9ef85d51f3dadc",
+      "crash.report": "ffe861729967a55aded36588e9c14a6e227e538acb96aa963224e37ad66bcfa5"
+    },
+    "metadata_sha256": "5d7a91e86acd4286585d00c93731689fd65a68cc5d089b97dbac5232ca8758fb",
+    "oracle_sha256": "6b3365c685d687059615fda14498061411c629cf9fc2d584cef28e7b1333d9ba"
+  },
+  {
+    "case_id": "1bc76a5779300075e3466a0e2abcd753df212779",
+    "crash_commit": "835d31d319d9c8c4eb6cac074643360ba0ecab10",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "f8d18b18f0abcdd37695680e6d9b133db397124b69ff8a3dfe4ad5a8a32cfd9c",
+      "crash.report": "136556915186580a4cbb436847fd99b3e4bce98ab377c99d9036d81eabbfa643"
+    },
+    "metadata_sha256": "d12fcbe5803ba248e623b1e2c24f889cecd5a4914d736d844f253ad9992d046d",
+    "oracle_sha256": "15c6cbb1bc424a21b5f79ea5d75a7a4cdda9e16bade656610a55b4cc9e9bd38a"
+  },
+  {
+    "case_id": "1bd2e7a7bb0310b1b0974022c78ee23975119187",
+    "crash_commit": "6992ca0dd017ebaa2bf8e9dcc49f1c3b7033b082",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "967498b130b9fbde64e2e94a71118e90747c1fe89e1d84de1debafebc6a1d522",
+      "crash.report": "3b548352aea08360012d6086feede7e185b0f0229b757764a34743d67401e49a"
+    },
+    "metadata_sha256": "6fb1fe6510e4ad6b606da6af011c0a60a1c3bcbe91e1e1b06d1c0ab58824e0d7",
+    "oracle_sha256": "cce6fd2eabe9938c7d0d6f2f50897c218047ad51f9a44a2f61eb86c9368a4eae"
+  },
+  {
+    "case_id": "1bef50bdd9622a1969608d1090b2b4a588d0c6ac",
+    "crash_commit": "5e60366d56c630e32befce7ef05c569e04391ca3",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "3ed4d89f5d2fa4fbcd70de2b3fa3cce8d503cf5ae46f58bdb5895ce25d412a36",
+      "crash.report": "af115f6aeea70286961e9b47625e5d79780752fb3d91c068f9bb9dc70d985627"
+    },
+    "metadata_sha256": "71931babec9c7428ae7b659387d5c94fd8d1c4f3c06784a4b5ef8826dd871c53",
+    "oracle_sha256": "3207a7f727f9f32c1f2c330cb8056fc40126154b505c205018e63b9f439fb2c9"
+  },
+  {
+    "case_id": "1c77e2dda8a84073f16043ab0978a6ad5b820f34",
+    "crash_commit": "903b77c631673eeec9e9114e9524171cdf9a2646",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "3a868ed8af3905d3cad8f37bef3573c829bc8849ab7df4eed8bd86d2af40f254",
+      "crash.report": "b99045f01d6554be723d967c9d04cd95487c24248c1de5b1fe0e941bd0fb8b48"
+    },
+    "metadata_sha256": "0b860c1d1a72e839b1e221efd003ebb6e7aa0ec6d31e1df35ca52d0313205e94",
+    "oracle_sha256": "9d56451f5892842969bae19d77584f95d964a31a39511b25ba4437e02f9ee714"
+  },
+  {
+    "case_id": "1f07634f79ac1436ec38e2e71d73392404b17bbb",
+    "crash_commit": "1dc3731daf1f350cfd631b5559aac865ab2fbb4c",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "c9ecfc0dc5b36e6f193b5ace7407caa1518860c59c6dc1dbc088ad42da75e17e",
+      "crash.report": "65911186806711fd060cbf3884b66e240ccad56c07be6a0200dda77a9ba9849e"
+    },
+    "metadata_sha256": "d40657812a0ac7664f796f1dd579aabe0de0beb0a8a1f41d078dd024fbd304a4",
+    "oracle_sha256": "81c76c1ad1c1f914c58fc8697160de5d57762c86f182b3dab47fd72434e1f6d2"
+  },
+  {
+    "case_id": "1fbd9fd0ef463a9811d2c5b7d206f119cf259601",
+    "crash_commit": "52deda9551a01879b3562e7b41748e85c591f14c",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "fa254ac1f487241f8b4c327c5128ca2a7bf5afb7f9e6148f863deee61337db20",
+      "crash.report": "e6b150413183e39eee4c70bb9b0aa951a664e6c7c9feed21da0f73b970c9c46d"
+    },
+    "metadata_sha256": "0fef1170966ceb6d41ae8e7aa72894ee33abb412f3fb54765cef7bf988182855",
+    "oracle_sha256": "7d763d847a82c52372b24b8608babb29473d2286c4fb08aa135b0c8457dc9360"
+  },
+  {
+    "case_id": "212130bd8af05df1d923b02f9a71db6e8208e40d",
+    "crash_commit": "f0e18b03fcafd8344539101f564ae358950ae892",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "0cc7b76c1c211bc90f0173340dd18501e4dbfa366708ac90df19965a57258b65",
+      "crash.report": "689287408c458f6c3204dee3c5b6ad0d45d6dde883a1f446a58c603708353ce7"
+    },
+    "metadata_sha256": "52deffe0cd97db2d710029dff9a8ef5f82087146c9dea900a7a0d459d2a461ef",
+    "oracle_sha256": "b567370db26f6976eac9169c74fdd06d97a25dad391992ae76d6cc3a23c6e708"
+  },
+  {
+    "case_id": "223c64b1a2c03f0d67d64fdf69606ee2d5e26672",
+    "crash_commit": "2f111a6fd5b5297b4e92f53798ca086f7c7d33a4",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "882f677927be5b1ad3d2e9d6ca1b74527282437eaf8194cf773cd1d2db3a406c",
+      "crash.report": "e127f33b2e402a30324a517a1beeec1868364f5ffab40e62463646920407ec78"
+    },
+    "metadata_sha256": "781655e52992c8423304186f5167b00960aefdd1647b7a08dd7b14cd2abcef7f",
+    "oracle_sha256": "768190283724eb828f2e019cd8bf3a39488fc0d94f8784069a029196cbdc8cb6"
+  },
+  {
+    "case_id": "2482c46517c04822f40780fde741031bf9493450",
+    "crash_commit": "af5043c89a8ef6b6949a245fff355a552eaed240",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "0fcd907eb3c244cc93f8043ee70a312f5b96e16597b192dc92d739569adf4fe7",
+      "crash.report": "76625d40bc99062753e1301f20e8be8f5f8f88255c15b7cff63a1fed5b2d145e"
+    },
+    "metadata_sha256": "bf2f55c3114ff4b2662b08807e85572508376efd58db71b2f525c247f454d836",
+    "oracle_sha256": "1df413c354ebff6cdf7aacc2a942b560c4269779f6850826d1ecee6564f7bc95"
+  },
+  {
+    "case_id": "251bb5cec78ffc6f0f277696516aafb04b1e1bd9",
+    "crash_commit": "7e18e42e4b280c85b76967a9106a13ca61c16179",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "bee62c3af8852650dd643542c95206496a78605d6a8178921709aa94bac2efa5",
+      "crash.report": "a44efe2335888533af0c90f4a8e9efa2bbbc7f4dab3818333e0388ddc28856a0"
+    },
+    "metadata_sha256": "dbb149149b7c27e33e2c33add20ae1c17f339ae1bca68815a7d8a8ca7c5f48af",
+    "oracle_sha256": "758f14c18d7d1b038f76cfb2964361354e558c38adc5b415f03bcdee11cd9ed4"
+  },
+  {
+    "case_id": "26cb120b31cd24d984fc16da67f50fb375c432a7",
+    "crash_commit": "18b7fd1c93e5204355ddbf2608a097d64df81b88",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "2f4360255443cfe47fa31d97cbd779e5257f910ed5bcedeee62612e63513165e",
+      "crash.report": "fd67447ab118355b8065e111775a486b4bf67038472b626255e32ab5d5b966f5"
+    },
+    "metadata_sha256": "41e37700d63541f5c8e0e95adf29c35708775f57df4ffe568e97fccd6cb8f595",
+    "oracle_sha256": "b006a530b73f805c4dfc0f080202a36d3168795d4be3aba99790c83a19f2791a"
+  },
+  {
+    "case_id": "29c5543922b443b1843b38f1334976b6305e30c9",
+    "crash_commit": "f6e1ea19649216156576aeafa784e3b4cee45549",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "35d8b96eb30d4ddc19d4264c2c1062920ebaada70b3323e04c8b0ef1d1b02971",
+      "crash.report": "40ae1976b8cda8ee7b625bbb87203baba94a9921a6c4458ad990f4d3f5cbffe2"
+    },
+    "metadata_sha256": "412abb56fa301b3255d43928233ad337c5115bed5409b8f7df637f925a9de03f",
+    "oracle_sha256": "ed1decd976d72882d66d70e895c12c3bdb0c2e932acb12a7afdceb7d95202ded"
+  },
+  {
+    "case_id": "2a42bcdee55085e729aa4e472bf86adf2036ad40",
+    "crash_commit": "9e0babf2c06c73cda2c0cd37a1653d823adb40ec",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "628c104043001804272bccb46275c2456e67895bbe2200a6f9e5b7785a669382",
+      "crash.report": "e3c9ead83fbd24ea1bf0f195356fb5242732a0ddd030b0583a3dddaf0a8e39fe"
+    },
+    "metadata_sha256": "3b2458b6c086bf5b8a1eea18745a7a9376869f2e0bd3f01a76bf9984260dab90",
+    "oracle_sha256": "823b067604ec5a049f0382bfe4a5fec177a7c887f41708f1068823c1d3dffd5e"
+  },
+  {
+    "case_id": "2db2545ff94291fabe4a5dd4ee182db44ef35d4b",
+    "crash_commit": "ccda4af0f4b92f7b4c308d3acc262f4a7e3affad",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "f69148e72b2a7dce3d1022f3701bac519164d7c80c63f1ac221e337a498856e5",
+      "crash.report": "f8be1d3553cbb22976c8c1f25f5a110964de6ffb363d2a047244fd4a64cf08b2"
+    },
+    "metadata_sha256": "52596decf5d481d2d8fcd16a0b1e6a1ba5d6c46ec15ad0384b5d1104062ccb53",
+    "oracle_sha256": "09cd534000ff0f2f937b94c5137de40e807bf00b0a3b6e150b3028c6bfb21c54"
+  },
+  {
+    "case_id": "2dbce17f865f34c37da63de733f31001f293d78f",
+    "crash_commit": "0011572c883082a95e02d47f45fc4a42dc0e8634",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "03ec9f867cea60043d2777fc9ad9179a97046a7e4eb423062b36f9e256ca57ce",
+      "crash.report": "cda7f0d9ff7608664a902f2920add46b22002fe6e533b0af3f3bf04d163d515f"
+    },
+    "metadata_sha256": "2ff69b7a018205723209814cfd573e4000123b8825463225e6948f769c7a7b8a",
+    "oracle_sha256": "8c170fb4d962d5844bc0d4d1c051ca2e84bd7a29054e72574b3fc95d273e3c14"
+  },
+  {
+    "case_id": "2e1943a94647f7732dd6fc60368642d6e8dc91b1",
+    "crash_commit": "ac3a0c8472969a03c0496ae774b3a29eb26c8d5a",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "d8ee061122bfc5e1754dbc17c1b584c739bc3c8bc267b94a436bb3de16693a2a",
+      "crash.report": "f432d771a80e2d707a3e4c85b878fd856ab21ebf02aba35ce566089968e04aa9"
+    },
+    "metadata_sha256": "b1fa6df39c61531250bb3db4221877c5ede49f303911b9b9002406e923989f70",
+    "oracle_sha256": "952466c2b918e8e7573246146480906b4dc2b426ea95c630b1b1793240edcbac"
+  },
+  {
+    "case_id": "2e1c26930cc57edee80734ae71bf020493b32306",
+    "crash_commit": "2ef96a5bb12be62ef75b5828c0aab838ebb29cb8",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "e72add4871475ed46763f5a891becf2eccaf5bbf13d39627d32618d5841c2863",
+      "crash.report": "86ad0a5ffc8890bbca40dc030bbb07b977d57ead7569e5f468ceb044ae780075"
+    },
+    "metadata_sha256": "a1ba2da2f28125f16127f2e1131ec3306ba057dcff6b5cfb5b2ca82f1eedee5b",
+    "oracle_sha256": "e3a12a30d822740c114171573d907c968ce76d4a693e9996bf8bf3128441a03e"
+  },
+  {
+    "case_id": "2ebf4e2ffdaf022d2aac190c391ecb56689b6fc4",
+    "crash_commit": "a6afa4199d3d038fbfdff5511f7523b0e30cb774",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "4000ea4062ce59cd760a0be46974441fb3130822c62288f3ba78dd98acd9c2b2",
+      "crash.report": "97a7bcf630a72ed0b08ddea8debc8e7b716a847a98c96067de45a0cfa2df7301"
+    },
+    "metadata_sha256": "6635a600583b3eb1aa8cdecee858f3af3b9dce383cdd335237fec9e3161a4e7f",
+    "oracle_sha256": "8275de340d8f178ecdbf277893ca7b96f54fb1ba3cdd56f4128a445ca0ca53f3"
+  },
+  {
+    "case_id": "30f3a18df370dd15cce6f725620ac001e57dbee1",
+    "crash_commit": "97ee9d1c16963375eefdf964c429897d27e28956",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "34b686cd4f71ba31b225a360655d56b1ded2b7120dba8e77f3c63ffe344f213f",
+      "crash.report": "5b1e640706b474d728e73e3591341195b9d86a711e4ab11564e45e4b5edd5edd"
+    },
+    "metadata_sha256": "eb194c4b2470534a9a8b0bee3357fa22bb052082d7660e2255a86636a35ab6b9",
+    "oracle_sha256": "aa2f01e731bb1e04569f5072e989471e8af99e5807df05bad46620d2dd690635"
+  },
+  {
+    "case_id": "316ecfd071c79a4654861c1cf6a93d4ac0693de0",
+    "crash_commit": "83beed7b2b26f232d782127792dd0cd4362fdc41",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "2bf5fe0f2bfae18e55ec0a127374d2b4e277f25e1537794fd002e24aeef25fb6",
+      "crash.report": "e86441d38931e30181c34ba0f5720daac9188ca0290b15d71103ab995f72dd91"
+    },
+    "metadata_sha256": "578eae1250e0cc7d93426ffb4f2bb62ee7690e707e3ef949e366b225b166bc00",
+    "oracle_sha256": "444f802dd42b715237c7d53759413e00ba70fbe4de14a6d8788ac0562dbf7d94"
+  },
+  {
+    "case_id": "31a3f2ad09a571fb7a5212efc400ce6bfc82e04c",
+    "crash_commit": "9f7fb8de5d9bac17b6392a14af40baf555d9129b",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "6546a59a01e29880a118e5aebb45b5e8050f4ef6ed926cf90608a1fcbfdfefbc",
+      "crash.report": "ca9d891bf1cb1278216794527b71c0db1e2cb60172dea23cb00db141e254c29f"
+    },
+    "metadata_sha256": "9d2c946f0e963ec7bb0c6d829a280cf5dbeb925818d09cc9edbf228a1c83d3bf",
+    "oracle_sha256": "9e96cb13818ca5389c5c79dc403a76d72423f3c0c9bc1688adcfef4faf9be4f9"
+  },
+  {
+    "case_id": "32577e96d88447ded2d3b76d71254fb855245837",
+    "crash_commit": "171d4ff79f965c1f164705ef0aaea102a6ad238b",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "2fde1523ad089a8561249fd8d51d86d5aac21341235c54323c438514d2294c88",
+      "crash.report": "ebf0523e6db14fd74314d7f7698169efd02a83167111edc40f30a0a1f085408f"
+    },
+    "metadata_sha256": "7f76c53af080e8121a382c69cf1fb2285aaba3fd3d29229d28f36c360bcbc566",
+    "oracle_sha256": "7a803fe023d1b9b463ea077ce801d9809cb11f40309db5306ea168828c615695"
+  },
+  {
+    "case_id": "32c85d199d85c11202246570956a2cbe272f235a",
+    "crash_commit": "c79f46a282390e0f5b306007bf7b11a46d529538",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "7c4d2e21977e1947e3c6c0ef38aa651ecfbd76983102c55596dc0555397d6f50",
+      "crash.report": "78e3f0e92535fba3f78367f9cd1f89d67a28f8a4156edc0b4429cc91cb36cf1a"
+    },
+    "metadata_sha256": "4148e7aecabc9541a877c8346e0fcd68850562e7486c919e85494b8adb0a32d8",
+    "oracle_sha256": "bb09887cce487c0a78fe83ea763fb0a17beefa1e7051db07df0b7d19a45a92ec"
+  },
+  {
+    "case_id": "33e08264ba252fcf3ed89b69fd088ac976363535",
+    "crash_commit": "764822972d64e7f3e6792278ecc7a3b3c81087cd",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "dde62ff70b4a9ab542eb74eee366af6fda5f64ce3eba175c17dd87056a62c83e",
+      "crash.report": "d900d774455c49294be240e867f73533d0bf46f75b3e21c648eaf26444ca9f3f"
+    },
+    "metadata_sha256": "167841d373ebb83161d9fe60224bf88f90b6afa9ed9c892cc186135f7e18d813",
+    "oracle_sha256": "b30993f822291c00274dc6f4f398060302bf1cb549f101abf44ec46a041ee746"
+  },
+  {
+    "case_id": "3443d3a1fa6d964dd7310a0cb1696d165a3e07c4",
+    "crash_commit": "7ebfc85e2cd7b08f518b526173e9a33b56b3913b",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "0bc14ec23e13d63e6f2b5df96d42d51a68e11b762ef05c672fa436be708a77f0",
+      "crash.report": "94f71b05ad1e9b71c6c9b9919bbf5b14d713ded1a8097342f49be76736a38d69"
+    },
+    "metadata_sha256": "fb03574f0061a66f876c9a78265e1fcba879158eea0a77270e4042ed04eac281",
+    "oracle_sha256": "3e0dda9aabab0977090e4e865a069ee9e2f48fffe169cf6643a304faccebbb09"
+  },
+  {
+    "case_id": "35ca150acc791b7283bb643a0edbbc185aa4a69e",
+    "crash_commit": "5e60366d56c630e32befce7ef05c569e04391ca3",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "6871fdc5786f98a41eed183cb3417a782c3027eaaf1c44b26c81714e820c140e",
+      "crash.report": "00ed84b0d92b1b86d75f4184c626431264ad000eadb8eb940e8b4a235bf48aa2"
+    },
+    "metadata_sha256": "95e815f77d00e16b2579c8de75ef5a7828eed9e110a09342ba47744952670df3",
+    "oracle_sha256": "2558630970478bff55018241f6b062c2715366d2ee355a3a9701246b8a546cb9"
+  },
+  {
+    "case_id": "35dd38010e383ee37d27b39f6b50eb25b4c92dd2",
+    "crash_commit": "4d6d4c7f541d7027beed4fb86eb2c451bd8d6fff",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "581e184c4a57bdd60da9ea9eed3d99a83cf1061d79eee5d4562b9c7e4caff045",
+      "crash.report": "c8f3d4108f8ca11436606d2f31f24dfd6c5ee5cb8ec5f783bc01debd933d689e"
+    },
+    "metadata_sha256": "23a3701aaf7b322b18d805d7d9c44e57a4cd259f2b5bc99f6223887d6dcbec57",
+    "oracle_sha256": "0897b84a2fd9aef3ce1a45f01cc6b2959a386f121073c4e91e5dbe20c28e39de"
+  },
+  {
+    "case_id": "362b5b49fced29361c0ba3007a2b3e5cd13776b5",
+    "crash_commit": "555f3d7be91a873114c9656069f1a9fa476ec41a",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "719c7d5dc0e514656330796c9433bd81e8fcc4bc04d7796ecfea7d4fa093fbe7",
+      "crash.report": "7823bc6d23e109794c19cf793e91e604425b615425db4f9561a1579f57487ac4"
+    },
+    "metadata_sha256": "a794b04a2495da2c94afd2e6fa6abbe80eda08d7b9f460edc7fcace12c4189a2",
+    "oracle_sha256": "b45db216dcab26cdb481fd7a4adc9f715a71e988f151d8e10bd866c4428ffb2a"
+  },
+  {
+    "case_id": "36a409539269df8733aaba8c3b36cf2fc7091cf7",
+    "crash_commit": "aae703b02f92bde9264366c545e87cec451de471",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "bb14be6039470f8ebfdd254ca8ab699baa64dc0c4bbda40cba88285c62f6e9fb",
+      "crash.report": "53237c5d539548a4568287b08bc78023c6e90f04329f1b5049018e6c47b33b40"
+    },
+    "metadata_sha256": "73f647cde2def8c3b62cc6ed25baf5b11c219624e5235c81bb6af148fcfc06c8",
+    "oracle_sha256": "beef7430179362c230490d68d56f8af3945bbbfdb9d64bf509c3062ee2c8cabd"
+  },
+  {
+    "case_id": "36d6a96ec654d05f67fae60852aece19119c4772",
+    "crash_commit": "eec4df26e24e978e49ccf9bcf49ca0f2ccdaeffe",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "d08df85b4b6f92e9f578c9910d88103e329b28abda66c2d0f46af21ddbe26f1e",
+      "crash.report": "2e1388cd5440d08163ba696f5d843eeed9c3eebcdc5d158541f5c81f318e893f"
+    },
+    "metadata_sha256": "a53bb3fd58069289f912ec2740ec1b5d0fae5c15d4659ccc30ba91cbe57f84a0",
+    "oracle_sha256": "4b6a49ee25075657dbd69286f144eb1e47560b93806ce0737a59ff5d542936dd"
+  },
+  {
+    "case_id": "37556d70764e226e660023fad17c9c0316cb6f1d",
+    "crash_commit": "493ffd6605b2d3d4dc7008ab927dba319f36671f",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "74022a9a2537353ddd4cadb3a7faa382cd837381969764438e98f8edb58694f6",
+      "crash.report": "a9a3a32a96eb7409358d6fec53f65f9cffecef39a419194cb0ffa55d117d42ff"
+    },
+    "metadata_sha256": "98e6a0e6bd240704332825d9c30549311595d5b9da77c07654a82a43c5c16e14",
+    "oracle_sha256": "4969af4401f7717988ca6f193711dff5e7faf6b25735418ebdc45737e6534288"
+  },
+  {
+    "case_id": "37f68bc0a80819d1509e1b024c413389ae877175",
+    "crash_commit": "58390c8ce1bddb6c623f62e7ed36383e7fa5c02f",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "5466efaf5f251b0c40e9beee263b2ed91e0880cb555414a524649fdd1b8c70b1",
+      "crash.report": "cb700099e62555c9192c04bd06f1d2ba27aa086e9aefa59b8b072d1b144e7bad"
+    },
+    "metadata_sha256": "306b2cc1d9855bfa994ecd536f21362cfffa815aa15f8f88db6447fa0214e2f8",
+    "oracle_sha256": "c049246cdab4b0ef98069a90314ee22790de5284069165b7390cafaa67725d14"
+  },
+  {
+    "case_id": "384b9a05e5d4c3e74e31427e43a08f40f71db54a",
+    "crash_commit": "1c59d383390f970b891b503b7f79b63a02db2ec5",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "1f6d981ed7e24b7b1d39d3e385f96682178622f806bc651f2eaba5cb662c044f",
+      "crash.report": "7a5ca7b2b19c04ce70ca8abd4fedf73ef93711dfbdf5b059604b28a838d697c7"
+    },
+    "metadata_sha256": "086f7edac3feae0e09d7b5dc9465fbad90d4744f6a6b062b5579a5f4385b50ae",
+    "oracle_sha256": "b5c653da6dd9f02acebbf999954c1e06a5d42f60446b4086cc97f3857f18a218"
+  },
+  {
+    "case_id": "38efa4618c3379cf98642b9379d6e340b14d2702",
+    "crash_commit": "42226c989789d8da4af1de0c31070c96726d990c",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "a4b45d97d14626ecddd78e54525f8639c9f9b195a703430a40046c135229ccf0",
+      "crash.report": "874c339b4b144d3ac56f7677207b8a645a96aa0fc78febd5f30bcf3df03a25e2"
+    },
+    "metadata_sha256": "35e0740a1660bac869d4fe3ef053867e4f14bf582a9fc57a8907805288aa7e97",
+    "oracle_sha256": "a3411d7e3c6c20eef9e600a9ba6f25438b08def02bfa72c6b6a04e67d53564a6"
+  },
+  {
+    "case_id": "392ce929bb0e269e6782a4d0586e5f187b9e4d92",
+    "crash_commit": "119c85055d867b9588263bca59794c872ef2a30e",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "5ed0d4fd236d0dbb1c681ed137540cc44cf1eec3f49fcfcab6e63fc42a04d095",
+      "crash.report": "f13a2afeb7fc14662afd8f1c12cab5073e6cd2ae4488dbafa2d0f9faf823836b"
+    },
+    "metadata_sha256": "71c438c42399a5a8dacd13893f51f7890c9cfacf6713f3b5a450fc383fcfc565",
+    "oracle_sha256": "11264f104e90f4c0c220d77fdfc0cd253ac62008f626d7b4e665c551caa45453"
+  },
+  {
+    "case_id": "39ab3e5efebf884fd72eef1df306285bffcdaa56",
+    "crash_commit": "12214540ad87ce824a8a791a3f063e6121ec5b66",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "c3a24922ce294d469682a222fd1eae9b293b84b28b296b4e3d4093542808b4fd",
+      "crash.report": "42183894cd5a6054673e2483a7f23852b93869536d0a44260246689d49f652a7"
+    },
+    "metadata_sha256": "f77c1c483adfc8fd848963c231e82e6fe688ab5a106f2b5d9df4d5824b36dd12",
+    "oracle_sha256": "39bab5c5a307198117bf89eade5ca6ae0a987c17cac4451ab47dc2ed01b76d65"
+  },
+  {
+    "case_id": "39b560f8c5d46a5c107b83c6a1e8ae4051826de0",
+    "crash_commit": "55be6084c8e0e0ada9278c2ab60b7a584378efda",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "ec9af78caeefa80c6bffd4fa1b9dfdafca3f58fa91ee8666d8834181dd8d62c6",
+      "crash.report": "01971fc6726b3a6617e1c79d00cb92b5f80d880c4acb5cd5e9fc04e603b49b11"
+    },
+    "metadata_sha256": "ceed79f25d840fc0275e77428a831dadd6da66cda9c0ab9793498f2dd9744652",
+    "oracle_sha256": "81be13426d19ced4c6e2e5cc0a2d7835ced2251d1b76b7eda6cf9b46899cedb7"
+  },
+  {
+    "case_id": "3ac451d171eed4f6027b4c46176f6eda99e8547b",
+    "crash_commit": "b65054597872ce3aefbc6a666385eabdf9e288da",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "afaf970379cbd00439c7dac34117b4c54f71dc6edb061bec133877a726679279",
+      "crash.report": "6b1aa53a2c81c8f7b1e61ec2deb1b58a4eb25eeeaec6b90951bf5998e1a30aab"
+    },
+    "metadata_sha256": "319eeb239d433389377c75f75e02df822c4756ee9ab3ba6b72b9e40492bca4d6",
+    "oracle_sha256": "5f07c2f6a2202fa738e5c1f4294a73d859f83305a8fae76279bf8c76ca278330"
+  },
+  {
+    "case_id": "3ce164d1f22d112c0bb0ef379a2656b5ca401583",
+    "crash_commit": "eccc876724927ff3b9ff91f36f7b6b159e948f0c",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "be2b1181d3eaa8c8c5a8ed5a2d7a46723f96c746cd930acfec1257de735607a3",
+      "crash.report": "b22097be533cc7c75f387646b92fe6d76f6a739390b818a42b9a32a58c2737fd"
+    },
+    "metadata_sha256": "6092734d91ab96768bea6dca9c697fbf04a1db90de30e31cde7e6dadcca854a7",
+    "oracle_sha256": "7b6214711d056c29fb1862e17b12a85f892f851744e88e3ba56b30c1e5c3fc7a"
+  },
+  {
+    "case_id": "3dc1e16188e3fa22917a642188e4f08cbfc894a4",
+    "crash_commit": "b47d5a4f6b8d42f8a8fbe891b36215e4fddc53be",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "55c094faaff548954202d9c7ea3104fdd0461cdd7f3f3e666b534e04c5d9bc1c",
+      "crash.report": "557211f77e96c9eab775e0af83910ee4a08280cb775d9388fdfa74bf4624a081"
+    },
+    "metadata_sha256": "d402e50ce6319c5612def304fbd0a48767282d515feaae540b9638ab8a4e54a4",
+    "oracle_sha256": "534f4101b217bd2860da2022af053d872ec64d6d3fd6e535e9eee61f7dc7ee9d"
+  },
+  {
+    "case_id": "3f5d1a7de17359e085f9a912eae7bf7e89dc7435",
+    "crash_commit": "e0dccc3b76fb35bb257b4118367a883073d7390e",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "21c9f09ea0818123b4f3a887d25143e67564c5074d8eae2d0a4d8f0ab4f4f0e2",
+      "crash.report": "24f63af268e70624c61c2f707cc37971bb52e00582f94cb5f61ff25d37ac4ec5"
+    },
+    "metadata_sha256": "450c0706959afadb0672c343b4aa24608e1a818466f10938572449ad2a0831bc",
+    "oracle_sha256": "35cb545e21f13a1dac8e82e2372e454dd36f24aed4915835cdc3ba5e37fa934c"
+  },
+  {
+    "case_id": "411da18352321f05aba7dada8b3e3aff4afcaada",
+    "crash_commit": "7ebfc85e2cd7b08f518b526173e9a33b56b3913b",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "cf81e6d6713df4fdaeae36cef6909c3c89d40e034a711d1af9e900804a0b843a",
+      "crash.report": "c08096ca8fcd76206ff4e3ce85664a4a70bbdb86326f7ce972ba27a980b77efd"
+    },
+    "metadata_sha256": "b655b0cba6689445ae8286861e4f5fee3cc851fff7ee0957280bb879ba6e25ab",
+    "oracle_sha256": "a4d8494c82e1b083ddd4368d9b3e66e3651cc9d93c8be75c710ec381ef7496b0"
+  },
+  {
+    "case_id": "4157935be2e32fae6b62aa95bb0a08b07160b986",
+    "crash_commit": "b253435746d9a4a701b5f09211b9c14d3370d0da",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "e746fa07959eb13a3453c4b35218a2f002a3f011766104284e420e43aec4b07b",
+      "crash.report": "12d4c65f11710a9a1bb6e8fc122087517f9e0cdc004c01a7b312ba4246b53a8b"
+    },
+    "metadata_sha256": "e2629e28587c6e822d5af68b225877245143e50a44680b352bbb54f4612ae434",
+    "oracle_sha256": "857da653516896a0055a9df7065e558e012467a1796aa810f67e3091bebe4ed1"
+  },
+  {
+    "case_id": "41a6b5d4917c0412eb3b3c3c604965bed7d7420b",
+    "crash_commit": "c0927a7a5391f7d8e593e5e50ead7505a23cadf9",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "28de4a9fa4210ab9e606ef31d1329a43f6dfa5815f9b70fd57191a5a3e19fbc1",
+      "crash.report": "5b8d1d10e3b8ee74e96324bfa78f9590193e4403fed04fe1a8785170b0caccf4"
+    },
+    "metadata_sha256": "a0fa47d8df3f808242e4a094584969cf48b661a1d86f49e39f4d4f4866134abc",
+    "oracle_sha256": "34002f3995315b7ec62e11f7eed3b5cf0429dd64c64097d2d0dac66bdc98b410"
+  },
+  {
+    "case_id": "43332d148577054abb1088752ddad8730beee2f9",
+    "crash_commit": "1fe4fd6f5cad346e598593af36caeadc4f5d4fa9",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "ea2d4632ade2abf1c83c909a0b618dc29cf7e402c14824521c9890c3630232c7",
+      "crash.report": "2b9049e7492008c4d81133bb241b6c4eabd3760973796f1f5b016fb7a4170648"
+    },
+    "metadata_sha256": "ad9330bb395f0583373b3abbf721f82a994ed160dc37de96563a66fb96650eb2",
+    "oracle_sha256": "7632133972f2b37c22937adbd61ba06a2abba84377acdda597f2831c8b4a87d1"
+  },
+  {
+    "case_id": "44fa54548362cb84e26da7c1bbd356c86c54f36d",
+    "crash_commit": "10b84daddbec72c6b440216a69de9a9605127f7a",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "0479c5cbcfff929678534681c90939a0af3248c4f70574c5e79e4341ecebf35e",
+      "crash.report": "5f668c9ce16313ba901babb08f83cc69c9b45ee054db28973c891dbfb0e1c14c"
+    },
+    "metadata_sha256": "fcf5a9f9a35a9327a57feba3321ce84b2ebc64942fdd583746870900c0b736c0",
+    "oracle_sha256": "750775c69385e008d88737958fdd57e30b3d5e1c64a987febb66fda613eebdf6"
+  },
+  {
+    "case_id": "4649ea695ca98903ae82280a3b7aa97dbeb7fd07",
+    "crash_commit": "c3d8f220d01220a5b253e422be407d068dc65511",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "7afa6256227c9e711f54eb08176b55b26c551c8b2599baaa3d2a0fc5cbe31706",
+      "crash.report": "199f7d5a8c64b2521471d2571c55a030e44e6a1e03ea212a8c02263658ac7b8f"
+    },
+    "metadata_sha256": "313f4e9031e5d576e581842e523b445368679ad82586f41fcbe72fc7dcd0e4ad",
+    "oracle_sha256": "19017daee002b6076fe42ca950529e4d78f3c4ed111c13bcdddaf4b41d3c5d53"
+  },
+  {
+    "case_id": "46dd655664a8b38dbf7234683b294171a4e0142b",
+    "crash_commit": "22b8cc3e78f5448b4c5df00303817a9137cd663f",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "3f196ed7c52c1a838b2ee801f2a380cb8f2ad3bdb3c55897c7b53d6059d376af",
+      "crash.report": "75956ce9bacc3fefd45613e25b40472dd4702616f1e75682851445480723853c"
+    },
+    "metadata_sha256": "ff158f65455cc001ad7127ca8c15c73efdfbd5cd48e12297f403634f29743336",
+    "oracle_sha256": "56f7ed92dca64f8e99911153902649b5622430be6c3a6428cd32ff95fcb99c9a"
+  },
+  {
+    "case_id": "47ff89a13ed39d393e043ec2715452a5b23ce8b2",
+    "crash_commit": "489fa31ea873282b41046d412ec741f93946fc2d",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "385936ff59e6d01246e144237cfd9b469122ba46a2f8d74051ca2128b2d12463",
+      "crash.report": "63ce701b18e0f30ccc13db35b2976621a3048db47966cd056d6499d5cc926b97"
+    },
+    "metadata_sha256": "cba4a19de6e09bf2dd7f967b1843cf56e2ee9dfcd427d6a1951ec7c3a2ecbf94",
+    "oracle_sha256": "425c07a2e30c02b468f56dd7b7e102aa5eb3390e25077f175baba71344bc28c0"
+  },
+  {
+    "case_id": "4892aaa2ef26ab83c6b974f1db422f526f9aaec0",
+    "crash_commit": "e99332e7b4cda6e60f5b5916cf9943a79dbef902",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "745165dca5794e06bc39b7cf62ce779858ee2822d2c0d311a97a5c5c86602362",
+      "crash.report": "ad734b94339f1833dd7e388f69aee6c767e0d6d6ddc5c273fcddaa3cb8f440de"
+    },
+    "metadata_sha256": "730d51c9aead0bc8dbabe921a4bcdb148d521e6e9818e9702791c6587b0e38a9",
+    "oracle_sha256": "7741c20e3c545d77962ca050dfc228fe5f843b58ed373ef98c7ef12ee46a7f70"
+  },
+  {
+    "case_id": "4894a6d412735394296e80976329c1a6848acc14",
+    "crash_commit": "1ef6663a587ba3e57dc5065a477db1c64481eedd",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "2686cd7293a073ed4629a314adad9d9d349abc0be23f65e9d5d9620a6c193648",
+      "crash.report": "596da722a8a1d3beb00f8a57a8ce35d625227713405689ed339c2a7632bc4e3c"
+    },
+    "metadata_sha256": "290ed23cf7ac8f7d34a2627037cca798fb53c6ddc4c62a686ab0b9607e04db43",
+    "oracle_sha256": "8ba7d9be5053293b62e9e9f041ed448c2c114b77c543705500aab1c971c8d2fd"
+  },
+  {
+    "case_id": "49b6f675bead6969f913a3f7dcef4d28fdd13296",
+    "crash_commit": "a901a3568fd26ca9c4a82d8bc5ed5b3ed844d451",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "1e2bb3954d588963ce48b332cac900473e27666d5627fc5e1cdc80eae1e86ec6",
+      "crash.report": "e14c257133800a63d25d2626e6e78fde94231e1b1ea49034803c7c7032b3c929"
+    },
+    "metadata_sha256": "36290aeda065511ae3cd256575f05dfc6313586cbcdad5cda06c535aaefdfe09",
+    "oracle_sha256": "94933646698967a06dc6505c73293129fdc5deaa675764f78f36fb63ac3d3b38"
+  },
+  {
+    "case_id": "4a547542bb29dc957c096f0c95ef9154e93d68d3",
+    "crash_commit": "09688c0166e76ce2fb85e86b9d99be8b0084cdf9",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "82bb79d5452d70fd2bd565872869e05a068dc5e2f5b75ac02cb7b7b3cd6f2bee",
+      "crash.report": "4d6584d951f174c3ceb484953d8c384d2cb86bd1c92b52706603d04b4d7ed8da"
+    },
+    "metadata_sha256": "ff6a54b64b43d4d4311349f2d02273a2cb269f17b6d1e1bf15098630111ece05",
+    "oracle_sha256": "5f1913dc5636ac0e53a2844fe43864c63020c5372817ed7a9c7e62e32fc06b32"
+  },
+  {
+    "case_id": "4b5b6bdc090752dbcdd7e220a4703fed752cdfe7",
+    "crash_commit": "022ce8862dff83c859089cd14bc4dca0733e2f90",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "e1ab5aab6497e1086a0c2e13adbe1f7048c640f8e4c288ce4fa54aa15bfcba06",
+      "crash.report": "b3ecbf8c51a2d587256c7f1399635b063b856a9c6ffb437f8f68dd962e7764c0"
+    },
+    "metadata_sha256": "2c639ede6c2c486f54f69fb3aa2b49e259b35cd09f0e43787a91075b7c1c0098",
+    "oracle_sha256": "658e7ea1b0368bd2773f62dc98dde7cf810689b520d7695e852c7bc2e8dbd176"
+  },
+  {
+    "case_id": "4d35dd2768109c21f717806fb4274293758d65cf",
+    "crash_commit": "a901a3568fd26ca9c4a82d8bc5ed5b3ed844d451",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "1cac79fd351952d057961dd16383f4f4c290b0747157bf2546469c44f5b14b11",
+      "crash.report": "320f28efba7a02d93fd6963499e3f507eb6a7ecb90cef4b7facce9ed365e9d66"
+    },
+    "metadata_sha256": "85fa885754d4c53d4e9d94f11fcd2822e4003ce2594bbe7ed4605c4d185cce76",
+    "oracle_sha256": "e95caac7f12a3eec4e94bf19199eb86adf7d93a0b185e0768db4e57907839a48"
+  },
+  {
+    "case_id": "4d37ad3f55c09b663fe33db0a19fc9684e805a81",
+    "crash_commit": "c3e0e1e23c70455916ff3472072437b3605c6cfe",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "0cd0bdb4eea1503d92e376729a0e072384678629985bf38097149b7349abcbe9",
+      "crash.report": "3ce310b5355f7a5922621ef627ad36e164e15f49deda2083690b5280f4c40ceb"
+    },
+    "metadata_sha256": "849c0ac153c229c0575f9732e0a69ae8ec44af1775bc48952daac7465468f56a",
+    "oracle_sha256": "a580834736138b21b15b2baf2d323a64a922e68f50654b6a318c9393360e0ec2"
+  },
+  {
+    "case_id": "4e787d7ede986c6bdabd8a46e10dcee11b5768c7",
+    "crash_commit": "a409ed156a90093a03fe6a93721ddf4c591eac87",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "42aa5320a2d4e73de0ce102dea475881700298144b8eb44fe32e648afbd71de5",
+      "crash.report": "edb51c0b0d466e4a715d68a21b5e968f8e33ad5486726008469ee9b836e8128b"
+    },
+    "metadata_sha256": "d1c696374c89f16f37a9c9a8e125c9af3b2a1fc0dc911b5a9ea4ffdd4c1916a6",
+    "oracle_sha256": "9043d87948ae8fef0ae311bbf5591a6d7896ecc4333070eafd85ed37ae2e613e"
+  },
+  {
+    "case_id": "4ed0d6eea4561854b366170155a78652da4cef29",
+    "crash_commit": "a409ed156a90093a03fe6a93721ddf4c591eac87",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "69d63122ebaf82d6028cfb328a47e23c7ed8f5eba7aebe59c04374c8c3cfbdf5",
+      "crash.report": "c8c7fef06e00b978a3eae7473ea1c79df7a57f5180dfbd3f33001fa3475f9ee2"
+    },
+    "metadata_sha256": "f70888bd822b08ed7e7517cad4acf9f1f8e61b1d8f7c2309eb3309e0d7d346d7",
+    "oracle_sha256": "5a2ad8adadeaffc2cccdcca706c96c9c4102c26d35f10d5ab6fad12162f07518"
+  },
+  {
+    "case_id": "4f4531908efc47fa22cc64aacbb920d7afb4e222",
+    "crash_commit": "b229b6ca5abbd63ff40c1396095b1b36b18139c3",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "e1af60b48f78c813e0bcbc3aade3b129ef234275301111cfd3ef5c651c09b1ad",
+      "crash.report": "09ecc48e844de81de13f999fe4cef2b4f7c98b5e7e9719d9f891d585e1abdbeb"
+    },
+    "metadata_sha256": "31f42068ca88524b6354c8513211bf1b78a4e5adb672163c75989811129cff8c",
+    "oracle_sha256": "a768fe5e0d952c06274a2462ddd29eee2556614e39445ae9b3ea6912c4f751dd"
+  },
+  {
+    "case_id": "4f6ce6f5223c2c8e75c92ce8cb619b227a8b0277",
+    "crash_commit": "4a21185cda0fbb860580eeeb4f1a70a9cda332a4",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "0d53bd939841b8bf020f9b7200a22585ed4c6f0db136240ee7245c2ce2b72337",
+      "crash.report": "9e3260666de74df76da7bf41addee8766d86d246508bf37b6a3484477eee75b8"
+    },
+    "metadata_sha256": "b43f7f1f691aed71abdcf005dd5f2fe6fb1d8ba45a0bb0ae351ca8d9e13e9877",
+    "oracle_sha256": "2d5501fb766eeba6644a14bc7c5568643744c0fd85f0be755fa618b7aeb42ebb"
+  },
+  {
+    "case_id": "507c1be447a4c69f108a0b8cd281fcab44eaf774",
+    "crash_commit": "7f25f0412c9e2be6811e8aedbd10ef795fff85f2",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "c88c62122bd0ffafdebe5b9924a7d2b5ff63b9d590cb474db99915bd9a167448",
+      "crash.report": "eb51beac19b797e631533394b9cb6d6e94d2545a7e14a024741fbc5d108346f9"
+    },
+    "metadata_sha256": "f3c698521124ef81f066af60b3e87848e4d0724e11f5466aeb40bfef5a6568f9",
+    "oracle_sha256": "6ac9bf2434ae66ac6c394eda3b22db4d6163e32e6337e5b0a34e6f3b33637536"
+  },
+  {
+    "case_id": "5091eca677b6821339a9491de5b4151c5be85ae7",
+    "crash_commit": "6879c2d3b96039ff1668b4328a4d0dd3ea952cff",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "33dac287191490857e79998dc900ef7e2e85dde0298408e226d21e6e37398d2b",
+      "crash.report": "8de7bb04bcde0889bcdd856ace8f12f755f6f45afe68d818167792448a7d562e"
+    },
+    "metadata_sha256": "631bd012c7f37b3e4046b33ce84b2c173fe6a3466bc7df1ae367b72a86e13859",
+    "oracle_sha256": "8393ea13e449ae8388d94b0b4e9a38646e71f4045c1e2db6b1695fa83b8ccfd0"
+  },
+  {
+    "case_id": "52eac4b79cfb13db9907627c1afc185252168cdc",
+    "crash_commit": "8653b778e454a7708847aeafe689bce07aeeb94e",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "60feaa32e6e0ab14cc32a65e89abe33ffb9a550b347d8d52a8758922a683e35f",
+      "crash.report": "7fd26d103eae54f6454dbe41cae703fc8244101dc8e6c513d5a171a173e99da6"
+    },
+    "metadata_sha256": "2de5a1c7b415321ce8d09f2e86eb60a9e89e8d0e1a878c949c31bc58fe537537",
+    "oracle_sha256": "507c05a1de2cfa114a3580c7a7d340afaa62b6e5508d19c1100b9171af99ed69"
+  },
+  {
+    "case_id": "544afab64e441605326c54f7c2d4aa9bab2419ff",
+    "crash_commit": "c96618275234ad03d44eafe9f8844305bb44fda4",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "d3d9018f75cb2f1b9fe9c4db9c6bc69ec34c4271c5890711dbcc3fe37c3f3f7e",
+      "crash.report": "5435c4b072a47326e609a36b676e7b36551588165b2934a9b2996c9bb72ef86b"
+    },
+    "metadata_sha256": "2c967aa34515e82cc39d33f4d72df630738b6a07c1b85bf94b00e5657f71288d",
+    "oracle_sha256": "be734d0e503007f015b9214f71409802cbe5a32c31ba701cd7660baa8f8ff40b"
+  },
+  {
+    "case_id": "59174b68c3c9d5d3ecc323e0b0a0c5466b0e7d18",
+    "crash_commit": "f6feea56f66d34259c4222fa02e8171c4f2673d1",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "8d5bcc9b5fd8ba80d843d5cfe9e9faed3f861d2fe7f5d847f039b195f49bb3df",
+      "crash.report": "41dd6a3cba157bc4e345498d4cedb036a089030291feb7515d5433c1b24d1db8"
+    },
+    "metadata_sha256": "5835ec10eb5dc313ad38ef974c87d623e11f511eb280adba409c6cb7df95bb70",
+    "oracle_sha256": "f5f5c8f82335ed7282d415415ce5be31709558676c42247ac1621d5baa3cdac3"
+  },
+  {
+    "case_id": "59997d828822e7dc674e4715a5bd454d9dc1742f",
+    "crash_commit": "bed3c0d84e7e25c8e0964d297794f4c215b01f33",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "4c4ec4d07c407dec3ab213657e8c8128f47ad0de581768715055ea8c295459c4",
+      "crash.report": "1f49bbe2d1be3decc0c16cb86bef188fef066bedc0ba136d11217852a5c9395d"
+    },
+    "metadata_sha256": "42eb40423ace78114d6acebaf0a18cd76109a03f86395b28c98c0afb0b1ad770",
+    "oracle_sha256": "e0a388aa18622b74391e4400becb8f96408857c352eb8ea8bf95a1d1031e6194"
+  },
+  {
+    "case_id": "5b79a616feb996279758323aba4031c57f80a8bc",
+    "crash_commit": "3245cb65fd91cd514801bf91f5a3066d562f0ac4",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "68034619cfa56894d37872453406aaa6cafcb2a9ca005948f1260754b7251cdf",
+      "crash.report": "510022704d5951c431909bc076cc954cbe5de1f0117362fbe0dfc720ef4168ef"
+    },
+    "metadata_sha256": "c1fc58f92403ef3f12c4b445e811648c40378e4dd437602540f43df9fb14a095",
+    "oracle_sha256": "0152726271584b2dfc3d62a82af5ca7d0a33c58c1e9eff02fa8cae2c1e395259"
+  },
+  {
+    "case_id": "5c8b4f0ea10c23945625f4187bac8e6e471d732c",
+    "crash_commit": "6e0567b7305209c2d689ce57180a63d8dc657ad8",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "7d90e5910ee21a9e4f97dad9cde094dae53bb1e843fa2c3afa4f70fc7ee06d12",
+      "crash.report": "1a8da26785cc6606c0e279b4ad0123accb4693ce01011dca986d69b5240cb0b2"
+    },
+    "metadata_sha256": "4f4993aab95fcaa7053ca225fd898faf80ad62af07ec977ef4b284966f1fe5a8",
+    "oracle_sha256": "b9fdd8ed2f6dd7a1cefaf7430c38560a2eaaeebf88517ac994491fc6936780a3"
+  },
+  {
+    "case_id": "5d48b50ed679f22d7d4a4b578da8559d34b104ac",
+    "crash_commit": "4357f03d6611753936e4d52fc251b54a6afb1b54",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "1f4da026c2cc7f61cc699270b40e85d68c5f57518ce1e32d02c091efab1b521b",
+      "crash.report": "66c577ed78c4056328445b20fb2e7f6e667863d69e9dff63338a30726cd91e2e"
+    },
+    "metadata_sha256": "f089e76d784bceeacf773a358fd1e7c257d69ed81c707d8e4bdfafbb59ad0cae",
+    "oracle_sha256": "41408cca637b49f53dce7a5dc75e608e0bae5d53b8c2642c0f0b8765fff56001"
+  },
+  {
+    "case_id": "5d5821ad053bbbd4a11174989f2bf9d111873c52",
+    "crash_commit": "89b7fd5d7f3ceda236cc1d0026986a5f57ecaf4a",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "6a44594f335f2ebcc76a6d1122ed9fee651792a792c2481ed19c10b3ba0b1167",
+      "crash.report": "7fcb4b30812a27a926119417be77dce946fd9dce0af4f80212cd11337b02cfb8"
+    },
+    "metadata_sha256": "e0f76ab28ee63553fd4ce65b1a823377cccc05081619b983e42fca9b6be8ad3d",
+    "oracle_sha256": "01d7afef58f6197119895737769888641a3977a132a0d62f6462d9f40988d6ab"
+  },
+  {
+    "case_id": "5e2e50e2c145ca06459e9e0900c20eefd1a0877e",
+    "crash_commit": "d47136c2801540e80f41ec7e063d8d592568ad76",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "8aa16c404d162b4bc4cfe17daf1f19dfbc3441d66accffa81aebb0f3886e38a8",
+      "crash.report": "6fb5194825c48bcfa1b2dfc9d02db058b3624727fbda2cf48f555e686a73778d"
+    },
+    "metadata_sha256": "6a44a11981ce3faa1ba8142cf49411636be6890708d2c3b10d10750d5ad22512",
+    "oracle_sha256": "79e7fcafcd5c03c7f428beac70afb7d49cb02d7826c6871a529559a58e0b22bd"
+  },
+  {
+    "case_id": "5eb8a5d29d77f8a364cf3270bf9625eb4d4ffc52",
+    "crash_commit": "a6afa4199d3d038fbfdff5511f7523b0e30cb774",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "64086aa688922936515b411799b596f589f9f86e375cf1641b949f57365cb6ea",
+      "crash.report": "d017ffd432acc5ac3495b748aabfbcc05c9ca4cb186179711ec73fd4f577e698"
+    },
+    "metadata_sha256": "32acb4cca799fcc7ea31204bcea5b8506e3712435159cff4a03d6c4073998688",
+    "oracle_sha256": "b90c6b97471f9d5c04a9249643bc853eb6e6ce0bd45c42a5ccd647146c805fb6"
+  },
+  {
+    "case_id": "5f439f7e53341346d669d692a31b66bfb69233c0",
+    "crash_commit": "f49aa1de98363b6c5fba4637678d6b0ba3d18065",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "e924d544242c9d5742cc7ed243fed3c3d0f4a09a7ac03cff43cc1aef8b635030",
+      "crash.report": "57398be5fd9267473e5872b2522e5c9aa5f4af57daeffe02b656e07d69504c70"
+    },
+    "metadata_sha256": "008336e26ba9fb45a12c44d8449921e09507d159408536a3a987413575426637",
+    "oracle_sha256": "662c6f64119326fb4d21bad3817cf44d627380758d12ad451a87e7753d5ffda2"
+  },
+  {
+    "case_id": "5f4efc25ef5c6175138a39105a204749b5c83b1c",
+    "crash_commit": "3d5e28bff7ad55aea081c1af516cc1c94a5eca7d",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "06cd31f8255bab3f282bb512a627d6bfdbe164a700262ce1e4bcdfe8b21cef3d",
+      "crash.report": "d575d35fbc1902bbbf884d9b2bf0f21dc8aad136caf66dd26ab82a6a56e5ac14"
+    },
+    "metadata_sha256": "5582aa845746666eab070d55ae122145ec5550beebbeab3fc5dbb5adba192831",
+    "oracle_sha256": "c626fae3ab10dc661a9c065299d88a7030c34264df3105f81a4ea46c1e153a84"
+  },
+  {
+    "case_id": "602383e46c337fd7a0b8346ee047fe2778b76647",
+    "crash_commit": "4ef8451b332662d004df269d4cdeb7d9f31419b5",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "5ecfe66b493c72af2ffc7b078d1a27f4ce844ca84ef2a85354d9a7148ae0ff1a",
+      "crash.report": "fbf4a5b20bb13d7f55c6c2eb3632404d8ea70492ff81772405f081495958dc0c"
+    },
+    "metadata_sha256": "a243e72518808cffbe08fa017fe8df5a6ff4ab7dd5c14452c26e5abea264e334",
+    "oracle_sha256": "08be9b7fe93987feb4a66e6d9b7c13132a49f3fe7e34a891cda09a27fbc27279"
+  },
+  {
+    "case_id": "625eef83808cdc8a4d6775801b04e985eb32fcf7",
+    "crash_commit": "a27648c742104a833a01c54becc24429898d85bf",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "5126815dbf4f5d8e9130fbd5df6a1681dce21e1be0beef7d01b8b70cdfa0ad7a",
+      "crash.report": "7087869d0cf944ff88340a79f6f292150b06697c91b858497ea8d431bf448c3a"
+    },
+    "metadata_sha256": "aaee1bf548ecb3b4881a16487e0d356d0912cd85dbf9a5165d8e77443685afee",
+    "oracle_sha256": "766e106c36982198cf440d88f543397e97baa63fccd4e9eb8a1c97af0f88617c"
+  },
+  {
+    "case_id": "637351e3088fc2aed419d941674f2774f4162ea2",
+    "crash_commit": "2eb29d59ddf02e39774abfb60b2030b0b7e27c1f",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "0bda1760da01b71ecd7f39cc5d2b60a2ff37c56d17ceab00f3b289a84f768759",
+      "crash.report": "9d7ff6a5ae42b02d52c5bbcceddcdf20a88150a9e98fb4178750aafaf8b8219d"
+    },
+    "metadata_sha256": "f8c1ca31f10f27c33e245c8159f320145dc9b0ada9f066efdfe96d1a31685860",
+    "oracle_sha256": "7093bdb99cb18018806c7175d68a0d8a27b486a311257051d4681b67dc4bd11c"
+  },
+  {
+    "case_id": "6408a8ba0fa0e3940c5c2dfa40e808cbf4228689",
+    "crash_commit": "345671ea0f9258f410eb057b9ced9cefbbe5dc78",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "263410b98fface134c834620edbe5c526521806ef4cf1485e7333b0a1a38a023",
+      "crash.report": "dc94fe21abe207f9ff583741e848f08794834e77d61a09cb6fa05960de0e1032"
+    },
+    "metadata_sha256": "ff33de5d7ccf549f73c45abe1a0db54208df3c6783f157c0b96991a59a64627f",
+    "oracle_sha256": "0d6df6f537b41c11d2d94b8d7ad167f6b11507235b603fc30f63d8a1ae64ea8c"
+  },
+  {
+    "case_id": "64182208616de0ae5ebd9b1652cb213485d61fce",
+    "crash_commit": "ceaa837f96adb69c0df0397937cd74991d5d821a",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "9d49c380a9957f0dbc01699a45bdf3bfdb377b2c853ad5bd78685765fb5c4640",
+      "crash.report": "ae6372ce24408300cd1794acbae7b92d79a9cc61175da60074cf35909a253176"
+    },
+    "metadata_sha256": "4449180708c86d2ac859fcb69232a9582d829a6c07923c7438b5e34187954c2d",
+    "oracle_sha256": "a2a41240fbf1865647f23c0ec4617cad0612904562f99c3f79ac2953cd1ea33b"
+  },
+  {
+    "case_id": "641c688b5c5a0c80d5d5832c5cd9f361c1cbb0a9",
+    "crash_commit": "1c7873e3364570ec89343ff4877e0f27a7b21a61",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "59f2e872f801d1a03cd230ff4e063f1c2548990b4fc2a30ad2cb13b1c0aec65b",
+      "crash.report": "babc04779b9ef7341acae82d87e636e3a0fae1c7823c2e0b51e77e58bd588c99"
+    },
+    "metadata_sha256": "d7bb836a963b952608f4df5e7c0729f142f74bd48541ede30c1708ac886dbe05",
+    "oracle_sha256": "e9846c2dbf72d5baa722b65b01b8256d2f883a7a20792584a9efb1cca7ab1728"
+  },
+  {
+    "case_id": "64619c0d6d2ef98d85b7bb4ff271bfa9df74ce03",
+    "crash_commit": "4fe89d07dcc2804c8b562f6c7896a45643d34b2f",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "6fc59f74b0474b6cc2e61db23671996b9a6287d7a7000c0635000e78c347919b",
+      "crash.report": "12e29d15e211a5f5a54165c68c720fd12b262b11dad28e68d7e1a72a5f530952"
+    },
+    "metadata_sha256": "acea77220d4c9e58ac1e7ffaf7c096ae176f50c099b0a4db4c593d578ddecd6a",
+    "oracle_sha256": "a6f24bfb65b7b3b8bc7df21cdfd01aa74249e6422a86721089ecc667e82c1439"
+  },
+  {
+    "case_id": "64bdab02654a9c43c1009be0bd3d7e992ba2eab2",
+    "crash_commit": "4e99b32169e84b4ece5a1d74eb0b7e4ef07866b3",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "da7650b41a609e60c2c20be4e63c146bb6c28cbf07e6fe1c54b6e7c094f4c2ca",
+      "crash.report": "611532e7df7df49bf1422f38dc37f505e6a4a2fcd822576760246dfd336e1a62"
+    },
+    "metadata_sha256": "940e20dd141483069ca07669ebdcd703bcf356b8cdee82304a275b8858f49217",
+    "oracle_sha256": "ceaefe560fe1819cf4f08abd4127df3b1e6dced9df32a45a86a6025991b6ab70"
+  },
+  {
+    "case_id": "64bdf1f25f8db3d754e7b56c4d0f63a17edd8839",
+    "crash_commit": "c7d102232649226a69dddd58a4942cf13cff4f7c",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "f50dc473c2114ef611845791287609c11fa566275605fe2591e1de98fa747b73",
+      "crash.report": "d4808bba0bb1b951e809a59f33d62fb4ef42568b09c25b38da36a06f8990253e"
+    },
+    "metadata_sha256": "ff130fcdd3a3b1da74d014a1b79efc388848940fdb916143eb19c3a6c9049b30",
+    "oracle_sha256": "21e7bae3f425edb3f76e283e88d64acbdbfc5d5298f49205d5c35c84e5fafbbc"
+  },
+  {
+    "case_id": "6513f6cb5cd6b5fc9f37e3bb70d273b94be9c34c",
+    "crash_commit": "0988a0ea791999ebbf95693f2676381825b05033",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "6d6fc7dac867d04bf3f5d405b204a2d1b596dea80b92e32051846dbacf4d1fba",
+      "crash.report": "3d6804ba7dbbfdde1d6e6a043ce4f40b5808b4ee5978552b618486019ed2e98a"
+    },
+    "metadata_sha256": "fd805a35d3108077ef3d34be757a9f543f7b393e4b8f4eec930280a841062204",
+    "oracle_sha256": "42b57bf65bf79a3c419852f992cb01088d27ad2583450e5e8bd3f5e168fccb5e"
+  },
+  {
+    "case_id": "66fe8eb71f455a245547576eb8d36fec957d2424",
+    "crash_commit": "4d02da974ea85a62074efedf354e82778f910d82",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "64e1eda2f3fb5d68d7b3d62906d89e9895722bd3f729bf1db94285101afb82e4",
+      "crash.report": "6d265f6fb18f9bb980332bdc0dacc93fb6264a734836189cc53c3a1ff8054364"
+    },
+    "metadata_sha256": "d60397d0591de59b8b24daeaeda821fbf2be18ee8d01d4b4803763e509963024",
+    "oracle_sha256": "295eea175caf9018c45335ad12a87229938d9d5d01d4827b89e489b85a57740b"
+  },
+  {
+    "case_id": "67d3719a7490d99812faae7f9c2c26e9f386c1a6",
+    "crash_commit": "4312098baf37ee17a8350725e6e0d0e8590252d4",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "5f1bf2f24323aac1e7617f8130696dff4b2e9c099a4f700430b464794a746600",
+      "crash.report": "5c1427a277998506b18b94bd3cfe89d990746d1f950132d113b7b89b2f0e2891"
+    },
+    "metadata_sha256": "ee49714404845bce9071d9d3c9601f3d555ecf3b4f4c45f256ebbe09c1e54fa3",
+    "oracle_sha256": "4ddacb3185f1030258d533f22f56c1eff0affa33370094ee5d081c34cc0be19e"
+  },
+  {
+    "case_id": "67d5dc5f84651b05fc3c2cb3d163037f414a10f4",
+    "crash_commit": "6207214a70bfaec7b41f39502353fd3ca89df68c",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "34b2519b464e2e2fa1bd3c6633f30a6d738de86f213907729eb8442bfe374617",
+      "crash.report": "38cb87c40fd5840b379e3684af016447920ec9ddfaa465bf285d6408c02a3e59"
+    },
+    "metadata_sha256": "b08e92621f4695184664578e41410271483f8a4af17b5c08504605760f321be6",
+    "oracle_sha256": "8e942322ae59f1187c7ebf97af9824e463253077f8015e97d921bb2d0ade6c04"
+  },
+  {
+    "case_id": "6922c8c31f1fdd120d1cef3f58b319b6dd1d8c00",
+    "crash_commit": "3dd0130f2430decf0cb001b452824515436986d2",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "ba7513f589df14fb5d23df3974c9f4371fdfaf8c8c5aae8194d52e16ffd6d0b1",
+      "crash.report": "035b5925f75ca246e8f85b4362ffd8c755cd61e97bb156e900bae6eef3a79db0"
+    },
+    "metadata_sha256": "4224754f0808887a5aba2d67e22addc8201451b4d4938fe7789660f8021992b5",
+    "oracle_sha256": "ca740e3bd3545e09a770fb26630e24577a272b953f4d882c687af0045eebd27c"
+  },
+  {
+    "case_id": "699e4f546c33df9781a67891d42766bbbe3ca30b",
+    "crash_commit": "85a90500f9a1717c4e142ce92e6c1cb1a339ec78",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "79bef3546c230bf591170eb4973d63c9e62d8f8e605e1746acfbfcc9718ad8ce",
+      "crash.report": "4913afc83958db48b32ed93a2a7e29e9e0237404747b5cf08db18895cef33a8a"
+    },
+    "metadata_sha256": "2382e9d9b371347776887aebb733fa53c7acd669af57feadbf1198c4d20a654d",
+    "oracle_sha256": "dfc46499e62f30da9aa1a5806f9e000d590b04b0733951f2a5e6a8cc7569b711"
+  },
+  {
+    "case_id": "6bb7224cd01f8742533b486573005f65d512fdf6",
+    "crash_commit": "b2d229d4ddb17db541098b83524d901257e93845",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "195b68d1698caa202cb832289c4919cdb74791e6cdebc9333db9245869319e2d",
+      "crash.report": "73501d08b4baf3f28f4127abfc77f72214accfe9259577ae8677114fb7e35a3b"
+    },
+    "metadata_sha256": "3c815540a3f2e3e05e89f07b515280fe37d861bdc313f7769caaabc29829f6c4",
+    "oracle_sha256": "7a5489ee865a284ee65a0e43b3f14838e5bd677f4637243f87fc5cd3497fcdfe"
+  },
+  {
+    "case_id": "6c4345574ac937d9ccc195fdadb44f7cc95a19f9",
+    "crash_commit": "4c612826bec1441214816827979b62f84a097e91",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "9b5281dbfa2ae994348665007bc3eb7acc67d2904e18b2014d7c61bd84854456",
+      "crash.report": "0dcc3665b5c4d3694e54b815b0151df805ae65591507082b2101e752e98d7956"
+    },
+    "metadata_sha256": "2e3e8bf9ee8745c1090daadaf8d5754ab5f2088824a68b6545d8eec4af69344f",
+    "oracle_sha256": "290f091fcdd684afdb293f61b14fc5dec3cb01083c60996a0ca21a956e8ef9d7"
+  },
+  {
+    "case_id": "6cd217d3878763ebef28a8fd279c88e791c1c9ef",
+    "crash_commit": "2eb29d59ddf02e39774abfb60b2030b0b7e27c1f",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "3f3c6f70117d7b986ecb7cf6ff77bfb3fa6b13e7f380403ddcbe7f6a966108e4",
+      "crash.report": "d007e5842f8d0d8544ad7f1335d11459d6df3249b24d2e3280b520153b837df5"
+    },
+    "metadata_sha256": "3357963edeb7bdb8e2049040bd47febc6e7a52c53c0e25c4c4d7ff67958e1728",
+    "oracle_sha256": "16f700dfa8a11a87cf750661204dd7e98f94d84f13e69d6544c1f300db7a7059"
+  },
+  {
+    "case_id": "6d600a0ff2cc263bc4edbddf0f597e456e303978",
+    "crash_commit": "12ad143e1b803e541e48b8ba40f550250259ecdd",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "6843da72838528347f6449e50de70e45617e94063310966ef38945bec83874eb",
+      "crash.report": "5678cecd3617b71db38ee4415d891ca8dcee962b47c4671a656f64edc24abe19"
+    },
+    "metadata_sha256": "e5a0e774861bac4ffe403c2d5c392ab4b567492fec77fa6f7ad2317ce7933511",
+    "oracle_sha256": "4fc0fdff780cde2b3137f787b593a47092a24779a327436ac322c5e6c02a944a"
+  },
+  {
+    "case_id": "6e185619b66eae1ef09684c5f6e283d6cfb5ba84",
+    "crash_commit": "c3eb11fbb826879be773c137f281569efce67aa8",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "17d45afcc61ff57aefd7aef7f49dd0668470772cb78176939508624efc7ee5be",
+      "crash.report": "2e417bab31b62cf7ff5cc41fe77de99153b487d14dea662d008300f19eddfcd7"
+    },
+    "metadata_sha256": "e1aed178c9384a91c885fbfe75730a0bbc89a02845a9d52074d88fd6c6fac0f4",
+    "oracle_sha256": "e7928dc1a1853aaee7ffd42b589f6692b1166cb5fbbc5110d5d217b50d8fd71e"
+  },
+  {
+    "case_id": "6e5e224656a49e9167742ed797391bad751c812a",
+    "crash_commit": "83beed7b2b26f232d782127792dd0cd4362fdc41",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "abd520bc92d143d75c090ad80400024bf27ed171d4c3e421e3d6660ea32db146",
+      "crash.report": "78c7d9fe16afb16eadf9995b85f237926ab45c0f0bc357775e5ca6dd8fd7bc9c"
+    },
+    "metadata_sha256": "681af854244f3aa4d878aab517eeb041bb37c73dd4cf8782d5213f16b6c7c14d",
+    "oracle_sha256": "492e72787f6695225ed456620155099c922cf97d6bb4cdaec04053e01fdede0f"
+  },
+  {
+    "case_id": "6e96f5bd56bfecdaa0bfeaf2695a25cc80bfbd9a",
+    "crash_commit": "d5d359b0ac3ffc319ca93c46a4cfd87093759ad6",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "c2c125e526826c4445c14f9a67aa9100c7f152d19ce919fd9c95e30fc1e6189c",
+      "crash.report": "7c6d41f8330d29e8a758daddca3993ee448d3832c4e68085696e81ff924cdc23"
+    },
+    "metadata_sha256": "74fe788a20755cb7d32692d596f2fef2dd29ab88060f4bf32ad35feb50891d02",
+    "oracle_sha256": "70fecf382d1c13755e557f3f563853742c2c04851309db6a19b60ecd338d5978"
+  },
+  {
+    "case_id": "6fe3c93209dfd48301d1cad0ab1efd53c87462e1",
+    "crash_commit": "995b406c7e972fab181a4bb57f3b95e59b8e5bf3",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "6e51f424295bf52b8ac3061a039f30e65b2202dc69675e156c6ab6eca5ce52d5",
+      "crash.report": "8068ceb507bc3612b6226dae38cca8d0d2ac21d816b50fd1290e54ef8a1ba11d"
+    },
+    "metadata_sha256": "f38a0f3124b4ad2902fd713fb798f5f973bebbc2cca4d43c6a824a1d9ba93557",
+    "oracle_sha256": "8f1572240e62393913dbb45197c84700929042ccefed2bddb48ac26771de1747"
+  },
+  {
+    "case_id": "71f39cec3c870f687b26c5595d7a8608849f37ba",
+    "crash_commit": "614cb5894306cfa2c7d9b6168182876ff5948735",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "9fe704d498bcbab3c87226277520d9dc77f79091034c3136806d2797691b3a98",
+      "crash.report": "96e0aad8942026dc396dfbfb8a07254e73c04a3a8af7876d9e28ea99a9c08eea"
+    },
+    "metadata_sha256": "a2520a63e79a75316064fe0cc736015e6a23644bce9f2e7744565b043980e881",
+    "oracle_sha256": "3a0a481abdca490c9a1671f5adc66c50ae8e087a54133fc4891e4e504aaed2d5"
+  },
+  {
+    "case_id": "724cf869d3bb512081588651530d8071a4b61ceb",
+    "crash_commit": "69b41ac87e4a664de78a395ff97166f0b2943210",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "d5d0966edf3b6ab7e34eb34b3a98ffdeec59f03596d197915731bf73c52c4c4c",
+      "crash.report": "9e627f7549e38317b2f358bd16845533670998947015fbf3277cc98a90e1804d"
+    },
+    "metadata_sha256": "9cf2daa38ce0047208eaec02dc4bcd0ac960f3452fe9d85c353f3318cdac300a",
+    "oracle_sha256": "0f0c1596b3cfcc70ee71a584a9b6c549301d7b48c255706acc90faa0e717d159"
+  },
+  {
+    "case_id": "72c3096dbc86cdffde7afa178a39dc1a29dec67a",
+    "crash_commit": "f8dba31b0a826e691949cd4fdfa5c30defaac8c5",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "7b9cd082d763bdf9f529fe9ecefaeca03a73d9e5a96f7a6fc97c8ff82ce475b9",
+      "crash.report": "cad2b40c0a15bdc4f35f3fc911bf57fd0bc4b6f834c54058870e49158dcec8ad"
+    },
+    "metadata_sha256": "64bc7e7485464921ef1d962a926b0cfee5e4ba10d77c26eca21ed0d6c1951222",
+    "oracle_sha256": "26ba040403facefc9c13285256ac34ee7f2639b211e2955c0c2e76aa5d99614c"
+  },
+  {
+    "case_id": "731e35eeed762019e385baa96953d9ec8eb63c10",
+    "crash_commit": "da8e7da11e4ba758caf4c149cc8d8cd555aefe5f",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "8d5be6d82761bde7125e556885d2b35eee0a318eb1e15de12ca2d061481caf1e",
+      "crash.report": "87388e47df73664a60377ba45790b166dc68121ba313ca45b7338df1ed1997ae"
+    },
+    "metadata_sha256": "ea2867023e189a1117190aad26938d22f37b16e0996178123a4f169c1716b6ad",
+    "oracle_sha256": "e39a65bcf306ecf85e4718d5e19bf810318f0067ec8bc14238ddb7927758cc81"
+  },
+  {
+    "case_id": "738a1a0b5b9b8ece2bbf714f2e244358be2523c3",
+    "crash_commit": "3f01e9fed8454dcd89727016c3e5b2fbb8f8e50c",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "030e0078209779ec83ee988574ff997cb6be6c592f018d778f9957e8f97eebd4",
+      "crash.report": "2bf5fb304b12a8da66d441bcc98abd152108415fe0e92694d69ce9823d38baf8"
+    },
+    "metadata_sha256": "664b0ab02f4a1f5aca8e4f6586f2f32cc0249d1bbdf21b69f2826be738a51e58",
+    "oracle_sha256": "3793f9742c51a26e2dd0df925e7861a8e1966cef5fc639f4ca48095fe96bb59c"
+  },
+  {
+    "case_id": "74c4de068e77c137156235cc06a904c9baea491f",
+    "crash_commit": "fc4354c6e5c21257cf4a50b32f7c11c7d65c55b3",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "aaa8e8398baaadb929fe282407267dd100fd46227d43da2d3ce8b0339d52922f",
+      "crash.report": "57d1c60fca07d39f024ec91e72176cbb8499d51e2339a256f1471974772576c5"
+    },
+    "metadata_sha256": "0bfdd5dea5b27819e096a2b6aae4cecd732b9a7a528d20972b1aa62a570a8a8c",
+    "oracle_sha256": "ec963f0b6eac8db6a254d2d80429b9d2330b2bc3e9302250779fb9368debeca0"
+  },
+  {
+    "case_id": "75a2a727e4636c7a34dbd49197b15c3de92a8f7f",
+    "crash_commit": "247f34f7b80357943234f93f247a1ae6b6c3a740",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "133a54b7168c0f369c23e660d27b93fc3232d73ce84a7e1577fef5104651c1b8",
+      "crash.report": "3df8b802d6195b178e0f77b5aaacdd3914266068165876c1f6a996212fd53af1"
+    },
+    "metadata_sha256": "93127136e774fb0f9a922452ee185a8622ab066d0a94fb558e1b0e12c7b9c52f",
+    "oracle_sha256": "eed829bcab9d742543674918ff0d408172b1f746777a46f12fccc96defd9a67f"
+  },
+  {
+    "case_id": "75b0feac9a3f9e361fd60605e261f8a4ffef1c40",
+    "crash_commit": "941e3e7912696b9fbe3586083a7c2e102cee7a87",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "321009a0e60b124dcdb61f85124aeae5d70954b8555ef94ca8d5bcf79de720e3",
+      "crash.report": "fecf96cfaaf106ee3fd62b57dd4262ac7ee02fc3005819bc8ccea3e3f441b5ab"
+    },
+    "metadata_sha256": "2cb579295fbee2f2eba976689c00635aff31ae3758afc41ed369febca84e3108",
+    "oracle_sha256": "52b76380b3c21b5f6f7ec89d0c341afd1fb6d0e712e0f099d63c2d3d1c9aed7d"
+  },
+  {
+    "case_id": "75fe6df4627d7e49fca2e0a73dfc12f5fac4588f",
+    "crash_commit": "83beed7b2b26f232d782127792dd0cd4362fdc41",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "97351e868a608a028ebbbd9c2a70f46fe18ccfc42c9f2175bfcad49a0c7a19ac",
+      "crash.report": "e8c6acc2cfe4b704c6490d3e24504dcd3ac2a85bfd687d178d868a5c8c333b86"
+    },
+    "metadata_sha256": "ea0110c3c00fd74f319bdbf87ad8ab78f745e940f6c20702290e33cb355fd558",
+    "oracle_sha256": "af6656c76e96c6e047c3f178ca6a87cb37d69e12588c8c2cecaeed6947057ea0"
+  },
+  {
+    "case_id": "766aad2609c9a3742436a3e25518eba8f5c6ddc8",
+    "crash_commit": "2293be58d6a18cab800e25e42081bacb75c05752",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "908746d5863de1f5b2103a6a273447cd4a2ce9cb5e74996baf2fe21c38ecde52",
+      "crash.report": "bbdcbc58a38a1da64127a49badd6fcc64cfd733367adf0dfba319478aab922f1"
+    },
+    "metadata_sha256": "0bd219ec7310dcca592d19e7c8c32798f849d76c8a11fb9e0bc2892edabfa70a",
+    "oracle_sha256": "0599d5987e6e8758355d5dd1c1b48c2f3fb04f391985c66880875c655bac3e4e"
+  },
+  {
+    "case_id": "76c0afb6e24e6dc4093c36801d0b3a61b486ec4d",
+    "crash_commit": "9a48d604672220545d209e9996c2a1edbb5637f6",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "4e8bb71c221df7ba580815bc4933177c9d2621462145ec5caaee64a13593ebec",
+      "crash.report": "bfc7c5e9b0b12915a05534c2e855e3991b7494e09ee6774dba503f909b99660f"
+    },
+    "metadata_sha256": "464697b2f557e22959ee6567428cbdb6a00adea1aa3138098cb4bc292da9fb07",
+    "oracle_sha256": "797dc4b633e08dc802a1cd6b2720cf88e66c1a48d37aae7d8b73d04fa200512f"
+  },
+  {
+    "case_id": "789df5b54ebd19aec0b5c3900c933d1910db8ec5",
+    "crash_commit": "644e9524388a5dbc6d4f58c492ee9ef7bd4ddf4d",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "bcec6dac40e024ff132e3e6d0c20516c6a4ad782f2d89167b9bad8104986dab9",
+      "crash.report": "dfba65228e8c19773e3ad159c21542f67e3641a174b6edc00534ac958dc3ebb3"
+    },
+    "metadata_sha256": "162a3a62822c3340bc2cc3fb70275f2d50301f2e88c35a126bc884888959c09d",
+    "oracle_sha256": "6b3f2d4ba947648d9a1ff7d6678bd194d3d1fc763e0830f7d23314d93c29e9d9"
+  },
+  {
+    "case_id": "7a56fd91f3db3a79c974b34e1aac3879898d6f29",
+    "crash_commit": "0aea6d5c5be33ce94c16f9ab2f64de1f481f424b",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "f51e77f3642ea58b7d37fe0d3a4e1b961d87bc13d1556c725efeeb51fd2a39c0",
+      "crash.report": "1499b060bc50fc9d99e6a5ca24a79402bef995de31c755e90c4c2ae032701e94"
+    },
+    "metadata_sha256": "c0f88f27c33f49ddbf469b972d1a5d891a2a302b4cd39603b8e3acb33f2e956c",
+    "oracle_sha256": "a9545c2ffcb4b77c4ea7cc0aff011707741ba5e96fc09ef61d79946cb763a325"
+  },
+  {
+    "case_id": "7b2aea1ce02f87c175f94492d21d04a34bc99b5e",
+    "crash_commit": "e6251ab4551f51fa4cee03523e08051898c3ce82",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "58ef38a4655809e2c46c2bf0db28b41eec853e27adb29dc66122bf7bb4342a60",
+      "crash.report": "27cdbee47e1ef7fe9acba82f0c511aebb65ab8f2b57d42370b999ce35e967273"
+    },
+    "metadata_sha256": "913da14b2e7577033685bdfc86851b13ca035f1a6d610298fb4cc08361fdb34f",
+    "oracle_sha256": "981d754ea012d3af1fab07c289ff471a47ada0c2a685953a6ce9c8fadadf50dd"
+  },
+  {
+    "case_id": "7ba391f8e821454d748011f0dbd3ed0f862dfb78",
+    "crash_commit": "77856d911a8c8724ee8e2b09d55979fc1de8f1c0",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "069b9155fe6d2d2f56b49c36d442ac5a3a4d95b8b24aeeb99c861dd0a58a696c",
+      "crash.report": "b011245ee3e4c4499270f2c5cc86026f19fb0d2d74ed8a83d7d55ac16169d75a"
+    },
+    "metadata_sha256": "ed7487250290e555ba8032e7d06a2aae7953e8b8b4ba76f01a535ae7d3b6dade",
+    "oracle_sha256": "74b5685323f738bdc89794b71a926d01c1d0bd375056c2098380542ca61d321d"
+  },
+  {
+    "case_id": "7be7d262d5aae39f2dd7683de0ba6646857007bc",
+    "crash_commit": "9f29bd8b2e7132b409178d1367dae1813017bd0e",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "07bf0f8fdf89523287345e3e27d48fe55c0471848944aa121f7d30aac600d088",
+      "crash.report": "58f27c2f2e1f5d86dfc608bca94b1531867c1445f5f92c1172d5ead1e7f24b80"
+    },
+    "metadata_sha256": "6011f0baf958a84e67bbd04ac99fcfe10b5b0088e3a19ae52ddc67306528b54c",
+    "oracle_sha256": "b67d4ca169e0ed8b9363cd383a27fdad124f949f7862a006c38fb02468572f08"
+  },
+  {
+    "case_id": "7c512c7b421b211e4408a4bc7ac759e3a3eb0d44",
+    "crash_commit": "13391c60da3308ed9980de0168f74cce6c62ac1d",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "8d5f1da75d878e93b4316b3d1612bee8e5d716623132547c5d939573f1fec618",
+      "crash.report": "9dd590bbdc4faed276b921415c160256389bbe0cdc8c118ee95134bbba221460"
+    },
+    "metadata_sha256": "d0d65c3735a92a9da5f2e0908d329da9d03ed1e97ecab26ed85c05e806f25ab0",
+    "oracle_sha256": "7a87f3eb2fc7fb863c9255791b34cd87c221e65303144726be2c4c1aeccd4875"
+  },
+  {
+    "case_id": "7d0e7e183df07b0c306cca5dfd022a64c302dd4f",
+    "crash_commit": "e68061375f792af245fefbc13e3e078fa92d3539",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "743a932bb02e2c8b6eccb3a31a400bb175cca8803e1a2aa27babd50ab3f07632",
+      "crash.report": "81d56c0a880261ee46956407154f67f09c9f7f5d28d6cab8b8da5e35ad1aa3aa"
+    },
+    "metadata_sha256": "4c20ccd8b690994ea310d680199e2c1b0ba1c5759da43aa377c09b58cae51e9a",
+    "oracle_sha256": "b8c81459c79c0939ca4e54feea49da940a8380a839973feae47792fa767221b2"
+  },
+  {
+    "case_id": "7d3c28ba3d4bf4b26e89ed1f1ca146e0223a2d36",
+    "crash_commit": "56e337f2cf1326323844927a04e9dbce9a244835",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "1cdaac2b0bbfe085ed28f81518b6f08f06997dfb202b120d5470afbc6bb1dd7d",
+      "crash.report": "34be8f2d29426d9209d4995f9bcfb1cf3ce6bc4d2992378748ab5668373bd6ca"
+    },
+    "metadata_sha256": "6f67232b999a969195e7bf618e1d56c738f90439898cdbd254dc31efe5333913",
+    "oracle_sha256": "754ea814993a7d2eab593c2fa1e551841e8890d332b55f5af00ec11be9b5ed91"
+  },
+  {
+    "case_id": "7f34dec8b4c3be61baad2f552b05d2011d64ae87",
+    "crash_commit": "1e2a199f6ccdc15cf111d68d212e2fd4ce65682e",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "ec07945a5085e1290851c8a0e03048b41acf71372b86ba938f4c3e4398e49abd",
+      "crash.report": "8e5f91269fca49a2ced5397aa6f0cfc3371aa2b0287aa439eef3db5458b0d283"
+    },
+    "metadata_sha256": "d4be54c0df202d0b69530ba7aa2681e26d381558085e9f01707dd171b3f42617",
+    "oracle_sha256": "f8aa6e4bab5c52d3df33d9a6522b2f7e45b8a4185bf428ba6c047d65dbd2d03f"
+  },
+  {
+    "case_id": "802aba2422de4218ad0c01b46c9525cc9d4e4aa3",
+    "crash_commit": "b229b6ca5abbd63ff40c1396095b1b36b18139c3",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "bd4526de1c6ae95f43b711553a4eca5dee9386cc570c5f08eabd6ffbee8caf6a",
+      "crash.report": "5b7a919a7745c151413879fd03888a94bfb5201a6eb249972e9e6cbf36535663"
+    },
+    "metadata_sha256": "0575290f53797893cb0c50e7a151fbe9c5c463c38626b03095da59aca7b1d84c",
+    "oracle_sha256": "fe57a5f029efd5f100ee58c4f171d7c96f83a2f7a108d4f2c826e2225a3f348d"
+  },
+  {
+    "case_id": "80b047eb9aff0254f4adc620c6891c0ca3276309",
+    "crash_commit": "4a21185cda0fbb860580eeeb4f1a70a9cda332a4",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "26fc1d3fe12099f7db6a70e4ac8edcc9b417f907d0b45a0d20b7319c2c183b65",
+      "crash.report": "f6faa2c55f46633763f53137c4f8f8c2096a1d0ef59131b867b1330d1ebfd16b"
+    },
+    "metadata_sha256": "5f1059de342eb31524a39be45f5a1fb4e8caeefa2fc5524cf4c3e620c3f89075",
+    "oracle_sha256": "ff11b58109b760da5e5e01d49096265f5094ae6df2289607a4c1e5fee8a27cba"
+  },
+  {
+    "case_id": "80cd1e9033a1460be92ea438e6c5b8e0ef52101a",
+    "crash_commit": "4437dd6e8f71e8b4b5546924a6e48e7edaf4a8dc",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "7b0a2cfd97361ddd5572574c35b8a5cfa3e11cef6fdeabfd2ff1dc99447549e4",
+      "crash.report": "bbc4d77edce399ad13d0ae2f6d63a0df4959e5ca4773f73c539bbe0f55431648"
+    },
+    "metadata_sha256": "7f97a74389dcd088320e272fa2cbab8cf25544e49d4e3e243d2fe72528609034",
+    "oracle_sha256": "357e311441973306a1672428971630e4acb9f59e658835671429e147d2d63757"
+  },
+  {
+    "case_id": "8137f770127ad3ae80cc615fbb3b3bdf71c5e17e",
+    "crash_commit": "9d004b2f4fea97cde123e7f1939b80e77bf2e695",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "174cdae46c7a28099ee11625ff70b73ee77a7bc39bb9e49325e31df84b78466c",
+      "crash.report": "0e3abb266af4ab4ec89d9d2d2f22c3f9e83f902e0ad9c816549d9d29894aa9a9"
+    },
+    "metadata_sha256": "1ec10fb5f05309a2b3ce63ae0fabd1e26ae1343a4272b4263692d2beff446d12",
+    "oracle_sha256": "346f810044f17f14f8dceb97b412e11ec576beb3c89b08c36f9d7a3c3fbf1028"
+  },
+  {
+    "case_id": "82136e2452d5e1ea212f5bf76fcd8db36512f981",
+    "crash_commit": "42cf58c272ee1dae902e8cc1166c246589abd1d8",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "51c32537087911f89a09f820952665d27ecdc286ede5dd1a1f47133acf2992b3",
+      "crash.report": "96a5f69ed15b8b0b8ac3f4ef1dd482e9ff5f322f69e8d6b88dc2f405c5f73caa"
+    },
+    "metadata_sha256": "a1876d626f55aeae602112ac2d9166e5a7402d4e8354b70bdba229ecd53a8ce5",
+    "oracle_sha256": "6171acacca1f5dda30d529efe6c4a2afda9fea7c572e8885d727ad388e8ed120"
+  },
+  {
+    "case_id": "848057f402cb7a9107901060c07f48cd2e00e0e9",
+    "crash_commit": "8ca09d5fa3549d142c2080a72a4c70ce389163cd",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "fbd9e76552231c3c21c98cbd4210e8b77f46590e54633c6d666e67c4595a0752",
+      "crash.report": "1cc339b0116acd5a91cfcc7715824d26bdae5cca576c19fd6e9eca6c692c72db"
+    },
+    "metadata_sha256": "dfa0715d857635756770cba78b523d9867e53111fc64a74b17f9ae5f54766bac",
+    "oracle_sha256": "e53713316f69506e7963d53db78f31f48edba65f3bd1994bd6e04775868dccb5"
+  },
+  {
+    "case_id": "84f71cc91e3c76e86a37858f87f0807ee8294deb",
+    "crash_commit": "c50bbf615f2f0028ad1771506ef8807130ccc2ce",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "66e92362f5a172b4545ddba4a62807107cee980e7ee3a3d078faea42fa4eaaa8",
+      "crash.report": "3baffa2492d6fbd10010be82ee8845e7933da3a68a0823af59375bd5146c13bc"
+    },
+    "metadata_sha256": "231570feadace25f408aafe4ad6cf4e67bbdba5fed80f24aea57f9d4e854b6dd",
+    "oracle_sha256": "b52a419ca8249fca46c9324af03fe644fa4c9c35a173e93219713a9d948c3cde"
+  },
+  {
+    "case_id": "85eccd45a5b1d5a43a6808e6139a4c814052ccb2",
+    "crash_commit": "3cea11cd5e3b00d91caf0b4730194039b45c5891",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "150b6636d74cafca44ba2f0546612821c6217d26e041b3a4516c408f75ab58cd",
+      "crash.report": "ff04e7b1028d88bd40f4330333fb4d240de219d24d99ab2a247286815cd494e5"
+    },
+    "metadata_sha256": "13b11b886fe9bbcabd4628021fc6b4afc3dfdf99db37b109c5486adb14a1cb50",
+    "oracle_sha256": "e35dbdce6972e31cf19746c73c673ba65ecbc2022ec2b49967276dd8f9ac35ff"
+  },
+  {
+    "case_id": "874c5bfa1234dcef000574388df68a8d08274ecd",
+    "crash_commit": "830b3c68c1fb1e9176028d02ef86f3cf76aa2476",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "61f8103573cb67bcd7f2231084ccb956499d49d598e909ff3262667492e1ea0a",
+      "crash.report": "592bcb021d2e959c2babdff147d25f54c3cdbc69fce3eb156e075bdcb0d89475"
+    },
+    "metadata_sha256": "ad8dc4a2e66bee4b84fcf909db612ae97d70165d32c286226b4b9ae6ac8a244f",
+    "oracle_sha256": "69456ece25defd2b3a1f7f90bccd5a07c4756af2dff50c04f0fb48cff584cc56"
+  },
+  {
+    "case_id": "89740d8d8416726adeba5953543037142b3b20be",
+    "crash_commit": "5f21585384a4a69b8bfdd2cae7e3648ae805f57d",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "df85dda784fe5912054fc4b216edf82cb2210a0c4c557d3d88697376eeaa05e5",
+      "crash.report": "3debc0e91b54c32c53d7eec6760c6f139424019b76756f10bdde514afe496da3"
+    },
+    "metadata_sha256": "b41cc5e8308fb6b2feb18058b22ad93c2bd800a301a1f94646ed3eb98e061aa3",
+    "oracle_sha256": "8ab3e9c360ea1d3aa14271593005ab14e37eab8c959e16173da99e0f30dbaee1"
+  },
+  {
+    "case_id": "8b72c13e9214edd7b500ce751886d847742a18ef",
+    "crash_commit": "4ef8451b332662d004df269d4cdeb7d9f31419b5",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "e5c2b3110d0507a5d5e134b40185e59668787617585ef2266f5deb4b2a355bef",
+      "crash.report": "0ea1e01dd949a07dd9d8208667d4a4f8eb7544f1af675efde1ec92f855f9a9d9"
+    },
+    "metadata_sha256": "778738ca8ca8a9426ff720fc55d087bb68e10ee55b326f0faff655b9d89509a8",
+    "oracle_sha256": "6a85f91b1eaf6bf589a864b1bbd3b0f990c461d8dd8daf948ff53e1f6a6504a5"
+  },
+  {
+    "case_id": "8d31c0d56f794feb72c2d359795c74908dab34c0",
+    "crash_commit": "d2eee25858f246051b49c42c411629c78513e2a8",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "ca6eeb185185e6c01ca5379eeef7e60f3471deef06db20975cc7cdd8cf335523",
+      "crash.report": "991fbba4caa7bca2784937155faa683b2ff3e87ac864dcf097bc92b7f7179131"
+    },
+    "metadata_sha256": "f30d8068b16dcbc295e64b3aff2a8fdc265e2449b4eecdf85d48c02ec409db89",
+    "oracle_sha256": "3949bf02af2b4a277ee9c035adc15448e38a8aed028d874a30367b5d54f0e997"
+  },
+  {
+    "case_id": "8db097bf9d28642881b6dee785166885150fbd86",
+    "crash_commit": "a962b54e162c2977ff37905726cab29728380835",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "21869b9ca8f6cba9947b79ec133397cd15be357b0b31d484ba26b3f302d10519",
+      "crash.report": "e66dd040d12dba4b501527d018cc75822c5517a8cdf01b5ebd5c789391907cbb"
+    },
+    "metadata_sha256": "e746259deb84a13a13a7d905363319ce3705390db6d40ef443873425a8a0c5c2",
+    "oracle_sha256": "303d073b2e82263f565b53e303cdf743b51ebcd6fa5e9109bd24a4a0bcf341cb"
+  },
+  {
+    "case_id": "8dba39eccdf108d625bf6acb2bea1aa0c7e1fd61",
+    "crash_commit": "e69ec487b2c7c82ef99b4b15122f58a2a99289a3",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "c73cbc8afd3826028a91128e0ac99acff6ea64d83693b36e1fa8e35415acf600",
+      "crash.report": "7d86fc96b7202a1014676c2e4f235f555d87153e906487834b8fb175a80de212"
+    },
+    "metadata_sha256": "8f9eb67d36363ba54addf7b3ebdd1098cbac2d484ccad33ecfef61e39a265948",
+    "oracle_sha256": "469aa388faf252a0df27b97cccc2ae61e2db238e45393b2e1d1b16433dcd8421"
+  },
+  {
+    "case_id": "8dc7a6aed7b8ead4c982ecdf2cd1ea5a4c3b57bb",
+    "crash_commit": "eb7081409f94a9a8608593d0fb63a1aa3d6f95d8",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "bdb3370e546916450285e2def9dfd6ebfff9bb34583ce1009e80a0cfef4c114e",
+      "crash.report": "55e2596419d8b06d6b24172ae9d32f220b93e4f31a17e3c8e75171fa771a591b"
+    },
+    "metadata_sha256": "bcb0977503656350285d07d7e8565ee9da500820e66c7db80475e223ac4fe0cf",
+    "oracle_sha256": "22cc0818989d1b754e26f8d1692bf03b0e0f0b8f13bbba67518139c5baa81102"
+  },
+  {
+    "case_id": "8e9ea22655c782ac9af556ba3d4d822530a59390",
+    "crash_commit": "58390c8ce1bddb6c623f62e7ed36383e7fa5c02f",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "fcbcae6a5f453f598ae8926e5cc58f886e282f31452e64231f482bf5404c452e",
+      "crash.report": "05a43f4948e9f2fa240f7009ff5bf5e9cdf671362c0fe2f3c1f5612c2a12a869"
+    },
+    "metadata_sha256": "d81e9133b40852a7de741776fcbe62d224b5a39bdabb8b07e7b18e6a70542dca",
+    "oracle_sha256": "1286b0cabe6edfb81bfb2d649022c6623da1404b278352904899585f4d4734ca"
+  },
+  {
+    "case_id": "91e171a9aa357b24b62b3ab188bc04996448c99b",
+    "crash_commit": "b13baccc3850ca8b8cccbf8ed9912dbaa0fdf7f3",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "b371b54078cbc189ce23832cb78c56fa18095a6d4b5d3bc96e70b060d3577e76",
+      "crash.report": "c4afebaaa3adf2d8d5d31465c02f9ed0cee6836d22973ae81318c6947faee7ca"
+    },
+    "metadata_sha256": "61bd05c14126c0542062429c87f87d1ef4d0d23cc2b864c90e7e6feae7176209",
+    "oracle_sha256": "dabe0e3e411440a681652096e45c3ab254a002820c32b0aeb987113639351310"
+  },
+  {
+    "case_id": "92a742e993c8b9e769f8502a0497c88c0afa78af",
+    "crash_commit": "52deda9551a01879b3562e7b41748e85c591f14c",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "8ff854b52377d67dbf8feb0250eed62492c3cdbd0b184ca7f360995a8f0845c8",
+      "crash.report": "aeee723623f300086edec33de48c09f59af78601d308178391aae73f1293a49c"
+    },
+    "metadata_sha256": "4761c35611c60bde906de66c63e4683988ad246313b53d41d87ea409927325e0",
+    "oracle_sha256": "ac8d4f1ab390867d379ab1e2901ae59e75d0930917c39fd53c80c82be364eff8"
+  },
+  {
+    "case_id": "943853d124b5c70143eb385e993d35cb42a883c7",
+    "crash_commit": "9c1bec9c0b08abeac72ed6214b723adc224013bf",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "76c25b529210eec4dd6109520e79666d4d6c2ff3527bbe8da4e8079240a300c0",
+      "crash.report": "fb8a5a128d72e42ba877303f1f67cea59e27afcc681abb47fbcc7b9c8e25259d"
+    },
+    "metadata_sha256": "ee7b63b603f82deec0bb4b1dd6b31136219188413c7f0b3524504d36e6a05965",
+    "oracle_sha256": "8a8ecfc07557634011ccf45aa1decb792bf26d87aecabb8c869a8265c53cfe81"
+  },
+  {
+    "case_id": "949ecf93b67ab1df8f890571d24ef9db50872c96",
+    "crash_commit": "18445bf405cb331117bc98427b1ba6f12418ad17",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "66c1dfd8208c4f859b6ea96aeb8f33f36201dfc2c6859495fe78f328de81b4d6",
+      "crash.report": "beee666d9645ee09ea1d72ef488caeb946e944b8c8c634dd13ffa7f2fd13fd30"
+    },
+    "metadata_sha256": "b4558cb1d7ded115261dec27714c8e65a98ad6d73fe1e33044a48bf370a32a8d",
+    "oracle_sha256": "21621a06ead49020056da8f9c970fa972daa2fd15e0085526738bb149a68be44"
+  },
+  {
+    "case_id": "95277dbea9484baea60662d0243a93011a21ceb5",
+    "crash_commit": "3ac88fa4605ec98e545fb3ad0154f575fda2de5f",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "4a8487304fb80c1245e889ef6f19b482bf2190cc03fcc276c7380f8260f7ee43",
+      "crash.report": "6d785343476bdade78ed02b0eb40cd39d16b20859f6e466787e0d9f5945f7b68"
+    },
+    "metadata_sha256": "04247427869e966859bdc7a1abd308adc189bce4f3dd84d83de26cb9344a5e75",
+    "oracle_sha256": "2ff1faf67f43bab534cd854275d0ab41d05109861d4c1902564ed2e6de536b10"
+  },
+  {
+    "case_id": "96e0ffd75bd9a59edf367decb7583c8994e48cd6",
+    "crash_commit": "49c13ed0316d55d73f1c81c66a7e2abd743f9ae6",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "9066a1bc81389e7f8e0f6f83cb13099f689c316a6ead0707a412e3ca66b75f45",
+      "crash.report": "79e40340a673d08a7da3761effdc6fd4b53c52b2289c43bdc06450e9d6d1a054"
+    },
+    "metadata_sha256": "9db2db206bbf2363e5091f232bee81cfad22cc4dfd5006289e30affb8f8aebc3",
+    "oracle_sha256": "4ec83d937c15cefdd3c5af9526ac55d2a18a038777b60bddb64de75679499b60"
+  },
+  {
+    "case_id": "990d1ea15a57bc6fa79779c7c6d36be2a423bc06",
+    "crash_commit": "46cf053efec6a3a5f343fead837777efe8252a46",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "567f55e8ab543753cb7f534f547abc82c7e2a0c94b68a665f95eba8ec2e60cf0",
+      "crash.report": "fc5757821e4f07c7f0aa8b9b306fb543c51d67b1ffc15d92c6921c3aa15b3c78"
+    },
+    "metadata_sha256": "b31176111a14fee2174c57d47a0a38815c5541b6737ce656346730490a3c9998",
+    "oracle_sha256": "3a8fd9f23f3ad24f1eb632fa2202f58c179b41ffeec46598be88d7f0f84799b5"
+  },
+  {
+    "case_id": "993d8b5e64393ed9e6a70f9ae4de0119c605a822",
+    "crash_commit": "f71077a4d84bbe8c7b91b7db7c4ef815755ac5e3",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "d70a88598f7ec0cb392715bef041e01633efa47923d4aac5ebc27d4f4e77d366",
+      "crash.report": "d1f5b96ee8c89d408cd8c43f61af15f852aa912c7c2225d2420712fc35e430cd"
+    },
+    "metadata_sha256": "3c152a15ece0149e3602886296305ef7ba6adedd283f73529a0dca54d62234fd",
+    "oracle_sha256": "302ea70500195ccbf1bf98f9326bcbfee155a74d7e488410c1362ac6b3551837"
+  },
+  {
+    "case_id": "9a58b47cdbbb40f7679a00991cac436716c70192",
+    "crash_commit": "3ecc37918c80ffdbfa8f08d3e75a0a9fca1c1979",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "009039593843acc8e745aeb5095f5eb5e68914a10a3beeb3b738d5711af180e3",
+      "crash.report": "861d4c7da32b448ff738e992fdc7fd611102584802961732dddfd774148e28e5"
+    },
+    "metadata_sha256": "79165292d56efa1fe65b72290e5c0a023e4f71cc85ef9069d9ee1ae27772d280",
+    "oracle_sha256": "6ccc3fa91acf338434b74c0caf0c6787a21bdfd1d91c5352e12993e37a84b9d1"
+  },
+  {
+    "case_id": "9b857c714d3e890900acbe48172866a93ab8589a",
+    "crash_commit": "15bc20c6af4ceee97a1f90b43c0e386643c071b4",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "7633d1b1ebc26c33418285fead1230d5d34d43dc601deb5bc051fe33cc25f474",
+      "crash.report": "4abe0c9df87c9415993dcd0befe722486cf731c0f6ca2366d414e1bb9665fdca"
+    },
+    "metadata_sha256": "8b0da8e0b70e52517554ea1a605e4ebf209c7fe5a961f753b2032bb0eeb3cdf1",
+    "oracle_sha256": "322ba16b76157525065f5d6e50c89cac2001eb4b203939e793897d4cca09093d"
+  },
+  {
+    "case_id": "9bbe4b842c98f0ed05c5eed77a226e9de33bf298",
+    "crash_commit": "407ab579637ced6dc32cfb2295afb7259cca4b22",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "4805c332c38f5f695cc85c85e8954ca0c5474c60bd85196dabd54b21c0c3424e",
+      "crash.report": "88d27975160423e5497568cb1aff66d1562d75bfa0642f38f7500e35d11f545f"
+    },
+    "metadata_sha256": "0b29c14465c04eff9935d695ace773ce1c217adcd15d82f27237fa87a87b4820",
+    "oracle_sha256": "1aabd0a5b80e4360997cb370d54dd459eefd6c6e033f6fdeb875f9f118cd0f4b"
+  },
+  {
+    "case_id": "9d6af32008ffd651175d152c5bea92cf767ae38c",
+    "crash_commit": "0a71553536d270e988580a3daa9fc87535908221",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "1f2a7e750fbb7d5a4abc0ffc0d4bd9d66f6c0c05e6c485606d61859eb8f6cf10",
+      "crash.report": "e346d61b18184577531688f1195cbbb43a14497015d498510c3590135b4dbd4a"
+    },
+    "metadata_sha256": "8f9a6c07942ca9c312cac2b2abf0322bc641d462151d4e5d9a6c8f436289700b",
+    "oracle_sha256": "3dde6735313b8b18d07f91ae8212b6efc5600991ec33f685daf65623352690ab"
+  },
+  {
+    "case_id": "9e03d0567a2ff908a4bcf8bc378c03be4afdd75d",
+    "crash_commit": "512dee0c00ad9e9c7ae9f11fc6743702ea40caff",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "442e086d98a5bab453a51bb27bb2aee62221c6f852c7b81750609876542831b2",
+      "crash.report": "b880902400970398ed96f4b15e55279b451a394464ce953f888dbf3960e7efa6"
+    },
+    "metadata_sha256": "79052e0f039848f822bea60ff7d07223e3e17689a615f4a0df8d282f255b0de6",
+    "oracle_sha256": "7c1046a5ef88271d9daabe6cc481f56fb9295257054c465eea3f24735df114a6"
+  },
+  {
+    "case_id": "9e18fe37d8af37d2b7da77206058aa78c2a1a9df",
+    "crash_commit": "2a987e65025e2b79c6d453b78cb5985ac6e5eb26",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "66f5355420df6a7b215500cafb6ce9a4cabf06f36b8c69e540122d375f28e24d",
+      "crash.report": "683bf426ccf8a85d1c735ea54bd4f89700c8b4943b2b93959742424a5181f510"
+    },
+    "metadata_sha256": "ace6ca5939dd8979ceea7471ec5abc189edef0053c61f0c8f9464e7ddc953ee8",
+    "oracle_sha256": "33074df40b496fe7f9a6b9f21fd3c0a2e313334a1fe13f4434b0d8fa71553113"
+  },
+  {
+    "case_id": "9f45870b9b0218be0cd678380aa432f5c7cdacc1",
+    "crash_commit": "f9893351acaecf0a414baf9942b48d5bb5c688c6",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "4d19675372d680608a3843c139f2aa6486e72727f5b00913b499beffc614e61c",
+      "crash.report": "d14556eb134163d4841b65baf8e63dab500388f52311904b72be36497ce02aa3"
+    },
+    "metadata_sha256": "f4a3616e9c3ed86dc4df75d95dbbe4e5877f3df4471e975c82810d2fdef4a0f5",
+    "oracle_sha256": "62337ea8e52b866239f40d4d74c88f681f94fbb01c760fdcbdb31adfdd41914a"
+  },
+  {
+    "case_id": "a1a049fcf154a2c466232111c09a030ac656a833",
+    "crash_commit": "0bf999f9c5e74c7ecf9dafb527146601e5c848b9",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "073860adedb8c575c4aa42126f8ec38caf63b879a4ddda4390e92af66b1e12dd",
+      "crash.report": "3f7a9ff9efb1940dfda9b45f535fbf8870a196a49a677198b6bd192fb79768aa"
+    },
+    "metadata_sha256": "26c9f127f2319b265eb23976d63208acbd214c73cbc1dcc7411b5922850d1f7d",
+    "oracle_sha256": "772c71bdadec5e507e439e204bcb1423b2e222e9daae451f391e532926bf342b"
+  },
+  {
+    "case_id": "a49f5785c682daf283714b6695f902e5371b83d7",
+    "crash_commit": "b7b275e60bcd5f89771e865a8239325f86d9927d",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "5c82d804fa245c2a2856474368266d2da0f40e82b72e08ea4048be982b6824f0",
+      "crash.report": "fb5847f84ffc8eb29686298e266586c5aa26f5c4d45c01e4b88542af2e5295aa"
+    },
+    "metadata_sha256": "6096b40af3d2ef533a0b6f14eb840ef67900804011d22ac6b8d10399c78bb30c",
+    "oracle_sha256": "1c573651a52f1edb44c5c056664e5968a356412317a6ea11446b88345c1d4f96"
+  },
+  {
+    "case_id": "a5954455fcfa51c29ca2ab55b203076337e1c770",
+    "crash_commit": "5694cecdb092656a822287a6691aa7ce668c8160",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "c79533ce645e8da8ff5309b5f09f13423a2588c628089ec7f815240efdf3f9da",
+      "crash.report": "04072a625044708aee96a1ab5daacb64e7421816184886f359504444efa094e1"
+    },
+    "metadata_sha256": "c86f306750d16214c37c5d1e84f53d2a5c96ba9dae6ebd5abe0b29125b6b1a8f",
+    "oracle_sha256": "e27847a1406f01c5b3993d27c5b397a5c762c2fd10412c68abc0b48479c66c86"
+  },
+  {
+    "case_id": "a59816f87c8e514d1b5ed891ae85341fbef1e553",
+    "crash_commit": "c5eb0a61238dd6faf37f58c9ce61c9980aaffd7a",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "2c32a7993c536ee0157d5aa879b957934f82a64160f0d406f5986034d5d4577c",
+      "crash.report": "2236a7a0feb5db0f2daa4fcb4996b0707f92aecf59af514195896b76a2e9b939"
+    },
+    "metadata_sha256": "5aa1cec6288723e9727b644c0ea72770475957eb2500dbdb9bc6b98b2f3da8b8",
+    "oracle_sha256": "232a3179cb8c120c5bddf32790ffa1c841a966f93cb0db2420d9ecd78468cc9a"
+  },
+  {
+    "case_id": "a8afc55e6cd0cac79fd97a5c0d2272751dc558fc",
+    "crash_commit": "d2ff0ff2c23f1bacd35073bf50e6c18298a8d530",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "2a0eec3caa4378d051b5ce96a110662a0106a25d9c6a9051f0b09446eb4f616d",
+      "crash.report": "4fa70cd13362a06af3f90e842e2f7539f65ca12e7f8a5d91f640a905cfcce3d0"
+    },
+    "metadata_sha256": "45792353c5b981b1066d63b86a13ad0d5416f3a2f6a6a5c3533b7c1078fc5d57",
+    "oracle_sha256": "3bb83e9b53d2d45579cd2996754666531f6347a2b8d2ed0f3c5bf160a3c16ca6"
+  },
+  {
+    "case_id": "a8e52aea23a08661ca01bb5346bb78d35df76b50",
+    "crash_commit": "c578ddb39e565139897124e74e5a43e56538cb33",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "766f670e65e3f05636028de2a927455d978deeaa31703d91b05bca77b1d18f37",
+      "crash.report": "41ce8b850185c310c34e81b067ccb4bb44eeca55d1f5c29dd3090518f3cfb625"
+    },
+    "metadata_sha256": "d2fa1176975c6fb7df8130783e22c3fcac00b04a86fcc801ad6ce4f285b82504",
+    "oracle_sha256": "e76586a6bc7b4336d47a016aed2b9c7ab2714563842a91f8975c0532f5f272fb"
+  },
+  {
+    "case_id": "a9412f636e2d733130f8def7975897d0b57f6e37",
+    "crash_commit": "3b5e1590a26713a8c76896f0f1b99f52ec24e72f",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "a41334f4e1053f915fccffb23a8c383b3328af56c17a720721ded067cb838d01",
+      "crash.report": "35405a7bf00af06bc5f3e0f16322b5fe9878905f90ca949362daebfa3950de1c"
+    },
+    "metadata_sha256": "74f398c1652c9aa371e29b1d73f8fff4e3699136fafc87a82033f8e8198b2fcc",
+    "oracle_sha256": "b2644ec1646c7d163ad82ede3e39fb2564c0e7b7b90307303c07a537c65d1772"
+  },
+  {
+    "case_id": "ab98490c0e3b48a71b7c203ee51366c99ceeda84",
+    "crash_commit": "63623fd44972d1ed2bfb6e0fb631dfcf547fd1e7",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "3159f3f28e82c0024df4d6ecd32be9ac253b7db4d4495bfb404627fbdf604fab",
+      "crash.report": "7a2759ee6665f262297f646e38f8fe9d8ca8ecb22350a59bced8f8a420cf1af1"
+    },
+    "metadata_sha256": "bfc22614a31113902ed9d019b2faa5ee023b70be6ae9005a2f1b392327e92f96",
+    "oracle_sha256": "d5139291d20111bf0a715645cc07c583c2ee88e8bcd970affad432419a40cb4f"
+  },
+  {
+    "case_id": "ac6fc97113de554dc57614c3ffa4c6a2c2668a97",
+    "crash_commit": "4bbf3422df78029f03161640dcb1e9d1ed64d1ea",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "80457f303490ea0d7445ce8e5a1e32b98a522dd3a8650e300686e645d603a190",
+      "crash.report": "cc045b58ed6e7dd93c60ce3b79c004b499e605ac6ace8d3b4ddf5dde57164624"
+    },
+    "metadata_sha256": "c665846b0701ed5585a9f7d7e3da55b7e71f3070b89383853c8822fcadcabdb9",
+    "oracle_sha256": "d205db61bcf62cf3b4702547cfdd179245094c8ad6693719126b2c49e7008e60"
+  },
+  {
+    "case_id": "accafa9281766c4630ea5aeaad0d83decd70406d",
+    "crash_commit": "5f0bc0b042fc77ff70e14c790abdec960cde4ec1",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "35597292f076560d8f5ea0b814ac858d3ef759578d43580ed1eb14a10969282d",
+      "crash.report": "e4a25bf1861478230648ed90ff6a74ddf5357681c2065809a9e085478cd53b1a"
+    },
+    "metadata_sha256": "3ed9c57f6e56f1b30628325b102a226614ae650c517a3eb8f76701adc8f3ee53",
+    "oracle_sha256": "0d5ac77e28ca8db8a889d1a5aec3e46c52a694538ec7aa76970b020e55e9b42f"
+  },
+  {
+    "case_id": "ad6e459b5804609befe3e5c24001b25185b073fc",
+    "crash_commit": "1590a2e1c681b0991bd42c992cabfd380e0338f2",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "9d922e761e88c32fd952d57683c5ea2aa5e411e7634dd1ba93dad42e2f9dfc66",
+      "crash.report": "1a50282dd378322b6aae9fa76edafaa3178920a217ebda66ff4fd88873b217f5"
+    },
+    "metadata_sha256": "b1a46323dd0ec9c7884ae4e8b7e9ef1f14f8a2365a908cbb6b73a30753b08fa5",
+    "oracle_sha256": "6f3a0f29b836d5d162b92e2807334e10b5e2e03b01317d3b85a31be4fb9c454c"
+  },
+  {
+    "case_id": "b0932be9507e30fc4cbd16bf05cd3bea03b325d7",
+    "crash_commit": "c741e49150dbb0c0aebe234389f4aa8b47958fa8",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "5fccdce4c645232871eb5587fdd6b9fdd83795d2acc2d9865027625364f2adba",
+      "crash.report": "63bcc2db3ebbd8b0db7e6a1d3168bac72b6686f8065544f14352f3cb227335d5"
+    },
+    "metadata_sha256": "1951890620f428b9046d03dd4e2869425a45d03b36edbae13587655344567d47",
+    "oracle_sha256": "586422c952ab1c2023d57f92b5788723d21df09c839571e4840f25c5d85bc998"
+  },
+  {
+    "case_id": "b139c306850a825c7656508c3773dbea33eb56a1",
+    "crash_commit": "eb7081409f94a9a8608593d0fb63a1aa3d6f95d8",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "01bd2b7fe899c9e7a52a8f13f4d06c64c5493a6b833315b4457bc05d3c9797fb",
+      "crash.report": "c3ce2e1a7219884998b07dd3dd012a382c72a5fd011af33077e622fb42c4a2cf"
+    },
+    "metadata_sha256": "1dac020ca2fc8ca89e449ca18b2dec70b7a4589029314ce12c61e0d5cf504945",
+    "oracle_sha256": "5c23b6c13dba30d4fd33ee2b2cd9756e579312d9be9e6b4540b09ae044c55698"
+  },
+  {
+    "case_id": "b32fa08468c9e84e361296e1bc502283ea202ec6",
+    "crash_commit": "a763d5a5abd65797aec3dd1bf01fe2ccbec32967",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "ecafa4239f7f5cf94429088313ca70e4fc0f9cf2479b5043ab3d2f3672ae5104",
+      "crash.report": "84b30f06f67aad7ac5e6ae3c04681657daa437c3ce6e8c45f96ddb70d814433d"
+    },
+    "metadata_sha256": "c60acac46f2040c999f1310ba6a17d65546a8d11c340353bedfb2d51f8847234",
+    "oracle_sha256": "fa00ce44fce2c134ec994c345a82a3a8eefd205e8efc648527e66ec127052a41"
+  },
+  {
+    "case_id": "b36d7e444fe532685b683ae7980f4e3a184f0ad8",
+    "crash_commit": "d2eee25858f246051b49c42c411629c78513e2a8",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "911dcbd801801ff90273a2cb4684600000173957b4b399103a132d8b745a9760",
+      "crash.report": "a83f8caab199d05bb0244bb97cd96a872f956e6c2ffed8069bd7de2fe4f01c05"
+    },
+    "metadata_sha256": "398a9508af39cd05de00d9393b20248dd3c9e40c95b74da6ab0566e447e4d706",
+    "oracle_sha256": "589f19d59852a1a2cb5125821c499208889ba192b3628179c99a3e58091b4216"
+  },
+  {
+    "case_id": "b3dc989f84068f0d7b59f01722e2bf2dc0db65e1",
+    "crash_commit": "abf02e2964b3aaf1d5197c5d7c671e771b0e109e",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "833b62fa9812d5547781362e758ab58ce14f4e81714f2ed2ce591db8a8e67498",
+      "crash.report": "e6f24d2ccfe2f26818edc20c66912e8d3de7d21e1f39245a7c5c448733391c84"
+    },
+    "metadata_sha256": "6b6af0ffacfa5fd4a9f609a6fd0753a8d3b05fa37c0389729b269baa3956e51f",
+    "oracle_sha256": "a7527647ea9e51cf4e60a08738923521fb690173db33ab6b602a402dbf206f8c"
+  },
+  {
+    "case_id": "b5095bfec44ec84213bac54742a82483aad578ce",
+    "crash_commit": "8c2ffd9174779014c3fe1f96d9dc3641d9175f00",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "bdd9007e7f14c679bda448609254c52b41834f3bc883b48a59113832e442d67d",
+      "crash.report": "71b9c7e4c03f03a69153f9c58d9f20a9b10c288f6df6ebf93dbb95021843ecda"
+    },
+    "metadata_sha256": "d79ff1708cfc6dfc73079c3ed3f6a8191eb481e3542817fe237a7815f3ae9dca",
+    "oracle_sha256": "19cb4f63e6da6193a2fbcab2c3b30b719a0fa483091c438b54aa2538e4cfc024"
+  },
+  {
+    "case_id": "b54ce858dfdc3312ec8d2ad304d7002982b50ca6",
+    "crash_commit": "96485e4462604744d66bf4301557d996d80b85eb",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "51737a99df3395648d766394cb4be14d1e41d66e94b92ae43622ebf1ef6f3e4a",
+      "crash.report": "4201babb26c370d52664824783564408081695b9d029ee106748d50eda831bd9"
+    },
+    "metadata_sha256": "b696b4d4d27026545257a801a860ceda6b15e6822ba0ec44d63155ade26b4cd0",
+    "oracle_sha256": "400b58065207d0a74ef5b20e80a8b45460645432c6ddf790be24caf93ea544a8"
+  },
+  {
+    "case_id": "b5b251b9bcc4653c39164dfee969dafb903ae25e",
+    "crash_commit": "e37b12e4bb21e7c81732370b0a2b34bd196f380b",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "9d9dd8a42b38beb502efb17e05860c4e8eb57427e94032fe206d3bc97c713b59",
+      "crash.report": "b12130bb2e51f20d037b70c761adb6962bde5ec2e4ba021306a6e97bd57961db"
+    },
+    "metadata_sha256": "78e90f4e37780130b035ae5cdfeb14d7948e3cd25b220b75534c7d458b4271df",
+    "oracle_sha256": "327d29a3f19780bc1829e63ec655559710821a2065b31c413be3dff3a3f3c2eb"
+  },
+  {
+    "case_id": "b5d799a2cc619607ed6e322f97f78eaf534451e1",
+    "crash_commit": "c1d84a1b42ef70d8ae601df9cadedc7ed4f1beb1",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "04cf06e26dcee75c4530f70c618c0505099ce8963a4be86c8f1f23d77f399965",
+      "crash.report": "65b5d17235d16dba268751f2247e1d77716147496ba9cd72b644b0f000be5e3b"
+    },
+    "metadata_sha256": "f030e63522d050f71c45237db64029ae31d72290264743c693d8f50f50ea8eb4",
+    "oracle_sha256": "6b8c2b47f78ec65e51e1e13b027248954b11c848e218c3e09bba2337bca1d5a0"
+  },
+  {
+    "case_id": "b5ecc684bb9e49db213e88f69d4ce80f7e20238d",
+    "crash_commit": "094226ad94f471a9f19e8f8e7140a09c2625abaa",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "5187768134d31cc06f2b6aba6f83e40a802a64a590b8e7a75aba9d64d4b9616b",
+      "crash.report": "40ce3592b09a0ac78feff388f01dfc23069d96493675316d3f35816a6d7c1317"
+    },
+    "metadata_sha256": "7d8e1eb35becbb605cce04143f9642df344f37fc9c1e57c06c3c00ac87db009b",
+    "oracle_sha256": "b886afbadf946a80f598f029d6ba14b47e5d0f58f7b49104af20a0e91e5ad0d8"
+  },
+  {
+    "case_id": "b72d20070b541e44e5b91326de68930e51654c81",
+    "crash_commit": "906c40438bb669b253d0daeaf5f37a9f78a81b41",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "7f3050cff15753e33968d9c1d73def10ea2b1ac2e83d153db260dc366336696f",
+      "crash.report": "445de5f01ad557020aca7db2d114832134b5b5fb604a469f1e663eb4e4157c80"
+    },
+    "metadata_sha256": "e171c32835bdb85134d3679cfc160b3fb22f981d2ec5ec25225155905c936d74",
+    "oracle_sha256": "13be672baf667d812cf5ecb3e7f84f9dc7e354ad7c0c422b65d11873a2e9e177"
+  },
+  {
+    "case_id": "b7575418eb496c7def8d76caff2c1c8755682e90",
+    "crash_commit": "f346b0becb1bc62e45495f9cdbae3eef35d0b635",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "75455a520935a1ea9f5ec4e3733a9ceb67da4b28bec673bf6e5b5aa806d9d67a",
+      "crash.report": "edf5154a011454bb16a1824020f64404e75b92b4bff55a5ca00de9e63940c4af"
+    },
+    "metadata_sha256": "233e8322ca23f3aabe9a4074ff3058dccbc2e780d955cb65edf4cf168ef744de",
+    "oracle_sha256": "11846a7dde6077ed5ea063400577eeba579151b5073029267aaa1e51497caaaa"
+  },
+  {
+    "case_id": "b929091c762f0a3060a9941dcacfed0c3b4a903d",
+    "crash_commit": "24625f7d91fb86b91e14749633a7f022f5866116",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "0eb4409ca22ddee36f8f312c4d9291769e82c132a1a90c69d8e5c9dc72faa2ec",
+      "crash.report": "c941cf08c97bbe255f1f6c76347cdcebc280d62065fc49ab2eca3cbb393b1628"
+    },
+    "metadata_sha256": "232be1438c40679e8bbe677ef8864ebdf48cc54a2ea87688232b0fdcb69352e9",
+    "oracle_sha256": "79bf7510a017db7f992e0c7b08ce81281e9ded60259db023e5bb7a83496a314d"
+  },
+  {
+    "case_id": "b96fbfdb1cf23b90ac7ee98b9c66235110e4a943",
+    "crash_commit": "a409ed156a90093a03fe6a93721ddf4c591eac87",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "0bd008b54163a97870623a2dce15ef1eceac60d6f417cc1eb8f58f8f36466a0f",
+      "crash.report": "1d468db4b2e124e23fbd8ead2c20e4e66c7802c9b0e2cd0897bd918c0c58b062"
+    },
+    "metadata_sha256": "929c569c84281d22e9645553e7f55b7f9efc402a6e2fb9aa5548ffe171c4f053",
+    "oracle_sha256": "313db837d55b94f733e964281952a32c7ffd25356e60dd95c6ec8c9a01915bb4"
+  },
+  {
+    "case_id": "bb281e89381b9ed55728c274447a575e69a96c35",
+    "crash_commit": "fe24a97cf2543e8832e7a2124802e5c32aac05aa",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "09fde68257186c93a293c9aeb1dc935d7f540ab3c6d894d638161af78ccf9990",
+      "crash.report": "6312bf3757cf6c884105132a57761dd1dbddfb58fbc182035b6a02811481827a"
+    },
+    "metadata_sha256": "b02770bcc3cf3478d78e0c3a8526b3e7936ccef6ee6afa9f5c181be4aa099e2d",
+    "oracle_sha256": "5bb4381fa6ab0a6b0c8c8eabf81441e4c788e01991d1f9ddfea3c8158777f958"
+  },
+  {
+    "case_id": "bb3342477c4669ef082c7056b6e2be4f903e646e",
+    "crash_commit": "3800a713b6070d4f03fb43613a7b7d536a99b2b7",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "b0e76a642960048c2af0bf26298879be78f3547f2ca7d2ee7f08f6616f7d15a3",
+      "crash.report": "a209130d2e4abe296f631f491f773f7046645186affd1ee1241347795e3f27fb"
+    },
+    "metadata_sha256": "fb3c3bd6cd1245422195b549e48c65f8669de0880cc5fe73ec3612743846d4fc",
+    "oracle_sha256": "d779b6554947bdc4ff0c4654c0f0e70d542d867e749d56cc1f6b81f47e91df91"
+  },
+  {
+    "case_id": "bf3e592d3ed61b8f86b8ffba072adcde5485a5f6",
+    "crash_commit": "105a36f3694edc680f3e9318cdd3c03722e42554",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "f0e365cca1d95276c0a0260eb1506127474dc685b629ac91727e94e3c1b24b8b",
+      "crash.report": "65d827d1d1f84129606ac30c085ee402072b33bc5a7206f267cb8f9b1a56ea5a"
+    },
+    "metadata_sha256": "bd95955e39b952e2057fb51aed14b5439165c99d1e12725a51b37b67b06b8ee7",
+    "oracle_sha256": "89509ca7a1af2a64a82c9687ac2a755c29d066ffbdefd5c032081c1b6caf0022"
+  },
+  {
+    "case_id": "bf7780df648105d40e1fdbb0566defda3605ed93",
+    "crash_commit": "2c5ca23f7414eb2c782f945aa417cfab7b5c88dd",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "b000f61b97239cf48e235de1ecceda8271262c19ae43df9eb906b429f7691a10",
+      "crash.report": "8f32ed77614c333404cf2d9971188b715bccb52802958cbf4ef8729b8a899336"
+    },
+    "metadata_sha256": "6f37619ac4b2e6ef5614ffc37ec8bfcc43ee1a17dc1e0fa5683d7211a1a1bf60",
+    "oracle_sha256": "966d386dc339eefa49ea318de8708814e18e26c58a1c05ef2820ffb1ef2c4181"
+  },
+  {
+    "case_id": "bf967d2c5ba62946c61152534c8b84823d848f05",
+    "crash_commit": "86bbbebac1933e6e95e8234c4f7d220c5ddd38bc",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "5da4ea73bb44b50f0b03763808c29b10ed9b640333173d429a3969ee518bf05f",
+      "crash.report": "842331c563ec47408e382a14dd9d3882eb06cca6cc23ccd7af99625c0096d1f6"
+    },
+    "metadata_sha256": "a29783146624191031b904f0df7d676f7cd292476746a4fed7ad632d65b59b8c",
+    "oracle_sha256": "0ea7a26a71da40aba2738c5a5b94e52857ed28c7fc006c4f2b6015fca0a9213e"
+  },
+  {
+    "case_id": "bfa97c20456b53075bb5ec214f4beac81b19504b",
+    "crash_commit": "dea8dcf2a9fa8cc540136a6cd885c3beece16ec3",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "2e1a2d43cf22ff96a99d6512409c31ec0dbe3ac3c832b3b503f2b094fee768ae",
+      "crash.report": "428420164607fb8b2c61a4d4afaa381b5004a2165a8c06a97981229490044168"
+    },
+    "metadata_sha256": "4d17b720faf275d76b6ac768351178e31c7e872d46a8c6d2a4e714f046cf811b",
+    "oracle_sha256": "b29fb2cea793324cb4cc595c6f8eb0d5c6c6898fd91c6326c927957607b48734"
+  },
+  {
+    "case_id": "c434e401d70d584f408424099090ddebe2076705",
+    "crash_commit": "b253435746d9a4a701b5f09211b9c14d3370d0da",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "fd69c7ad91df7e539c4fc3d4831db7c0356c266f2c839fb07f2525424d6b767d",
+      "crash.report": "7ae5c16ddb1cc50633775c9af38f1d2977cd2ef98fb9456fd50bd77cc983593c"
+    },
+    "metadata_sha256": "186fe2a600f762f6427da827e6c7eda8dcbe3d98bfd8633df626377cea7de1aa",
+    "oracle_sha256": "5bdebe1a9f0a93a44224a0138a968b16ecb515ef2c8487f8ac6087b037283111"
+  },
+  {
+    "case_id": "c4fd25bc9502e9924e2b0850151cbbf707fb2c31",
+    "crash_commit": "6e764bcd1cf72a2846c0e53d3975a09b242c04c9",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "e1c9555ed6df486ebed0dfd1d3c07f8174903b697b63886d0ef9daec4be1ca2f",
+      "crash.report": "da22090e32e77b3be511bab4eb620bd98e72175f2b4e1189d435a8e49f9bf0db"
+    },
+    "metadata_sha256": "5266152e69bf06bf4d91748e9d6886c322bb56dbf7d658f2185bf13ceec68c74",
+    "oracle_sha256": "33821a1ae79ab368cb64d30e9cb5d78dc606f8e2916ff74c85cb145e18c90b8c"
+  },
+  {
+    "case_id": "c7c63c2548579c7e4718d2f8bc079a6e152e4ac8",
+    "crash_commit": "9eaa88c7036eda3f6c215f87ca693594cf90559b",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "b392a9d1e4d371776c36285904abf13905161b549f3dda44f49e7fd7b07a9989",
+      "crash.report": "1910086018cde682fa0154706f16029a72e3d8a0073b66b3f2be0952a5a5841a"
+    },
+    "metadata_sha256": "79bd3dfd09878ab1f6749457335d916356fb54884969a7b57baa9892921ad4ba",
+    "oracle_sha256": "f880e1bd84f43d6d3bf715b5b3ee3795e72f578bcd8a0a4eacebd248d86345b1"
+  },
+  {
+    "case_id": "c861c927f694825cea94240c7acf698eccb2a8c2",
+    "crash_commit": "440b7895c990a63869a9d55e5c2502dd501a124e",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "57badec02bfb75cc4ae16055af8745164cb301c2753fb1caa9251af2b1cd0583",
+      "crash.report": "3e938bfe89979eddfd5ca0396241a5901e84b2030d2912f7432eb751a6b0dcc8"
+    },
+    "metadata_sha256": "2a24e90513582ba49099e47109ddf29b2dc0cfd59260fe29d314684cd2165a76",
+    "oracle_sha256": "2d6e799c8bf6ae6ac4ec94fa797099738cdf0d04ee63b7178263b31190d718ef"
+  },
+  {
+    "case_id": "c94c1c23e829d5ac97995d51219f0c5a0cd1fa54",
+    "crash_commit": "467f8165a2b0e6accf3d0dd9c8089b1dbde29f7f",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "208ac9ca48461f1d74d5356cf6938a49fc8a9fe4635ac19a8fd6b7e79d9381a7",
+      "crash.report": "385bdb75011881017cfb91b3fc7138aebbe95510208ecf35aa8bf7911b2b582c"
+    },
+    "metadata_sha256": "e1dde6ed19f3eb3b8f8372e11ecc60e07977b9bb7940531e445c08f26acb30b7",
+    "oracle_sha256": "964f5104d4fef9f98606a62d8a6b1b6bc6f96a003809f8fee29edd7d9ba32e1f"
+  },
+  {
+    "case_id": "ca2299cf11b3e3d3d0f44ac479410a14eecbd326",
+    "crash_commit": "7ae77150d94d3b535c7b85e6b3647113095e79bf",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "e006afd2afe30b642abae05062df25f4334c43cc046e1fa4e92e1084a8c57928",
+      "crash.report": "9464c90ded0577fa7f54a4ca57b771fd1855565dff2206cd669d98fab6cff6f0"
+    },
+    "metadata_sha256": "ce732aeec4d70a34754d814a83b9092f107885b4a74c66b7809863b651d62ef5",
+    "oracle_sha256": "3e4f821cf3b3e64ef87bfe57f8f3928aa8eb161a145e88d82f139ca771625744"
+  },
+  {
+    "case_id": "cd246a3e7f0fd69a115b910b3b2cf6fa96351278",
+    "crash_commit": "51094a24b85e29138b7fa82ef1e1b4fe19c90046",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "01c450a5a375b99bc5eb6760a02abc23a3b1f63ce0ec169d12c8d0d22fd50eb2",
+      "crash.report": "74af90a28ff41de33e118977bcc9092a253e5f841ef1aa10620d3f24f53cfe21"
+    },
+    "metadata_sha256": "978180ffe1783913b5412c09e3827adb3bdfe9d377b783fc83378a374540bb16",
+    "oracle_sha256": "249b2f13f4bbbaf153a9fce1be1793d96a36dc89fe759c4746a9fcced874c152"
+  },
+  {
+    "case_id": "cd95cb722bfa1234ac4c78345c8953ee2e7170d0",
+    "crash_commit": "1b929c02afd37871d5afb9d498426f83432e71c2",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "33e204d8fd27509014a27debc87a05f81db1e88fd70642d5959f98f8e92a3667",
+      "crash.report": "9912a96ca8054bf29a52ae41a6f8b5571e9d107132facd1f6b2fad53959110f1"
+    },
+    "metadata_sha256": "2a013f6b90a62d571c3ee4fe69b4e1b0b8c85ed81bfd2109ca17b7a4c896568d",
+    "oracle_sha256": "10ee6c6765852e4d4393b3110948333eb849a01af637911e39459bdb38214c00"
+  },
+  {
+    "case_id": "cdaf5ed409125df023889aefe50b4cc4a41c0973",
+    "crash_commit": "1b929c02afd37871d5afb9d498426f83432e71c2",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "62262a6e3ed054f9177241d4b9aa71232f46eba9ee2e1207100e18c47f5227ae",
+      "crash.report": "281f991b915fa22e44296d57272e7e4136ce972307e917ab8699b9408823b731"
+    },
+    "metadata_sha256": "989bd8523ad1b9e9638412b573199ec4c5b9b62f288205e4461d5987ea8f1291",
+    "oracle_sha256": "c78086ec91f361a654cdcc8929affc821b8ff4c2e040ab9ac93f2d4c2cc9d205"
+  },
+  {
+    "case_id": "cdc284a3166b0aa5c8797071e971fd0606769e61",
+    "crash_commit": "cc675d22e422442f6d230654a55a5fc5682ea018",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "bcf8157ebecb59cd3f10f3064329039b0def1d217c5d25a9bb1d8b515e04b445",
+      "crash.report": "947b4bdd80ec47d5401f83cbb2dd6d0fdc80ea8b33af194d71157aee1dcf83f2"
+    },
+    "metadata_sha256": "94ddd69b89c09bce9c9db54bd4d0e105d2baae04955d0471b1acbbd5af7bac1c",
+    "oracle_sha256": "deaba210e070623e6d212fa29e091f0be7183727d7565e16eb2b872bf09c1a07"
+  },
+  {
+    "case_id": "cdf00205127303ca523678fbb9d7eb7613632dba",
+    "crash_commit": "7c53f6b671f4aba70ff15e1b05148b10d58c2837",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "0acc7a97c55bd010e984f0e6927affc56dca73c612c8e1e9f960320839a1f76d",
+      "crash.report": "dd07e986e46f9fe05d0e2fb0f17c7bc748fdf21cbec737fb6b42b8283357fdfe"
+    },
+    "metadata_sha256": "1ee8b1284cf61da605658cd1435f842c2ba64887eaf876e868c777c8ec6f47e6",
+    "oracle_sha256": "fe0517e2d0336dcb2fc664a315a436d606be41123d2827be2cae831b65b67c51"
+  },
+  {
+    "case_id": "cfaa72b0f8cf807081aad90d4fe7c2442f0bf12b",
+    "crash_commit": "fff5a5e7f528b2ed2c335991399a766c2cf01103",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "1b0d275c1a31eea9c8ace2c485701106b2f10bde217d69e7cb13376170e80605",
+      "crash.report": "8a96d551d59accdcfd4a4bb006695a601b031a41b10cfbb3c3378f7dc3da7703"
+    },
+    "metadata_sha256": "96bca4a9a5ca793d1c87af42d41f8c73e4269bfd01972e6bc4260cf51fdb05c5",
+    "oracle_sha256": "a480784bd6e25edd85cf6def7b4167424bd5da36e32bf8dbd7afa540cc267346"
+  },
+  {
+    "case_id": "cfec079d55325bc20e929c60cc2dca149448f9b1",
+    "crash_commit": "34e047aa16c0123bbae8e2f6df33e5ecc1f56601",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "11ce160cb415ab949b6514c3aad77a252ea571091c8207111b116fe64301bdd4",
+      "crash.report": "2c61f2f940dbcbb3b3c257e7a44bc8ca8e3f633da68e73ba4d47486f5f3386bc"
+    },
+    "metadata_sha256": "e51e6ae956df2c94d2d32e2111870187beadb0736577a76a1e7b362c2410a0db",
+    "oracle_sha256": "fba03aadc695566197cc978c72c4657458a683d011e4c312049325a0261e506c"
+  },
+  {
+    "case_id": "d1975758ab72f25acdc552246472398abe66c7fd",
+    "crash_commit": "825a0714d2b3883d4f8ff64f6933fb73ee3f1834",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "2e89a6e288baeae13c2621130667cefde808e26e038a564ac9ea6cdb87c0b6b5",
+      "crash.report": "71e0739ba883beee2d759a6d3a03a700c7c48ea1641f74ff4c00a233188f6aba"
+    },
+    "metadata_sha256": "0fa28062dbb21145d9453ecc7b5e157b8c39dd72331b2bf382f42c1bd491c5c9",
+    "oracle_sha256": "7dfb0aea7476c2a8ad91492b29bc852a8eb4cdb38396f0ef9192eade8b7ab71b"
+  },
+  {
+    "case_id": "d21cb12ee03822236d82ba4e83a1f8968e7832fb",
+    "crash_commit": "865fdb08197e657c59e74a35fa32362b12397f58",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "0e902383f936ddf8019dace110fa86db553a6f3e16f1dd1e384ddd45f5fd237b",
+      "crash.report": "dfddd733a477ed277546d8bd31802da74a8b8b19d4b17710c95facaffcb681c9"
+    },
+    "metadata_sha256": "67ecd9bf8c9b73b3c81bb255939e87e00ccdc5406da880daf0ebb29e1566b9ba",
+    "oracle_sha256": "4f6a16dfbd4abfe3f8749113f102d55824335e79f7499241d56c85cf7e660a5a"
+  },
+  {
+    "case_id": "d2ad6548d6f4f8f52f8fa250310fb027f04cfd18",
+    "crash_commit": "f3a2439f20d918930cc4ae8f76fe1c1afd26958f",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "c9a8f9dbd995fb6ebe9ae2ede5e73bcabad446e4d3aa7976625b69d9a3c7298c",
+      "crash.report": "4165716053bc7288215c20f06309e7335adfb831319142391501ddb263670a98"
+    },
+    "metadata_sha256": "4eb2f8ef5479822f4403b6a0ff4f0554ab95f334d73bf830675e7c93c4af1a20",
+    "oracle_sha256": "364d13d6fb395512edffa61221b55f6aa59b7935d5cb7d477cfe7f3583eae901"
+  },
+  {
+    "case_id": "d524c1aac21f8ea2759b6314c2e48bfa230c38b0",
+    "crash_commit": "6207214a70bfaec7b41f39502353fd3ca89df68c",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "ee38c950cf9061680b6e77ce1683189283868baca62cfff209e1a43944568d04",
+      "crash.report": "a9d4609db7b83c2154ff8e11e1baf9e2c66f40f588d71a180f0b69761e43b084"
+    },
+    "metadata_sha256": "f5f9af34ca3bda2e3d16a230f66a37d4812d981f878f628185f181144f5f48ff",
+    "oracle_sha256": "579a27d81be9eb30bd18a7df0c7acbb218a29eba5d1ff025072ec4dbf6c145f6"
+  },
+  {
+    "case_id": "d58fe2a53afa4ffbfaf3df368acb70d137e46c9f",
+    "crash_commit": "831fe284d8275987596b7d640518dddba5735f61",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "c0027839bc0fda8e7004bf6f0936c41438814820459bfa64e89120c23bdf299f",
+      "crash.report": "21958d215d4dbc0b10ed38d1de41f58a0c4da89555bd89f2d11185cbb54024b6"
+    },
+    "metadata_sha256": "c7f9992e7f935ac27187dee6d4e5e6ebdab43a168d99d1deed311756d2fff7bf",
+    "oracle_sha256": "36cd6bcf3809a4bfa335eb36e2b6d4190640aa2a19a610ddaee6f6e410b30267"
+  },
+  {
+    "case_id": "d5cd7bc74de1e50a5139d45189395427cc5c3f63",
+    "crash_commit": "bed3c0d84e7e25c8e0964d297794f4c215b01f33",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "01656a196d5c9cd0bb0c7240425943ad12964c2355520733bacd37bc3acdda9f",
+      "crash.report": "6079e346fef4cff08fc7f3c167a4ddfe5e7bd44915daaf256ca54c4028d1648a"
+    },
+    "metadata_sha256": "f0892dda22bdba3d9b4fa3fadf45984512c8ae5278510437f35d6b2495f4564f",
+    "oracle_sha256": "bb2350d549a4813e628dfe05847d40326fc1b771a85b9cad54c66abd8b83822e"
+  },
+  {
+    "case_id": "d6fce0d2ff8fac6127ae3c5c9a8afa55fa30cf3a",
+    "crash_commit": "80145ac2f739558e66bd8789df3414bc0e111c58",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "ca645b662f01e79f5393082b6acfcced218584a4857cf9f7768af72147ad1b23",
+      "crash.report": "fb4fd7d245d8aa6cb87daab40a663ccdbc7ae3527abb4818b386101624b3df58"
+    },
+    "metadata_sha256": "da7450d0fc05aa67dbe2ffa23cc54fe7a6c93d66a467e9beba6aa0551d490c51",
+    "oracle_sha256": "435a4e4d8dfe774636566f1858822779e74b1103a28ffd771bf46832d2d623cb"
+  },
+  {
+    "case_id": "d8e8c32d387c7b35680b035aab36efdefe253ab7",
+    "crash_commit": "eb7081409f94a9a8608593d0fb63a1aa3d6f95d8",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "ec70062f1cf48f39cb11b0190b7f820e5b4b98c8144f855ea7ba85f93b81cdfa",
+      "crash.report": "30494dc4c8141b590d513110e98ef41302fbbc3c9d8c1f167f84ab6faa5affeb"
+    },
+    "metadata_sha256": "620c4d9aa7a9b0b83506320d717c81cd28413cbe945b4c371414bb025e5131fd",
+    "oracle_sha256": "9b0c17b5680a30e8513465e93f4d70b9872fd376fc6fa45ed3da0b09c2254e4d"
+  },
+  {
+    "case_id": "d905b9cf668a6fd23e8268008fff061b302d6fb5",
+    "crash_commit": "feb9c5e19e913b53cb536a7aa7c9f20107bb51ec",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "09f74c82253e490b9581b32f5e97b780fc16a339993d28b2c9f1dbe1c8e6ba24",
+      "crash.report": "3ab7764f215bfbc84c12facd69231cd319883079bf5e3c3b8228bc506818532a"
+    },
+    "metadata_sha256": "3cdd59b89c7d92e1ed6aba7169a06041288c879af72a976667e2459047136694",
+    "oracle_sha256": "3e6f7794e5369518e94b70de8fd1f511a4a0ad92cc0df1ebd6c33a3151a2f360"
+  },
+  {
+    "case_id": "d92cc44e8c8ce5af6d2bea9f7a73cee791989fc8",
+    "crash_commit": "1a5304fecee523060f26e2778d9d8e33c0562df3",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "18983326d6aef624278c6950d98707bb919ec0a31d9d73f212a43daa581ee0df",
+      "crash.report": "227b057c0b73a6802677ba83138347a90407aa656582778e2a138c75d89a0e1f"
+    },
+    "metadata_sha256": "43156f39688423b6daf2c96521cfb3afbe36ec5a51765e68de993e1ba6cc4970",
+    "oracle_sha256": "303614d5b2d73f94d4dcad2a2372f41419327a5476e0efae35cac07432905ab5"
+  },
+  {
+    "case_id": "daa1858cc0258eb026f89eecf342f6b3fdad7b05",
+    "crash_commit": "296a7b7eb79246912de31ee799cb85220931231a",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "304dfe2e53a79f76e3386319cbb737ab3632b1e63b27390b73daea6342041164",
+      "crash.report": "e185fa22bf209600fc20e73a675c2aaa1cce1e3bc363476bbdb96a5741c55206"
+    },
+    "metadata_sha256": "e1c3a8c38f4b18daccb5ab6afabd092388dfbead47b7dc9f6f849d20925a0079",
+    "oracle_sha256": "4c431e5f627503cd08dbecff0133efb4e9ba0eb56749f3e30fd405ae3f002d94"
+  },
+  {
+    "case_id": "dad6a582c4d54162ae8d096210ca126b659fd8c0",
+    "crash_commit": "3a28c2c89f4b412b648761430720d40a8dc326ef",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "90ad071eb0116e58e0480d2df66d4e4ad41eb7dddb98f0928d014842099444f8",
+      "crash.report": "5aa70e1c5df1e4128c28c70a8bc16c5c705f15b4f95ebdb3356cbeee691f9fc5"
+    },
+    "metadata_sha256": "6d32a81493a0d222bd7820e97dff7e36cbc868b3eb0156b86c17b78f5b293c73",
+    "oracle_sha256": "3601c1e9b400e1cb2856cdb5dc07671f238ff01969e8db280903f96f70ea0d76"
+  },
+  {
+    "case_id": "de88544daafacdbc8ec3b2d75ca9e7e0f03346e0",
+    "crash_commit": "75acfdb6fd922598a408a0d864486aeb167c1a97",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "f70e72cee3b05de82cfa0ea4222021d83aa87c53e64d87d39215deb9f324a86d",
+      "crash.report": "dbbd43aa6b53759fa286248d7ff4c7ade860c78296d5d5aa1496ddb1cd737d8d"
+    },
+    "metadata_sha256": "49178519146f0b84fd6a57717fda68319ce3eb2f1b0bda7cfdf9494af4c6e00d",
+    "oracle_sha256": "91d9ba6d191fbf3e05f4cbc0258c050cdb44d28545ef851107433d5719fb464a"
+  },
+  {
+    "case_id": "deb061ff946b02c2f4821f91683d89a68b2f45f8",
+    "crash_commit": "08ad43d554bacb9769c6a69d5f771f02f5ba411c",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "ded694ea1d5be42be4153f2a612f85eeb54ee2fd504b580755bf879b23bf57e7",
+      "crash.report": "5875b4b2d4ef97d4d4bb709fff4bdb1719e91448fd689339dc28714c1aa09cb1"
+    },
+    "metadata_sha256": "3c7f6a6c2203afffa4aeb83aa12f57a5c8bb724dc364eaf1465c0b526516bbbe",
+    "oracle_sha256": "e4d639d8561f818e4398e8bdc25332da1e0f7db17881e80a3db0f09f5c1e507b"
+  },
+  {
+    "case_id": "e0083a52ae0eb23d3186173d403646079b45c715",
+    "crash_commit": "eec4df26e24e978e49ccf9bcf49ca0f2ccdaeffe",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "435bf21fcbde689401a66897b27ca1d12297bc6d0805edb9971b0558ee13d2a2",
+      "crash.report": "78bea415063efc5ff52b92e3add4051a3084bede33e779209b59bb54d11b7a55"
+    },
+    "metadata_sha256": "e7db9afd2c272864c1057e943c884bdc36b2867043ffdf18de59aece59d52e14",
+    "oracle_sha256": "fb5b2e6a578ba14c9b13199cf2e1c774893be759819aa957bb884c6ed71a20e6"
+  },
+  {
+    "case_id": "e0623166295289b0b91d327386331328f3f2505d",
+    "crash_commit": "4a21185cda0fbb860580eeeb4f1a70a9cda332a4",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "3164561c73850b4694ba26437414636aec9f62b58f36d15da735aa03136245c6",
+      "crash.report": "cb6cbc3f2b52b67ad6916c5519586089688591e5a80bb9f76781719d26f39fff"
+    },
+    "metadata_sha256": "5a87e5107ec71374b86bb0fe138344878f928dd9aa3b35708ea6479a1814a2a2",
+    "oracle_sha256": "11fdcf940f2bae55f7c4d87f3c8b5b80f4a76344323dc54a1fc8f7cfde6082a2"
+  },
+  {
+    "case_id": "e0640a911365faa499433155c3d5d5b674b36a83",
+    "crash_commit": "da5322e65940e4e8426613a8ff3d99a08b350a52",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "74d989f3b730f1d26741dde7ce49de17a10b31b70186b111e89e4c5e2c8c0af8",
+      "crash.report": "eb5b8676200b195b30fc8cb7c03052d79ded534d73eebeda6f0977b22a0ac31d"
+    },
+    "metadata_sha256": "a08f5151c323fca17196f8b3f95d4c9ee2eda02014a045e5203ae60eed013004",
+    "oracle_sha256": "c6e6668f04b79f0c47caf00ac3e45d7c0520fbc13c327882f8d55c6dc28b51e2"
+  },
+  {
+    "case_id": "e1306831b0c04a2ee7705d93be9747c870cadfd5",
+    "crash_commit": "b2d229d4ddb17db541098b83524d901257e93845",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "658519c6abe4feaab71db22e21eb8e0ddb7dd9ccfb995ab716914bda147b17fa",
+      "crash.report": "f159508ec6a6cf12773ff4e032069500d8a652852c6905060878d85af01c44a7"
+    },
+    "metadata_sha256": "996b281613fdc10c0242983a3f46cd4d3eb076ca3d4fc009807dcdfcc78566f0",
+    "oracle_sha256": "d02c4eff905e91ee86079379caceed7bce5434397bb7bd63ee59e827e37c4ab3"
+  },
+  {
+    "case_id": "e1c3525a4f4e2e4b6c1f73611ceaf61ef462700c",
+    "crash_commit": "c5d9ae265b105d9a67575fb67bd4650a6fc08e25",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "5ef13541026ccaef346ba5a77f25d9e416458f41b7aed1e2ba6df8008f640655",
+      "crash.report": "b996ada867adfb2c3df3e088dc3871cadaf30ce412a5e082d04a1977efbb38a0"
+    },
+    "metadata_sha256": "bf493621c53b828ec1f0de8881a015b3bc2b4ad509cefb339340d850de725716",
+    "oracle_sha256": "adc9eea839e335d6235128eea5ba3d11e93507177ee44e7880ad089726a4f0a9"
+  },
+  {
+    "case_id": "e2907149c69cbccae0842eb502b8af4f6fac52a0",
+    "crash_commit": "1b929c02afd37871d5afb9d498426f83432e71c2",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "4314c81694645ab58f5c4d561732fd6f67ee11cf9743d310ee97348e00da6436",
+      "crash.report": "cdf40f8953450af969c172738a8e9887110999544888290db420cb75f98bdc7c"
+    },
+    "metadata_sha256": "ca40cf49a8c3f29d355c2ef1785a544b38f7b56d9fd71075142aacde1d81f8b2",
+    "oracle_sha256": "b2b4f4d5b59942e0a9efe4ee917c9ea739940ab772e815d0ddf1a79913726802"
+  },
+  {
+    "case_id": "e2fdad19640cdf94dec600b3c67260b6095e5f7d",
+    "crash_commit": "a6afa4199d3d038fbfdff5511f7523b0e30cb774",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "926403ccfe76d97ad08717699ceb7c14a997243e50c6c69d6cc0f8039649062b",
+      "crash.report": "8b6791c1d334802848088a4ffda7ea66b0638af0bc10a3a6a55aee38ee929de4"
+    },
+    "metadata_sha256": "26e887374e35cc2ca46445c151d9e952f5e2fb00147674414662f7be6b18c6b3",
+    "oracle_sha256": "915f3c4aa3e598a48c1bdf6489478b7d9387a2403b09f2c1081ad88e8df373b1"
+  },
+  {
+    "case_id": "e58343393efd3e0657ca37cf4466fc38d1f4d4df",
+    "crash_commit": "7ebfc85e2cd7b08f518b526173e9a33b56b3913b",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "c234d4592b52127a4bd5112c163e9724e9c71040919faae18983fe9bc964fbd6",
+      "crash.report": "b1aa1f18c6aea76d7d7f620829b2faafbddd52d6dfdb1f0d09df91f9507d8ac1"
+    },
+    "metadata_sha256": "e42f17011d4f91b30377fe5891b1d602f4656b594e483a1aed26bcafadf0f0bd",
+    "oracle_sha256": "d07ab613e5deff37082b1bdc1859b5bd2781d70c6e1ea0423434cc801a6ee501"
+  },
+  {
+    "case_id": "e6028c53b349b6a97a83fe01a2013ac52db59710",
+    "crash_commit": "a581387e415bbb0085e7e67906c8f4a99746590e",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "42ed83fc1e00c8bcbaa146cfec2573375b7df2e4f372afc475d41c95def8f999",
+      "crash.report": "508686be4e1e6d35c4c86af747a3536e21709d54375b08c189c03fed63822573"
+    },
+    "metadata_sha256": "8e2f6eeca000e3e9b696d0cf47c64ecba1bac36f9786fa24a5ae9ea73ec459d6",
+    "oracle_sha256": "7622eec2b5cee4e0e5e3d45933be92629de6f210beacc8431812cac22cbcf6ca"
+  },
+  {
+    "case_id": "e675fbaf856bd1465eed8b8f51ae182b58b8d656",
+    "crash_commit": "da8e7da11e4ba758caf4c149cc8d8cd555aefe5f",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "13f71d1c16ebdb55629caddaa26b50fe0600bf8bb334b8b12ea2ac68a8a511f3",
+      "crash.report": "54631f322a0c082a718cab0cd1056e91e0b4fd4a95e9b5d04155b5ccf9179ee5"
+    },
+    "metadata_sha256": "7b048284a1a11163f2285038e01ddaf51347d1f712d192a12876e428f63ee4f1",
+    "oracle_sha256": "b8581dd04f2ecd9d8fd39ef6b38a26c92ede431f6f4458756d7a5766bac39bd5"
+  },
+  {
+    "case_id": "e84ebd53b11608595ca4fd595d48ae9ddce9cf11",
+    "crash_commit": "b284d4d5a6785f8cd07eda2646a95782373cd01e",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "ae2e8a5cf64fbb768c7bfe8be59d327e8dd1d4bd46f33523832fc00d97e82490",
+      "crash.report": "631600ca98b95b84503b6e3c7a9194094b4e17f0a1a51baa0b66f52895316094"
+    },
+    "metadata_sha256": "d499e37113d35918b83e6a1f6f554087a813030004babf2f3ef5cbe5107d0ac4",
+    "oracle_sha256": "4ad20e8ab6648a21c732b82e732da9d63af5ca5717bb654c5e7b1c4fa1e37687"
+  },
+  {
+    "case_id": "e88760744e620228603baf7d76a637c75f7d9e1e",
+    "crash_commit": "0477e92881850d44910a7e94fc2c46f96faa131f",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "c424b6e83b53ec949bbeca9fd6932e212cf0f5d08faf264c02142592920ebd34",
+      "crash.report": "2c1d1f501cb1cee335ebe99537b6f2fe62d180c2c95ad865f38ebe3ad2469f2e"
+    },
+    "metadata_sha256": "a66f819e69c3c0098218843034ba930062412852b206cc5860690f52dedb3661",
+    "oracle_sha256": "58067c8d6ac182d200e98c9bdf1d0a937d1df0ed96a1633822112ce73080a5c8"
+  },
+  {
+    "case_id": "e8fc405587520f9442d64d47321fd53cef0f9bde",
+    "crash_commit": "44c026a73be8038f03dbdeef028b642880cf1511",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "12b8865527c83092da6139fb54f7c9320c432e6ea51b1d2ef0b3b5a758b69114",
+      "crash.report": "af4c248b1fd3e3231b5bfcbefbf85685bfbd292fe54002ab2f7840a9b57ee5d5"
+    },
+    "metadata_sha256": "4090c7cd74171deb1b1cc930f542945f2fed865e99b67fd25fe12917517fe2af",
+    "oracle_sha256": "4e8b686d7510bfd72230a4c93f82b1554004eaf0d7e95817694462b766801742"
+  },
+  {
+    "case_id": "e90732b9b16086b7f6207149157d36c0faea59f1",
+    "crash_commit": "4c86114194e644b6da9107d75910635c9e87179e",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "383686506d50cd544d4f494baee0eab05040859dc46b1b0c9d30e074baecc64c",
+      "crash.report": "ae6f13d86dd137ac7a5f6ebbd50a82b584ec95a447a1f3994d90358ac68c555f"
+    },
+    "metadata_sha256": "e3f85824359d51510810e608061a67f7ed71a8cf7322ef786b589cee9f0ff9a9",
+    "oracle_sha256": "8bdd961b68f69819bff6f8ee864efd2014b1f7b370d6905afe8fcc877b51b192"
+  },
+  {
+    "case_id": "e93dddbf164fb5dea44a6e6dbdec8fece1613543",
+    "crash_commit": "d5226fa6dbae0569ee43ecfc08bdcd6770fc4755",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "764cf3ecaa0e2d6643d1f6abd749d5d70276abe124def4e8c27a8357549524f7",
+      "crash.report": "5898f28ce60b7aa92d575abda8184d27a2e0c8014fdfaf1b6fa79a06a611fb37"
+    },
+    "metadata_sha256": "1e94557a51e5d754a534181f51bb912d7da0043b943e2c8482b8b7d4d368950e",
+    "oracle_sha256": "70631d628d89102f90f41d0294a60011eba4daa38558aac2d612ed9555925caf"
+  },
+  {
+    "case_id": "e9d3ca982b76224e183481018baa693a26655ac4",
+    "crash_commit": "1b929c02afd37871d5afb9d498426f83432e71c2",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "4a61205c7ff075f88a55a3e8a90a9fdaa5828aff484abe5612bf1c25000d7dc6",
+      "crash.report": "3cf7fe49c66290eb61b2164b726024dc40e64b0d614ad8c296331f143635bf10"
+    },
+    "metadata_sha256": "e96dbe3b7535a62f32be775cc523a3643cd8301307f4c19b6e42a91fe8614f88",
+    "oracle_sha256": "7d3f4f297d7ab9f97397a1ebea71e9193a24bf5373938d484f866190e51bd166"
+  },
+  {
+    "case_id": "e9f526f59d5b25decd3b91d4270b5da2aa23c8f6",
+    "crash_commit": "11743c56785c751c087eecdb98713eef796609e0",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "b409319e595ba326be545cfa08d43dda8e2c9e851d28d83dd479f91eff56dd45",
+      "crash.report": "30af0ab043b4f86b279f7da5f3579ae12d39d380c208277d97d62926a63f156d"
+    },
+    "metadata_sha256": "aefec6c25b41bf0870c378b10aaee38ded7b1435c617568df5b206d4c1cb50ed",
+    "oracle_sha256": "db1ec345dac186e522a59ac7813266859193410f8ce7f9890ab00c7ed97ffbc7"
+  },
+  {
+    "case_id": "ec324fb855382395411b32d87a6eafd5da721ecc",
+    "crash_commit": "bd6bf7c10484f026505814b690104cdef27ed460",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "cf192c0d55baf4c8121f041b501bdb05114c9ce240326f8c46501fe17e301b2f",
+      "crash.report": "99efeb527744992e80c6a7c8e8ace823d793a9e61ac0640c50c6dfbe6b508f5a"
+    },
+    "metadata_sha256": "63f1edb04b3682e95c3014b1101d1f32829dc2c479dcea22e404621f95966f5d",
+    "oracle_sha256": "f97c33e9d95a42dd139b7f1bb7a30eeac168b7c8d3de797ad20152eb9e2eeabd"
+  },
+  {
+    "case_id": "ecd1f6c4b2442ea4c47c7331ed1c27c0cfdc627e",
+    "crash_commit": "493ffd6605b2d3d4dc7008ab927dba319f36671f",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "af983c0d60a54571628450a854e50e7153ee6d6cbc55f1b9d1e325d2a3505bb6",
+      "crash.report": "85c982755668073381e7d8c0abb00b9d5de58e100af041022711d53c77ad05a4"
+    },
+    "metadata_sha256": "e7a6315ed339d7da767245608c706a9f35f708066e3ff885cd9c2842ba16965b",
+    "oracle_sha256": "92384e4b56195322872fd24197f664c71db4583aa5dc58e4554ac5764c7e40ff"
+  },
+  {
+    "case_id": "ee107e687b29b99d101ba328f28abfad4e58a91a",
+    "crash_commit": "0319b848b155185815724e1b46103c550627a845",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "f54c76b9e5abd66aa718141f6e87c125785f9124a7b1ae7d637a60f426ae1529",
+      "crash.report": "c2c4ff9154a1272c8d14d288cbe6252492b2ddb6dd1a10fc0daa8b64960a0912"
+    },
+    "metadata_sha256": "d9694161d65afbdce0690d79ee8620b1a30f2a64efc1693fa3613f1111b1f50a",
+    "oracle_sha256": "49bd693ed2bd0e9379fcaf39630d8ee73f9e42076e7dc62b79734e7149d8f0be"
+  },
+  {
+    "case_id": "ee9018bd8989530a2dbdd62436efd8b1c3ecd3e5",
+    "crash_commit": "cffb2b72d3ed47f5093d128bd44d9ce136b6b5af",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "2f1e5897fc5bd874967b94c644d3d16f9dda9e81fd7efc53a62a09cd999cc968",
+      "crash.report": "4bd7bb870764095fc458be4c8c10c3031e4e8b8566abf9831a54918f42f72b44"
+    },
+    "metadata_sha256": "bf8c9a7ff56bb2e297df5572abf871089af122448a66fb7b41776baf42e8298a",
+    "oracle_sha256": "19102ded1c80b345814f1ab89c6d088979a41d1f048857114d7b657378f25779"
+  },
+  {
+    "case_id": "ef9605001826ed9db7e9ae5b0c08ec9b347a5148",
+    "crash_commit": "99d99825fc075fd24b60cc9cf0fb1e20b9c16b0f",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "b4900d2638fd0ad85bf379c514b0597450e62cf9baf7f85c6f29a8afb05b9e5a",
+      "crash.report": "5068cbe067e2ec05d3f856805ef623dce10c4f25f55b3af48858d9156f073491"
+    },
+    "metadata_sha256": "f3220d9ba374eb0855d079df3facff9a8642f30eb4283637eb4469dbdc10785e",
+    "oracle_sha256": "1d7ca1fcf5a52a4832d0e82b2bdbe38665099e4d74ff397636e41eec484940bc"
+  },
+  {
+    "case_id": "f07cf3e7df6d272b92ccdabfeef07ae06c014ca5",
+    "crash_commit": "e492250d5252635b6c97d52eddf2792ec26f1ec1",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "591dcb2ac96202858a82a5f02e7df33a6f64c683cdbdc32fc3812dfbb9da67c4",
+      "crash.report": "e3865319feac9a0173606491c46815867ca8a5f8f426010332eb651db75cc756"
+    },
+    "metadata_sha256": "4aa0683eb2912074e769514f49f036ed551dc342bd589d7667eac3cceac1baa0",
+    "oracle_sha256": "7ba1897b898d1f7134bed1514023abe9341467513f6656d9637a65fd60437b33"
+  },
+  {
+    "case_id": "f080ff8eb73ae6a29960594307de8e732db389d3",
+    "crash_commit": "d635f6cc934bcd467c5d67148ece74632fd96abf",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "64de1904eeb1135770c98003c4186a8d70e62f7159fa008e7850bd2b1120a5f7",
+      "crash.report": "88f2e326cc540bfa1401964e7c4f30ce7318598d32ec42611e7546c45f64f0a6"
+    },
+    "metadata_sha256": "441b479556343d9f436573bd595e86700669028bb2d71c4017dcadda8f8cb905",
+    "oracle_sha256": "7f6d741936bced790ab0a4935e41d1bec7294c0d9c5b5c7d511c851d8f59aa0d"
+  },
+  {
+    "case_id": "f0ec9a394925aafbdf13d0a7e6af4cff860f0ed6",
+    "crash_commit": "5a30a78924ecd97b0335d2e1d3e01a5023c1a3d8",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "d7f035ef5dc93893b9485b1d1ece0ebd8a7f0c92b4e76c46b05b1f1baa05b1ad",
+      "crash.report": "acf3a8333cbd9a14ad8252325fa723a6ad7c41c7fdf47807707e6ff7cf86023b"
+    },
+    "metadata_sha256": "c0eab3a8da9b48fb56ef9c782372e2a4b69c634a541d25420916b91eebb3967a",
+    "oracle_sha256": "82c6d83a4bfb21675da714df9550924f753f1bb79df2f1a6f66554475ce522d6"
+  },
+  {
+    "case_id": "f1b41b503f18f268d11e52f80deffcd0c62e0865",
+    "crash_commit": "eff48ddeab782e35e58ccc8853f7386bbae9dec4",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "787fcd1a6daa87ce89bdf34cb6d6fe3b39a46fcf2b97f0b715fab2b695df5b64",
+      "crash.report": "9cceee86acbe73c81ddb0a333d567779d08d1cc8983dcb9dbbdc64563509ca83"
+    },
+    "metadata_sha256": "1e0903c4691b325d0596807d65db8756f78c3170dc5575ee277fdb51ccf4cbbc",
+    "oracle_sha256": "06013dd43688678dce8b96149fca73f111d148407199c19cc576debe58b57d32"
+  },
+  {
+    "case_id": "f1d54f488af5e3967ea8e664e514cb1c2820db45",
+    "crash_commit": "c3eb11fbb826879be773c137f281569efce67aa8",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "8da3bdcac702e02687c2ff3022fc96a9d09437dfe8b8505b66918ecaa96592a2",
+      "crash.report": "72a1dbc32ea512b3f745c896e7062f49444ac436235a9a8c477a237439e1eff8"
+    },
+    "metadata_sha256": "8176b8d606c2f4b21c56318c0ee202eccab920a39f044a1fe14bcb2225479bd1",
+    "oracle_sha256": "9c6509ad70cbf7a97aa321a17ab346b6f1e3f5742a260892f094e67b39f0f3db"
+  },
+  {
+    "case_id": "f41839fbe9126fba553e1c791cd8c62584a2376f",
+    "crash_commit": "0988a0ea791999ebbf95693f2676381825b05033",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "c7c021abc035fcfc9ff50f886cbd8f3b0739716304f9626d41dccce884e78ad5",
+      "crash.report": "bc02dac98fa0b9a3acc3134e1f26a0781f5cde6a18d1706981118c8610166b0b"
+    },
+    "metadata_sha256": "22cdbed231d01b5bc7c6bb20d1066be224d7b1ee244545c304b234f963700023",
+    "oracle_sha256": "81dc3d622e793b4b7ab445ff1e4f7eb3230db00767e1bdb5776b552f28b712e0"
+  },
+  {
+    "case_id": "f55849742bdcdf58f6eaae61e747ac00e5c061f4",
+    "crash_commit": "511cce163b75bc3933fa3de769a82bb7e8663f2b",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "d9b1b1cd1c68235114957c02f8b37af2f1315e63f80cc1b043b500b3dcce9ff3",
+      "crash.report": "f59e8a48a03ce6b0e9ecc9d044d45c51130cebb719cea3f35d8ceebf51796d5b"
+    },
+    "metadata_sha256": "e81e84e87aa171e6b29040e2f29ecc5196ccb7eaf15853e0b08eb529ba166be7",
+    "oracle_sha256": "f8a9c9937d3b22bdbdc21432fc5d1e35fe895f0c47be4a1991fe6de8aea46de1"
+  },
+  {
+    "case_id": "f5697a2cc8cc739814a87d3755258160e812c9dd",
+    "crash_commit": "2c85ebc57b3e1817b6ce1a6b703928e113a90442",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "a9b9ca802389bc17b523e95e93459d866a732a2fb3b3462712c848f934aa9cad",
+      "crash.report": "2d1002966b8c4bfdada192aac820e8920836fe94e45a61d890012709d48ec045"
+    },
+    "metadata_sha256": "cca1748a4fa0376196a4a1052919b34a7b277f5b489eadd12eaa67ea654f117b",
+    "oracle_sha256": "f44da490abcbe7c0b71ebeb6d61536aa74f6b95e7f531c32a1643abaf9f269a3"
+  },
+  {
+    "case_id": "f7649aa07ffca82dc93dc5cebc00c665849f5138",
+    "crash_commit": "befad944e2312c18d855013ce154ca7d2b110ade",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "a8afe4cbc109b58c898e5d2500c731333be195f591bf98db80a01046620239cf",
+      "crash.report": "69a532542b3d0c383bf3007e05c5cfdbebbde615d5d266781b9cb6592d94ae0f"
+    },
+    "metadata_sha256": "eb765e528c4170503f16578b8e19a46f1b7982633b21e677c9b265ab0ddaec93",
+    "oracle_sha256": "9d7586456c98eb217b67053ea8043ca46b43ea79c77e4f500115a1430c4b1efb"
+  },
+  {
+    "case_id": "f7c5a86e747f9b7ce333e7295875cd4ede2c7a0d",
+    "crash_commit": "f4bc5bbb5fef3cf421ba3485d6d383c27ec473ed",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "c71cfd7c8b7b2324226ee3863b08a1a2b670f95d081670c00aee6475255ee827",
+      "crash.report": "3a05407fd1bb0a281237b7c33f88dad4853eea37548d83f2e5f3f023efa5aea8"
+    },
+    "metadata_sha256": "2fb7df84cc3a1792592ea79b9104d4762bb16ec78c8fcb1ba58b68f07d843c13",
+    "oracle_sha256": "f3bdfe791dbc92d2109b23974bfccd07b628135f4f7ec31eb77915ca016f2874"
+  },
+  {
+    "case_id": "f9cfa5c5564ffc453258d835293bf6e9881c5b1c",
+    "crash_commit": "63bdf4284c38a48af21745ceb148a087b190cd21",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "d5b00ba8753dc5a0971a845fc6a1a274725ca129bbe2e5b2262ab3b5aebbdea3",
+      "crash.report": "6b85e250616440f3499cfa289b5c666217f86587d6e36eaf79628b5e7b56cca1"
+    },
+    "metadata_sha256": "e70b07db9fb643440c6537d65c3d6fa744d7b94bfa7a278eb8277052dd628a5b",
+    "oracle_sha256": "c8eb14fb358a1fbec9a98344ec3d901613923ac9b12064ce897b87bf9f2af418"
+  },
+  {
+    "case_id": "fc06b7648458c074fcb68b09007fdc1877827791",
+    "crash_commit": "4d41ead6ead97c3730bbd186a601a64828668f01",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "4c469fe8ffb61c39d0ac87a4de3c5100fea9c0c2adb57fd6d1a0d2c0dea62683",
+      "crash.report": "967e67d40182ff38f3c823c41c80fdc365156f99cbeb09b4be13f3602c07df6f"
+    },
+    "metadata_sha256": "61fbc428c0a0396eb396da14d819d4eb3464058976522939a38c2d09cc146d3c",
+    "oracle_sha256": "c0eada433deccd36b8fe66333798996d2c392e549e20fb9fa382f37298105cc6"
+  },
+  {
+    "case_id": "fe36c362e30b849dad0ab99e2d1f09b82fc72883",
+    "crash_commit": "22b8cc3e78f5448b4c5df00303817a9137cd663f",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "51b586ca74ec40ecb58aa369bcf7bbef953fc5ceae25a8c30c3721b27ce9f20c",
+      "crash.report": "c5607fe52687b6677147fa1d05b15a1e33cfd1e1ab67bbd8cce129767376c23f"
+    },
+    "metadata_sha256": "13284ba6e1c22ca7418cc62ebc56b34c8859abb9d18a77ea7cce1b9157c457b6",
+    "oracle_sha256": "6c339357b6b29f932f70f094f14d9e18c93cf8a69b4315d079430c6b65071eef"
+  },
+  {
+    "case_id": "fea1767458f80cd02b783a4a317e76c229ffddab",
+    "crash_commit": "310c7585e8300ddc46211df0757c11e4299ec482",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "025d9e0420ed086fa13ed2e40055933192d9f3be6b800a59cb8f293c0b9a8a7d",
+      "crash.report": "156e1b2d00a71308fd0e65ecf5dbe4a3b02634fb922a466416e5d132c2f95827"
+    },
+    "metadata_sha256": "9fd1ff6432f4a022043a3f0d07f187dc2b0b7c57ef4a3e9395443c0025be7fa2",
+    "oracle_sha256": "9eb5c8a00af860eefc1988c7ce49594832db472796d53b54f9a2b4ccff566e0d"
+  },
+  {
+    "case_id": "fea808dfe3c6dfdd6ba9778becbffe0b14e91294",
+    "crash_commit": "a68a0262abdaa251e12c53715f48e698a18ef402",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "1fcf7a6682f1fa108bd09346ac09b7529cd1d157c87d3fd4583976d7aaba87c7",
+      "crash.report": "37bb20a0a8b38351a3b42054321a7948cfa410915d0770061358c3372bd6db52"
+    },
+    "metadata_sha256": "9e0ca6c3b0620408fb4307bc353c7eb532c19d0b7272aa5d8747cc08e67a0038",
+    "oracle_sha256": "29c74d1ce09a7a9d712c81b76ab5f3ad13caca4e8eb8ff2c75f233643960f122"
+  },
+  {
+    "case_id": "feb49e622c3d0ca5ff931e55e2310f96a4d0231e",
+    "crash_commit": "1fc1cd8399ab5541a488a7e47b2f21537dd76c2d",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "cb5b4ea1d44b2ffc114130eef820978f3b72f80929153f1027f0c2d5b065e0d3",
+      "crash.report": "e4de5a765558722d951185aa8f80859a84b78814f4f126fcbcf11c8111438b28"
+    },
+    "metadata_sha256": "57ae5a5e338b5555c44ef3497180d69a3856001b54b0c2323875cf4eae4fbc8f",
+    "oracle_sha256": "234f061b4f2a4baf9f1e7a4cf7f0e11902f7f791e92f7bd0dad4ced13600f989"
+  },
+  {
+    "case_id": "ffb9228cab75ad9d812af93d19e9637873d18439",
+    "crash_commit": "17d8e3d90b6989419806c1926b894d7d7483a25b",
+    "ready": true,
+    "missing_artifacts": [],
+    "artifact_sha256": {
+      "repro.syz": "393f54a581798dd4c9f12532ea20c09f06ba6e49b18970cdd8756465fdbf8c19",
+      "crash.report": "d5aaf8231697c204cacf6ba65d55d040732aaf95bd4306dc12ea3a599ebde2eb"
+    },
+    "metadata_sha256": "51cc28f5ce7935ac3302cb8077ba830fba0258117822a0f98008c3203ec2cb70",
+    "oracle_sha256": "c11f1834de3e59b6f359b7ecae443fc647b8b4e5d3638420417373864da57901"
+  }
+]

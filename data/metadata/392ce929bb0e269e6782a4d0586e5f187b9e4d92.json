@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "392ce929bb0e269e6782a4d0586e5f187b9e4d92",
+  "title": "KASAN: slab-out-of-bounds Read in hci_le_meta_evt",
+  "display-title": "KASAN: slab-out-of-bounds Read in hci_le_meta_evt (2)",
+  "status": "fixed",
+  "subsystems": [
+    "bluetooth"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: slab-out-of-bounds Read in hci_le_meta_evt",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1128465cb00000",
+      "c-reproducer": "/text?tag=ReproC&x=1431dfe2b00000",
+      "kernel-config": "/text?tag=KernelConfig&x=6362530af157355b",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=119c85055d867b9588263bca59794c872ef2a30e",
+      "kernel-source-commit": "119c85055d867b9588263bca59794c872ef2a30e",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/098b5d530648147c744a7c2eb8b78c1307f9d3ce",
+      "syzkaller-commit": "098b5d530648147c744a7c2eb8b78c1307f9d3ce",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=10d741f4b00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

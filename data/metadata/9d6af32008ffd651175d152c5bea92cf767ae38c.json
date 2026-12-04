@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "9d6af32008ffd651175d152c5bea92cf767ae38c",
+  "title": "memory leak in io_submit_sqes",
+  "display-title": "memory leak in io_submit_sqes (4)",
+  "status": "fixed",
+  "subsystems": [
+    "io-uring"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in io_submit_sqes",
+      "syz-reproducer": "/text?tag=ReproSyz&x=12929d9a480000",
+      "c-reproducer": "/text?tag=ReproC&x=105ffae2480000",
+      "kernel-config": "/text?tag=KernelConfig&x=5ddca4921a53cff2",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=0a71553536d270e988580a3daa9fc87535908221",
+      "kernel-source-commit": "0a71553536d270e988580a3daa9fc87535908221",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/1dac8c7a01e2bdd35cb04eb4901ddb157291ac2d",
+      "syzkaller-commit": "1dac8c7a01e2bdd35cb04eb4901ddb157291ac2d",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=17105b3a480000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "17ba20e86ace8566cff1a3ace9042a779bd8bb7c",
+  "title": "INFO: task hung in hwrng_register",
+  "display-title": "INFO: task hung in hwrng_register",
+  "status": "fixed",
+  "subsystems": [
+    "crypto",
+    "usb"
+  ],
+  "crashes": [
+    {
+      "title": "INFO: task hung in hwrng_register",
+      "syz-reproducer": "/text?tag=ReproSyz&x=16cfe231300000",
+      "kernel-config": "/text?tag=KernelConfig&x=171d57d5a48c8cad",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=f8e6dfc64f6135d1b6c5215c14cd30b9b60a0008",
+      "kernel-source-commit": "f8e6dfc64f6135d1b6c5215c14cd30b9b60a0008",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/3fd2ea69e05557e7e0fef9b68263b4150670671c",
+      "syzkaller-commit": "3fd2ea69e05557e7e0fef9b68263b4150670671c",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.1",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=17d3216e300000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

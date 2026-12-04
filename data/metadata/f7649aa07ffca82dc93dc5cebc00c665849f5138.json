@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "f7649aa07ffca82dc93dc5cebc00c665849f5138",
+  "title": "kernel BUG at security/keys/keyring.c:LINE!",
+  "display-title": "kernel BUG at security/keys/keyring.c:LINE!",
+  "status": "fixed",
+  "subsystems": [
+    "keyrings",
+    "lsm"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=10160e3a400000",
+      "c-reproducer": "/text?tag=ReproC&x=16995491400000",
+      "kernel-config": "/text?tag=KernelConfig&x=c0af03fe452b65fb",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=befad944e2312c18d855013ce154ca7d2b110ade",
+      "kernel-source-commit": "befad944e2312c18d855013ce154ca7d2b110ade",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/8b311eafa7f32ebcae67cdf5e16aa1ab3fc77e7f",
+      "syzkaller-commit": "8b311eafa7f32ebcae67cdf5e16aa1ab3fc77e7f",
+      "compiler-description": "gcc (GCC) 8.0.1 20180413 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1602025e400000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

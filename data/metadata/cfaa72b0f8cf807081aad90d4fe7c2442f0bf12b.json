@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "cfaa72b0f8cf807081aad90d4fe7c2442f0bf12b",
+  "title": "general protection fault in virtio_transport_purge_skbs",
+  "display-title": "general protection fault in virtio_transport_purge_skbs",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "general protection fault in virtio_transport_purge_skbs",
+      "syz-reproducer": "/text?tag=ReproSyz&x=14365781c80000",
+      "c-reproducer": "/text?tag=ReproC&x=12eebc66c80000",
+      "kernel-config": "/text?tag=KernelConfig&x=aaa4b45720ca0519",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=fff5a5e7f528b2ed2c335991399a766c2cf01103",
+      "kernel-source-commit": "fff5a5e7f528b2ed2c335991399a766c2cf01103",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/f94b4a29b579b3de9aab3b41915e3663e6f7094e",
+      "syzkaller-commit": "f94b4a29b579b3de9aab3b41915e3663e6f7094e",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=137704f6c80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

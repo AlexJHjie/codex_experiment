@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "9bbe4b842c98f0ed05c5eed77a226e9de33bf298",
+  "title": "memory leak in dvb_create_media_graph",
+  "display-title": "memory leak in dvb_create_media_graph",
+  "status": "fixed",
+  "subsystems": [
+    "usb",
+    "media"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1496773a500000",
+      "c-reproducer": "/text?tag=ReproC&x=11f5d04e500000",
+      "kernel-config": "/text?tag=KernelConfig&x=a3f13716fa0212fd",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=407ab579637ced6dc32cfb2295afb7259cca4b22",
+      "kernel-source-commit": "407ab579637ced6dc32cfb2295afb7259cca4b22",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/cca8798699baeeccbf80af23d234ac19a5d667aa",
+      "syzkaller-commit": "cca8798699baeeccbf80af23d234ac19a5d667aa",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=16977952500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "d92cc44e8c8ce5af6d2bea9f7a73cee791989fc8",
+  "title": "WARNING: locking bug in ext4_xattr_inode_iget",
+  "display-title": "WARNING: locking bug in ext4_xattr_inode_iget",
+  "status": "fixed",
+  "subsystems": [
+    "ext4"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING: locking bug in ext4_xattr_inode_iget",
+      "syz-reproducer": "/text?tag=ReproSyz&x=124dd084280000",
+      "c-reproducer": "/text?tag=ReproC&x=1266af88280000",
+      "kernel-config": "/text?tag=KernelConfig&x=73a06f6ef2d5b492",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=1a5304fecee523060f26e2778d9d8e33c0562df3",
+      "kernel-source-commit": "1a5304fecee523060f26e2778d9d8e33c0562df3",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/518a39a63148f6aee9c82e5b6b1c20889a21f698",
+      "syzkaller-commit": "518a39a63148f6aee9c82e5b6b1c20889a21f698",
+      "compiler-description": "Debian clang version 15.0.7, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1446826c280000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

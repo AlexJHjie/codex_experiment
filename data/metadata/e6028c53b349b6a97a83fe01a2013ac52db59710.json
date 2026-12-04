@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "e6028c53b349b6a97a83fe01a2013ac52db59710",
+  "title": "WARNING in __kernel_read",
+  "display-title": "WARNING in __kernel_read",
+  "status": "fixed",
+  "subsystems": [
+    "fs"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=12e0222b100000",
+      "c-reproducer": "/text?tag=ReproC&x=162a004f100000",
+      "kernel-config": "/text?tag=KernelConfig&x=66ad203c2bb6d8b",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=a581387e415bbb0085e7e67906c8f4a99746590e",
+      "kernel-source-commit": "a581387e415bbb0085e7e67906c8f4a99746590e",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/18d18b591b354e07ba76be8f115b7119d49056a9",
+      "syzkaller-commit": "18d18b591b354e07ba76be8f115b7119d49056a9",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12661967100000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

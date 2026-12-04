@@ -1,0 +1,7 @@
+{
+  "case_id": "46dd655664a8b38dbf7234683b294171a4e0142b",
+  "files": [
+    "drivers/base/class.c",
+    "include/linux/device/class.h"
+  ]
+}

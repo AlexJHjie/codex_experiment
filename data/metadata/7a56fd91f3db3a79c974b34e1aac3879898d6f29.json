@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "7a56fd91f3db3a79c974b34e1aac3879898d6f29",
+  "title": "WARNING in __nf_unregister_net_hook",
+  "display-title": "WARNING in __nf_unregister_net_hook (2)",
+  "status": "fixed",
+  "subsystems": [
+    "netfilter"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1646988b100000",
+      "c-reproducer": "/text?tag=ReproC&x=132b1263100000",
+      "kernel-config": "/text?tag=KernelConfig&x=b1a5a263f7a540cb",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=0aea6d5c5be33ce94c16f9ab2f64de1f481f424b",
+      "kernel-source-commit": "0aea6d5c5be33ce94c16f9ab2f64de1f481f424b",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/115e19300f73966554f176e2440fe79572a37c99",
+      "syzkaller-commit": "115e19300f73966554f176e2440fe79572a37c99",
+      "compiler-description": "clang version 10.0.0 (https://github.com/llvm/llvm-project/ c2443155a0fb245c8f17f2c1c72b6ea391e86e81)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1636ae4f100000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

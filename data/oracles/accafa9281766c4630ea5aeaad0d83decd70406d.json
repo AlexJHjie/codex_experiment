@@ -1,0 +1,8 @@
+{
+  "case_id": "accafa9281766c4630ea5aeaad0d83decd70406d",
+  "files": [
+    "fs/nilfs2/inode.c",
+    "fs/nilfs2/segment.c",
+    "fs/nilfs2/the_nilfs.h"
+  ]
+}

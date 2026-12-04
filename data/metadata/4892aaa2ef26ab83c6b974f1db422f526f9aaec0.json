@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "id": "4892aaa2ef26ab83c6b974f1db422f526f9aaec0",
+  "title": "KASAN: out-of-bounds Read in pebs_update_state",
+  "display-title": "KASAN: out-of-bounds Read in pebs_update_state",
+  "status": "fixed",
+  "subsystems": [
+    "perf"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=17bb1714100000",
+      "kernel-config": "/text?tag=KernelConfig&x=8a96cf498e199d8b",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=e99332e7b4cda6e60f5b5916cf9943a79dbef902",
+      "kernel-source-commit": "e99332e7b4cda6e60f5b5916cf9943a79dbef902",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/8742a2b9dba1ce2869b29fff6c5359cc9116c719",
+      "syzkaller-commit": "8742a2b9dba1ce2869b29fff6c5359cc9116c719",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=16f35d32100000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

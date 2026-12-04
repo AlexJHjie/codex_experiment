@@ -1,0 +1,12 @@
+{
+  "case_id": "cdaf5ed409125df023889aefe50b4cc4a41c0973",
+  "files": [
+    "Documentation/filesystems/ntfs3.rst",
+    "fs/ntfs3/file.c",
+    "fs/ntfs3/inode.c",
+    "fs/ntfs3/namei.c",
+    "fs/ntfs3/ntfs_fs.h",
+    "fs/ntfs3/super.c",
+    "fs/ntfs3/xattr.c"
+  ]
+}

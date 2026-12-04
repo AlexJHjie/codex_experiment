@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "41a6b5d4917c0412eb3b3c3c604965bed7d7420b",
+  "title": "memory leak in ext4_expand_extra_isize_ea",
+  "display-title": "memory leak in ext4_expand_extra_isize_ea",
+  "status": "fixed",
+  "subsystems": [
+    "ext4"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in ext4_expand_extra_isize_ea",
+      "syz-reproducer": "/text?tag=ReproSyz&x=16598c22c80000",
+      "c-reproducer": "/text?tag=ReproC&x=12376874c80000",
+      "kernel-config": "/text?tag=KernelConfig&x=f5733ca1757172ad",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=c0927a7a5391f7d8e593e5e50ead7505a23cadf9",
+      "kernel-source-commit": "c0927a7a5391f7d8e593e5e50ead7505a23cadf9",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/f8902b5747fbe3d5b860bd782eec63fc9c7da6e7",
+      "syzkaller-commit": "f8902b5747fbe3d5b860bd782eec63fc9c7da6e7",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=17291438c80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

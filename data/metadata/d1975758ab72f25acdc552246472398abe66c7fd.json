@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "d1975758ab72f25acdc552246472398abe66c7fd",
+  "title": "WARNING in iommufd_test_check_pages",
+  "display-title": "WARNING in iommufd_test_check_pages",
+  "status": "fixed",
+  "subsystems": [
+    "iommu"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in iommufd_test_check_pages",
+      "syz-reproducer": "/text?tag=ReproSyz&x=15779a30280000",
+      "c-reproducer": "/text?tag=ReproC&x=10974ad8280000",
+      "kernel-config": "/text?tag=KernelConfig&x=7ecbb03c21601216",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=825a0714d2b3883d4f8ff64f6933fb73ee3f1834",
+      "kernel-source-commit": "825a0714d2b3883d4f8ff64f6933fb73ee3f1834",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/62df2017e3b1edd786a4c737bd4ccba2b4581d88",
+      "syzkaller-commit": "62df2017e3b1edd786a4c737bd4ccba2b4581d88",
+      "compiler-description": "Debian clang version 15.0.7, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1133ea44280000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

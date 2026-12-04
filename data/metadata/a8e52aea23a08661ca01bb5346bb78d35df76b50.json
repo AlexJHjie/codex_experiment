@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "a8e52aea23a08661ca01bb5346bb78d35df76b50",
+  "title": "general protection fault in fq_codel_enqueue",
+  "display-title": "general protection fault in fq_codel_enqueue",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=17427d78100000",
+      "c-reproducer": "/text?tag=ReproC&x=15ce2980100000",
+      "kernel-config": "/text?tag=KernelConfig&x=b7a70e992f2f9b68",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=c578ddb39e565139897124e74e5a43e56538cb33",
+      "kernel-source-commit": "c578ddb39e565139897124e74e5a43e56538cb33",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/2e44d63e401ead7d7928c95a30d243b2de1a243b",
+      "syzkaller-commit": "2e44d63e401ead7d7928c95a30d243b2de1a243b",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=106839e8100000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

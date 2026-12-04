@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "1f07634f79ac1436ec38e2e71d73392404b17bbb",
+  "title": "possible deadlock in quotactl_fd",
+  "display-title": "possible deadlock in quotactl_fd",
+  "status": "fixed",
+  "subsystems": [
+    "ext4"
+  ],
+  "crashes": [
+    {
+      "title": "possible deadlock in quotactl_fd",
+      "syz-reproducer": "/text?tag=ReproSyz&x=12cc2a92280000",
+      "c-reproducer": "/text?tag=ReproC&x=10dc5fa6280000",
+      "kernel-config": "/text?tag=KernelConfig&x=8bc832f563d8bf38",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=1dc3731daf1f350cfd631b5559aac865ab2fbb4c",
+      "kernel-source-commit": "1dc3731daf1f350cfd631b5559aac865ab2fbb4c",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/1964022bd4ae3c35688b98f6a4db45076c7d002c",
+      "syzkaller-commit": "1964022bd4ae3c35688b98f6a4db45076c7d002c",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=11ef5042280000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "3f5d1a7de17359e085f9a912eae7bf7e89dc7435",
+  "title": "KASAN: use-after-free Read in __post_watch_notification",
+  "display-title": "KASAN: use-after-free Read in __post_watch_notification",
+  "status": "fixed",
+  "subsystems": [
+    "kernel"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: use-after-free Read in __post_watch_notification",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1326814a080000",
+      "c-reproducer": "/text?tag=ReproC&x=174ea97e080000",
+      "kernel-config": "/text?tag=KernelConfig&x=cfd2f9ae77f1f719",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=e0dccc3b76fb35bb257b4118367a883073d7390e",
+      "kernel-source-commit": "e0dccc3b76fb35bb257b4118367a883073d7390e",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/664c519c76b7466a55b659a722a40aa4dff08998",
+      "syzkaller-commit": "664c519c76b7466a55b659a722a40aa4dff08998",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=15abd572080000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

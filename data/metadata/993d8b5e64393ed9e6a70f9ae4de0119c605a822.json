@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "993d8b5e64393ed9e6a70f9ae4de0119c605a822",
+  "title": "kernel BUG in vhost_get_vq_desc",
+  "display-title": "kernel BUG in vhost_get_vq_desc",
+  "status": "fixed",
+  "subsystems": [
+    "kvm",
+    "net",
+    "virt"
+  ],
+  "crashes": [
+    {
+      "title": "kernel BUG in vhost_get_vq_desc",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1362e232700000",
+      "c-reproducer": "/text?tag=ReproC&x=11373a6c700000",
+      "kernel-config": "/text?tag=KernelConfig&x=a78b064590b9f912",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=f71077a4d84bbe8c7b91b7db7c4ef815755ac5e3",
+      "kernel-source-commit": "f71077a4d84bbe8c7b91b7db7c4ef815755ac5e3",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/3cd800e43d452c348a66ba475143831d94969a24",
+      "syzkaller-commit": "3cd800e43d452c348a66ba475143831d94969a24",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=154fb354700000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

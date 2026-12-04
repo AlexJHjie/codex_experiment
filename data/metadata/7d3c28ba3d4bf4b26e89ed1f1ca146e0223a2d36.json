@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "7d3c28ba3d4bf4b26e89ed1f1ca146e0223a2d36",
+  "title": "memory leak in keyctl_watch_key",
+  "display-title": "memory leak in keyctl_watch_key",
+  "status": "fixed",
+  "subsystems": [
+    "keyrings",
+    "lsm"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in keyctl_watch_key",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1786c3b5700000",
+      "c-reproducer": "/text?tag=ReproC&x=171ca6b1700000",
+      "kernel-config": "/text?tag=KernelConfig&x=6c80259f3b3fdf91",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=56e337f2cf1326323844927a04e9dbce9a244835",
+      "kernel-source-commit": "56e337f2cf1326323844927a04e9dbce9a244835",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/dfa9a8ed6b12b102fe3625ca8fc786aa86d54a5a",
+      "syzkaller-commit": "dfa9a8ed6b12b102fe3625ca8fc786aa86d54a5a",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=16a7dfc3700000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

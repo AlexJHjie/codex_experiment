@@ -1,0 +1,8 @@
+{
+  "case_id": "e0640a911365faa499433155c3d5d5b674b36a83",
+  "files": [
+    "include/linux/netfilter/nf_conntrack_proto_gre.h",
+    "net/netfilter/nf_conntrack_proto_gre.c",
+    "net/netfilter/nfnetlink_cttimeout.c"
+  ]
+}

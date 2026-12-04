@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "9e18fe37d8af37d2b7da77206058aa78c2a1a9df",
+  "title": "BUG: unable to handle kernel paging request in bitfill_aligned",
+  "display-title": "BUG: unable to handle kernel paging request in bitfill_aligned (2)",
+  "status": "fixed",
+  "subsystems": [
+    "fbdev"
+  ],
+  "crashes": [
+    {
+      "title": "BUG: unable to handle kernel paging request in bitfill_aligned",
+      "syz-reproducer": "/text?tag=ReproSyz&x=16671badb00000",
+      "c-reproducer": "/text?tag=ReproC&x=122beabdb00000",
+      "kernel-config": "/text?tag=KernelConfig&x=7d5e878e3399b6cc",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=2a987e65025e2b79c6d453b78cb5985ac6e5eb26",
+      "kernel-source-commit": "2a987e65025e2b79c6d453b78cb5985ac6e5eb26",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/b54aa474a6b13cc9b8c0a68f07d71873f30dfa02",
+      "syzkaller-commit": "b54aa474a6b13cc9b8c0a68f07d71873f30dfa02",
+      "compiler-description": "Debian clang version 11.0.1-2, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=15b049bdb00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

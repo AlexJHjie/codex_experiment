@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "2482c46517c04822f40780fde741031bf9493450",
+  "title": "memory leak in atusb_probe",
+  "display-title": "memory leak in atusb_probe",
+  "status": "fixed",
+  "subsystems": [
+    "usb",
+    "wpan"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=155d8dba500000",
+      "c-reproducer": "/text?tag=ReproC&x=153b46a1500000",
+      "kernel-config": "/text?tag=KernelConfig&x=a3f13716fa0212fd",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=af5043c89a8ef6b6949a245fff355a552eaed240",
+      "kernel-source-commit": "af5043c89a8ef6b6949a245fff355a552eaed240",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/16fca0c8ebd6f95e249caa4fbebe9b3b63b508b4",
+      "syzkaller-commit": "16fca0c8ebd6f95e249caa4fbebe9b3b63b508b4",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=10cc8f26500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "411da18352321f05aba7dada8b3e3aff4afcaada",
+  "title": "WARNING in tls_strp_done",
+  "display-title": "WARNING in tls_strp_done",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in tls_strp_done",
+      "syz-reproducer": "/text?tag=ReproSyz&x=164c98cb080000",
+      "c-reproducer": "/text?tag=ReproC&x=15497dc3080000",
+      "kernel-config": "/text?tag=KernelConfig&x=924833c12349a8c0",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=7ebfc85e2cd7b08f518b526173e9a33b56b3913b",
+      "kernel-source-commit": "7ebfc85e2cd7b08f518b526173e9a33b56b3913b",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/8dfcaa3d2828a113ae780da01f5f73ad64710e31",
+      "syzkaller-commit": "8dfcaa3d2828a113ae780da01f5f73ad64710e31",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=10e8612d080000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

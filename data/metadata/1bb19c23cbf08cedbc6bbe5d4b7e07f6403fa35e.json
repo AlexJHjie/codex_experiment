@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "1bb19c23cbf08cedbc6bbe5d4b7e07f6403fa35e",
+  "title": "WARNING: suspicious RCU usage in mas_start",
+  "display-title": "WARNING: suspicious RCU usage in mas_start",
+  "status": "fixed",
+  "subsystems": [
+    "kernfs"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING: suspicious RCU usage in mas_start",
+      "syz-reproducer": "/text?tag=ReproSyz&x=12cfaf1cc80000",
+      "c-reproducer": "/text?tag=ReproC&x=149edbf0c80000",
+      "kernel-config": "/text?tag=KernelConfig&x=dd442ddf29eaca0c",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=f3a2439f20d918930cc4ae8f76fe1c1afd26958f",
+      "kernel-source-commit": "f3a2439f20d918930cc4ae8f76fe1c1afd26958f",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/e792ae78c524597ed9bdc16cf10503e2c0079be5",
+      "syzkaller-commit": "e792ae78c524597ed9bdc16cf10503e2c0079be5",
+      "compiler-description": "Debian clang version 15.0.7, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=136229a8c80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

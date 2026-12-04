@@ -1,0 +1,7 @@
+{
+  "case_id": "8137f770127ad3ae80cc615fbb3b3bdf71c5e17e",
+  "files": [
+    "net/bluetooth/hci_core.c",
+    "net/bluetooth/hci_sync.c"
+  ]
+}

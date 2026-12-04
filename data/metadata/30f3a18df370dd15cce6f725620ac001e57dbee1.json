@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "30f3a18df370dd15cce6f725620ac001e57dbee1",
+  "title": "kernel BUG in hfs_bnode_put",
+  "display-title": "kernel BUG in hfs_bnode_put",
+  "status": "fixed",
+  "subsystems": [
+    "hfs"
+  ],
+  "crashes": [
+    {
+      "title": "kernel BUG in hfs_bnode_put",
+      "syz-reproducer": "/text?tag=ReproSyz&x=109e8647880000",
+      "c-reproducer": "/text?tag=ReproC&x=15ecd229880000",
+      "kernel-config": "/text?tag=KernelConfig&x=2325e409a9a893e1",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=97ee9d1c16963375eefdf964c429897d27e28956",
+      "kernel-source-commit": "97ee9d1c16963375eefdf964c429897d27e28956",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/e080de16713b9dbf308cdd7bcb85b58293e46e33",
+      "syzkaller-commit": "e080de16713b9dbf308cdd7bcb85b58293e46e33",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=170923ad880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

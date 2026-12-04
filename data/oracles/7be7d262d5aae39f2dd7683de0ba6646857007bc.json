@@ -1,0 +1,6 @@
+{
+  "case_id": "7be7d262d5aae39f2dd7683de0ba6646857007bc",
+  "files": [
+    "net/vmw_vsock/virtio_transport_common.c"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "8dc7a6aed7b8ead4c982ecdf2cd1ea5a4c3b57bb",
+  "title": "WARNING in notify_change",
+  "display-title": "WARNING in notify_change (2)",
+  "status": "fixed",
+  "subsystems": [
+    "fuse"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in notify_change",
+      "syz-reproducer": "/text?tag=ReproSyz&x=11a17fe9880000",
+      "c-reproducer": "/text?tag=ReproC&x=13e6c4c3880000",
+      "kernel-config": "/text?tag=KernelConfig&x=8232c7627e3f923",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=eb7081409f94a9a8608593d0fb63a1aa3d6f95d8",
+      "kernel-source-commit": "eb7081409f94a9a8608593d0fb63a1aa3d6f95d8",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/1c576c232f825266983096180b3603005edc458e",
+      "syzkaller-commit": "1c576c232f825266983096180b3603005edc458e",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=17ae5c39880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

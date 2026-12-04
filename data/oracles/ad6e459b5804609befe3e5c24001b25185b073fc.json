@@ -1,0 +1,7 @@
+{
+  "case_id": "ad6e459b5804609befe3e5c24001b25185b073fc",
+  "files": [
+    "include/net/genetlink.h",
+    "net/netlink/genetlink.c"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "e90732b9b16086b7f6207149157d36c0faea59f1",
+  "title": "memory leak in crypto_create_tfm_node",
+  "display-title": "memory leak in crypto_create_tfm_node",
+  "status": "fixed",
+  "subsystems": [
+    "ext4",
+    "crypto"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in crypto_create_tfm_node",
+      "syz-reproducer": "/text?tag=ReproSyz&x=17a1d5fa880000",
+      "c-reproducer": "/text?tag=ReproC&x=12f77e34880000",
+      "kernel-config": "/text?tag=KernelConfig&x=10f41fbb818af57a",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=4c86114194e644b6da9107d75910635c9e87179e",
+      "kernel-source-commit": "4c86114194e644b6da9107d75910635c9e87179e",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/0de35f24a4d2da07a3436f9d227c30d15f508beb",
+      "syzkaller-commit": "0de35f24a4d2da07a3436f9d227c30d15f508beb",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1391c878880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

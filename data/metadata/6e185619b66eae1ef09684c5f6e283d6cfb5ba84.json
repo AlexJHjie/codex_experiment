@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "6e185619b66eae1ef09684c5f6e283d6cfb5ba84",
+  "title": "kernel BUG in btrfs_drop_extents",
+  "display-title": "kernel BUG in btrfs_drop_extents",
+  "status": "fixed",
+  "subsystems": [
+    "btrfs"
+  ],
+  "crashes": [
+    {
+      "title": "kernel BUG in btrfs_drop_extents",
+      "syz-reproducer": "/text?tag=ReproSyz&x=171a3f2d880000",
+      "c-reproducer": "/text?tag=ReproC&x=17338b55880000",
+      "kernel-config": "/text?tag=KernelConfig&x=8d01b6e3197974dd",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=c3eb11fbb826879be773c137f281569efce67aa8",
+      "kernel-source-commit": "c3eb11fbb826879be773c137f281569efce67aa8",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/74a66371788c1eb22bde25c9c422c7754596d7f5",
+      "syzkaller-commit": "74a66371788c1eb22bde25c9c422c7754596d7f5",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=15b5d7e5880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

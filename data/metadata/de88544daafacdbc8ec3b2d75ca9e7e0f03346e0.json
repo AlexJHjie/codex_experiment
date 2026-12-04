@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "de88544daafacdbc8ec3b2d75ca9e7e0f03346e0",
+  "title": "WARNING in tcp_enter_loss",
+  "display-title": "WARNING in tcp_enter_loss (3)",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in tcp_enter_loss",
+      "syz-reproducer": "/text?tag=ReproSyz&x=16f71c3bb00000",
+      "c-reproducer": "/text?tag=ReproC&x=10bed1edb00000",
+      "kernel-config": "/text?tag=KernelConfig&x=32f9fa260d7413b4",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=75acfdb6fd922598a408a0d864486aeb167c1a97",
+      "kernel-source-commit": "75acfdb6fd922598a408a0d864486aeb167c1a97",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/6acc789ad3f6c04319764f414ebb1a08e6145332",
+      "syzkaller-commit": "6acc789ad3f6c04319764f414ebb1a08e6145332",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12479777b00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

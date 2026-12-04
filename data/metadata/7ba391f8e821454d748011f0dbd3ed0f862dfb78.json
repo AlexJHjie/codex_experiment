@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "7ba391f8e821454d748011f0dbd3ed0f862dfb78",
+  "title": "WARNING in io_sync_cancel",
+  "display-title": "WARNING in io_sync_cancel",
+  "status": "fixed",
+  "subsystems": [
+    "io-uring"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in io_sync_cancel",
+      "syz-reproducer": "/text?tag=ReproSyz&x=14ac9ee7880000",
+      "c-reproducer": "/text?tag=ReproC&x=142b36b7880000",
+      "kernel-config": "/text?tag=KernelConfig&x=334a10f27a9ee2e0",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=77856d911a8c8724ee8e2b09d55979fc1de8f1c0",
+      "kernel-source-commit": "77856d911a8c8724ee8e2b09d55979fc1de8f1c0",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/05494336991504e3c6137b89eeddd492e17af6b6",
+      "syzkaller-commit": "05494336991504e3c6137b89eeddd492e17af6b6",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=10adaa57880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

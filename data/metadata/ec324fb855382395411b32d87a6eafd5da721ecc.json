@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "ec324fb855382395411b32d87a6eafd5da721ecc",
+  "title": "KASAN: slab-out-of-bounds Read in sctp_getsockopt",
+  "display-title": "KASAN: slab-out-of-bounds Read in sctp_getsockopt",
+  "status": "fixed",
+  "subsystems": [
+    "sctp"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=16b3ea33400000",
+      "c-reproducer": "/text?tag=ReproC&x=17f9f1bd400000",
+      "kernel-config": "/text?tag=KernelConfig&x=2dd8629d56664133",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=bd6bf7c10484f026505814b690104cdef27ed460",
+      "kernel-source-commit": "bd6bf7c10484f026505814b690104cdef27ed460",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/a8292de95851bd79cba2006dd032e28142f06c25",
+      "syzkaller-commit": "a8292de95851bd79cba2006dd032e28142f06c25",
+      "compiler-description": "gcc (GCC) 8.0.1 20180413 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=11456999400000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

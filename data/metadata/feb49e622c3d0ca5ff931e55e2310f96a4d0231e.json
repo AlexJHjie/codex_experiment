@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "feb49e622c3d0ca5ff931e55e2310f96a4d0231e",
+  "title": "WARNING in __flush_work",
+  "display-title": "WARNING in __flush_work (2)",
+  "status": "fixed",
+  "subsystems": [
+    "dri"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=15186357200000",
+      "c-reproducer": "/text?tag=ReproC&x=1502c533200000",
+      "kernel-config": "/text?tag=KernelConfig&x=83f72881c3c30b7c",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=1fc1cd8399ab5541a488a7e47b2f21537dd76c2d",
+      "kernel-source-commit": "1fc1cd8399ab5541a488a7e47b2f21537dd76c2d",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/4b69c3cbaccd51b7ea719e7bd756d680e825988d",
+      "syzkaller-commit": "4b69c3cbaccd51b7ea719e7bd756d680e825988d",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=10e54323200000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "f7c5a86e747f9b7ce333e7295875cd4ede2c7a0d",
+  "title": "WARNING: kmalloc bug in xdp_umem_create",
+  "display-title": "WARNING: kmalloc bug in xdp_umem_create (2)",
+  "status": "fixed",
+  "subsystems": [
+    "bpf",
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING: kmalloc bug in xdp_umem_create",
+      "syz-reproducer": "/text?tag=ReproSyz&x=12e514a4700000",
+      "c-reproducer": "/text?tag=ReproC&x=15fcdf8a700000",
+      "kernel-config": "/text?tag=KernelConfig&x=5707221760c00a20",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=f4bc5bbb5fef3cf421ba3485d6d383c27ec473ed",
+      "kernel-source-commit": "f4bc5bbb5fef3cf421ba3485d6d383c27ec473ed",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/0b33604d8e2793b82ec89abecf82d92b82e3d410",
+      "syzkaller-commit": "0b33604d8e2793b82ec89abecf82d92b82e3d410",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1670f428700000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

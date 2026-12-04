@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "f07cf3e7df6d272b92ccdabfeef07ae06c014ca5",
+  "title": "possible deadlock in jbd2_log_wait_commit",
+  "display-title": "possible deadlock in jbd2_log_wait_commit",
+  "status": "fixed",
+  "subsystems": [
+    "ext4"
+  ],
+  "crashes": [
+    {
+      "title": "possible deadlock in jbd2_log_wait_commit",
+      "syz-reproducer": "/text?tag=ReproSyz&x=12317df8c80000",
+      "c-reproducer": "/text?tag=ReproC&x=150109acc80000",
+      "kernel-config": "/text?tag=KernelConfig&x=ff98a3b3c1aed3ab",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=e492250d5252635b6c97d52eddf2792ec26f1ec1",
+      "kernel-source-commit": "e492250d5252635b6c97d52eddf2792ec26f1ec1",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/95aee97a7beb71d14db32465bb39b1d650ec6868",
+      "syzkaller-commit": "95aee97a7beb71d14db32465bb39b1d650ec6868",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=138d3098c80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

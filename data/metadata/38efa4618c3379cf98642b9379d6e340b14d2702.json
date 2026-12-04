@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "38efa4618c3379cf98642b9379d6e340b14d2702",
+  "title": "BUG: unable to handle kernel NULL pointer dereference in io_do_iopoll",
+  "display-title": "BUG: unable to handle kernel NULL pointer dereference in io_do_iopoll",
+  "status": "fixed",
+  "subsystems": [
+    "fs",
+    "io-uring"
+  ],
+  "crashes": [
+    {
+      "title": "BUG: unable to handle kernel NULL pointer dereference in io_do_iopoll",
+      "syz-reproducer": "/text?tag=ReproSyz&x=149eb59ef00000",
+      "c-reproducer": "/text?tag=ReproC&x=17cc57c6f00000",
+      "kernel-config": "/text?tag=KernelConfig&x=902c5209311d387c",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=42226c989789d8da4af1de0c31070c96726d990c",
+      "kernel-source-commit": "42226c989789d8da4af1de0c31070c96726d990c",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/744a39e220cece33e207035facce6c5ae161b775",
+      "syzkaller-commit": "744a39e220cece33e207035facce6c5ae161b775",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=15f2b659f00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

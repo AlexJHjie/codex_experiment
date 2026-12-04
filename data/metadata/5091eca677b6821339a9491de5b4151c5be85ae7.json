@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "5091eca677b6821339a9491de5b4151c5be85ae7",
+  "title": "memory leak in mld_newpack",
+  "display-title": "memory leak in mld_newpack",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in mld_newpack",
+      "syz-reproducer": "/text?tag=ReproSyz&x=11842b37080000",
+      "c-reproducer": "/text?tag=ReproC&x=15078ed5080000",
+      "kernel-config": "/text?tag=KernelConfig&x=a4afe4efcad47dde",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=6879c2d3b96039ff1668b4328a4d0dd3ea952cff",
+      "kernel-source-commit": "6879c2d3b96039ff1668b4328a4d0dd3ea952cff",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/dd9a85ff356d74a765888403f1b70faece9e642b",
+      "syzkaller-commit": "dd9a85ff356d74a765888403f1b70faece9e642b",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1259b680880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

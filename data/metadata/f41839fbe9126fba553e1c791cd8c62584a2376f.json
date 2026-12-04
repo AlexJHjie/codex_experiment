@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "f41839fbe9126fba553e1c791cd8c62584a2376f",
+  "title": "kernel BUG in find_mergeable_anon_vma",
+  "display-title": "kernel BUG in find_mergeable_anon_vma",
+  "status": "fixed",
+  "subsystems": [
+    "mm"
+  ],
+  "crashes": [
+    {
+      "title": "kernel BUG in find_mergeable_anon_vma",
+      "syz-reproducer": "/text?tag=ReproSyz&x=130602bcc80000",
+      "c-reproducer": "/text?tag=ReproC&x=10b61b54c80000",
+      "kernel-config": "/text?tag=KernelConfig&x=cab35c936731a347",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=0988a0ea791999ebbf95693f2676381825b05033",
+      "kernel-source-commit": "0988a0ea791999ebbf95693f2676381825b05033",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/f8902b5747fbe3d5b860bd782eec63fc9c7da6e7",
+      "syzkaller-commit": "f8902b5747fbe3d5b860bd782eec63fc9c7da6e7",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=16f2b7acc80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

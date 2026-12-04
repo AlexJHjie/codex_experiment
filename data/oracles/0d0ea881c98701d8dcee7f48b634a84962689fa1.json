@@ -1,0 +1,6 @@
+{
+  "case_id": "0d0ea881c98701d8dcee7f48b634a84962689fa1",
+  "files": [
+    "drivers/net/wireless/virtual/mac80211_hwsim.c"
+  ]
+}

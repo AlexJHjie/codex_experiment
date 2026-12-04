@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "89740d8d8416726adeba5953543037142b3b20be",
+  "title": "general protection fault in keyctl_pkey_params_get",
+  "display-title": "general protection fault in keyctl_pkey_params_get",
+  "status": "fixed",
+  "subsystems": [
+    "keyrings",
+    "lsm"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1026dcd5400000",
+      "c-reproducer": "/text?tag=ReproC&x=167e882b400000",
+      "kernel-config": "/text?tag=KernelConfig&x=9384ecb1c973baed",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=5f21585384a4a69b8bfdd2cae7e3648ae805f57d",
+      "kernel-source-commit": "5f21585384a4a69b8bfdd2cae7e3648ae805f57d",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/8bd6bd63656d411729c450d452e1355b42adf900",
+      "syzkaller-commit": "8bd6bd63656d411729c450d452e1355b42adf900",
+      "compiler-description": "gcc (GCC) 8.0.1 20180413 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=145c2fcb400000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

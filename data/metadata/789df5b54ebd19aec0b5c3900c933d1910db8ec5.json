@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "789df5b54ebd19aec0b5c3900c933d1910db8ec5",
+  "title": "WARNING in ext4_expand_extra_isize_ea",
+  "display-title": "WARNING in ext4_expand_extra_isize_ea",
+  "status": "fixed",
+  "subsystems": [
+    "ext4"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in ext4_expand_extra_isize_ea",
+      "syz-reproducer": "/text?tag=ReproSyz&x=12f49603880000",
+      "c-reproducer": "/text?tag=ReproC&x=163dfb9b880000",
+      "kernel-config": "/text?tag=KernelConfig&x=8d01b6e3197974dd",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=644e9524388a5dbc6d4f58c492ee9ef7bd4ddf4d",
+      "kernel-source-commit": "644e9524388a5dbc6d4f58c492ee9ef7bd4ddf4d",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/f4470a7b5efeb021c66c8fb38656bcb2b1597974",
+      "syzkaller-commit": "f4470a7b5efeb021c66c8fb38656bcb2b1597974",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=16492353880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

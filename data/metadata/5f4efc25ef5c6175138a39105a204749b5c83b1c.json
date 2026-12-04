@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "5f4efc25ef5c6175138a39105a204749b5c83b1c",
+  "title": "memory leak in cinergyt2_fe_attach",
+  "display-title": "memory leak in cinergyt2_fe_attach",
+  "status": "fixed",
+  "subsystems": [
+    "usb",
+    "media"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1781dd4e500000",
+      "c-reproducer": "/text?tag=ReproC&x=1636b181500000",
+      "kernel-config": "/text?tag=KernelConfig&x=a3f13716fa0212fd",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=3d5e28bff7ad55aea081c1af516cc1c94a5eca7d",
+      "kernel-source-commit": "3d5e28bff7ad55aea081c1af516cc1c94a5eca7d",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/77a55c8ea6070a9a88715db4c17e9612a7f99b21",
+      "syzkaller-commit": "77a55c8ea6070a9a88715db4c17e9612a7f99b21",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=175291e6500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

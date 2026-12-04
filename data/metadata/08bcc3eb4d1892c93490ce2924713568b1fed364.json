@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "08bcc3eb4d1892c93490ce2924713568b1fed364",
+  "title": "possible deadlock in f2fs_getxattr",
+  "display-title": "possible deadlock in f2fs_getxattr",
+  "status": "fixed",
+  "subsystems": [
+    "f2fs"
+  ],
+  "crashes": [
+    {
+      "title": "possible deadlock in f2fs_getxattr",
+      "syz-reproducer": "/text?tag=ReproSyz&x=136809b4a80000",
+      "c-reproducer": "/text?tag=ReproC&x=1484e74ca80000",
+      "kernel-config": "/text?tag=KernelConfig&x=9831e2c2660aae77",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=c192ac7357683f78c2e6d6e75adfcc29deb8c4ae",
+      "kernel-source-commit": "c192ac7357683f78c2e6d6e75adfcc29deb8c4ae",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/668cb1fa42960ece96b7da8d9204e486ba6dcdf6",
+      "syzkaller-commit": "668cb1fa42960ece96b7da8d9204e486ba6dcdf6",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=14cb33e8a80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

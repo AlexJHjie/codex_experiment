@@ -1,0 +1,6 @@
+{
+  "case_id": "2db2545ff94291fabe4a5dd4ee182db44ef35d4b",
+  "files": [
+    "drivers/hid/uhid.c"
+  ]
+}

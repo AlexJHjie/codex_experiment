@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "c434e401d70d584f408424099090ddebe2076705",
+  "title": "UBSAN: shift-out-of-bounds in ntfs_fill_super",
+  "display-title": "UBSAN: shift-out-of-bounds in ntfs_fill_super",
+  "status": "fixed",
+  "subsystems": [
+    "ntfs3"
+  ],
+  "crashes": [
+    {
+      "title": "UBSAN: shift-out-of-bounds in ntfs_fill_super",
+      "syz-reproducer": "/text?tag=ReproSyz&x=12e13cfcf00000",
+      "c-reproducer": "/text?tag=ReproC&x=135e3008f00000",
+      "kernel-config": "/text?tag=KernelConfig&x=ff9f8140cbb3af7",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=b253435746d9a4a701b5f09211b9c14d3370d0da",
+      "kernel-source-commit": "b253435746d9a4a701b5f09211b9c14d3370d0da",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/d4befee155c308c896933484e16a54b9e3290ee8",
+      "syzkaller-commit": "d4befee155c308c896933484e16a54b9e3290ee8",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=16968cdcf00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

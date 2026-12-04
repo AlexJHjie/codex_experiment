@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "ac6fc97113de554dc57614c3ffa4c6a2c2668a97",
+  "title": "UBSAN: shift-out-of-bounds in hid_report_raw_event",
+  "display-title": "UBSAN: shift-out-of-bounds in hid_report_raw_event (2)",
+  "status": "fixed",
+  "subsystems": [
+    "input",
+    "usb"
+  ],
+  "crashes": [
+    {
+      "title": "UBSAN: shift-out-of-bounds in hid_report_raw_event",
+      "syz-reproducer": "/text?tag=ReproSyz&x=13556dfe880000",
+      "c-reproducer": "/text?tag=ReproC&x=16de4db9880000",
+      "kernel-config": "/text?tag=KernelConfig&x=480ba0fb2fd243ac",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=4bbf3422df78029f03161640dcb1e9d1ed64d1ea",
+      "kernel-source-commit": "4bbf3422df78029f03161640dcb1e9d1ed64d1ea",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/3ead01ade920906b89aff0066a9d5e922ee270c8",
+      "syzkaller-commit": "3ead01ade920906b89aff0066a9d5e922ee270c8",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=17578f25880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

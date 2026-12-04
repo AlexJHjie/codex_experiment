@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "5f439f7e53341346d669d692a31b66bfb69233c0",
+  "title": "memory leak in inet_create",
+  "display-title": "memory leak in inet_create",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=162f7e6ca00000",
+      "c-reproducer": "/text?tag=ReproC&x=11853818a00000",
+      "kernel-config": "/text?tag=KernelConfig&x=61dd9e15a761691d",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=f49aa1de98363b6c5fba4637678d6b0ba3d18065",
+      "kernel-source-commit": "f49aa1de98363b6c5fba4637678d6b0ba3d18065",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/8285069f89c9942f65ce760a8f0a5a12254bfeeb",
+      "syzkaller-commit": "8285069f89c9942f65ce760a8f0a5a12254bfeeb",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=14f389f8a00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

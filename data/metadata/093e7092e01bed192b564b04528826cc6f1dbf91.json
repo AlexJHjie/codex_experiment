@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "093e7092e01bed192b564b04528826cc6f1dbf91",
+  "title": "BUG: pagefault on kernel address ADDR in non-whitelisted uaccess",
+  "display-title": "BUG: pagefault on kernel address ADDR in non-whitelisted uaccess",
+  "status": "fixed",
+  "subsystems": [
+    "media"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=112736eb400000",
+      "c-reproducer": "/text?tag=ReproC&x=14e2d82b400000",
+      "kernel-config": "/text?tag=KernelConfig&x=9384ecb1c973baed",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=5f21585384a4a69b8bfdd2cae7e3648ae805f57d",
+      "kernel-source-commit": "5f21585384a4a69b8bfdd2cae7e3648ae805f57d",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/8bd6bd63656d411729c450d452e1355b42adf900",
+      "syzkaller-commit": "8bd6bd63656d411729c450d452e1355b42adf900",
+      "compiler-description": "gcc (GCC) 8.0.1 20180413 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=13047825400000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

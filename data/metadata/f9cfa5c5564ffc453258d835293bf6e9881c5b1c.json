@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "f9cfa5c5564ffc453258d835293bf6e9881c5b1c",
+  "title": "general protection fault in sctp_sched_rr_dequeue",
+  "display-title": "general protection fault in sctp_sched_rr_dequeue",
+  "status": "fixed",
+  "subsystems": [
+    "sctp"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=11cd9b03200000",
+      "c-reproducer": "/text?tag=ReproC&x=127de8e7200000",
+      "kernel-config": "/text?tag=KernelConfig&x=872be05707464aaa",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=63bdf4284c38a48af21745ceb148a087b190cd21",
+      "kernel-source-commit": "63bdf4284c38a48af21745ceb148a087b190cd21",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/16559f86f52b7da53f9156685e32dde788dbe371",
+      "syzkaller-commit": "16559f86f52b7da53f9156685e32dde788dbe371",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12b3c633200000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

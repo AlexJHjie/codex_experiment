@@ -25,7 +25,6 @@ from ..platform.src.syzrun.config import load_project_env
 WORK_DIR = ROOT/'work'
 RUNS_DIR = WORK_DIR/'runs'
 PROJECT_LOG_DIR = WORK_DIR/'logs'
-OUTPUTS_NAME = "outputs-multiround"
 
 PROMPT = '''Repair this Linux kernel failure. This is a single, independent case.
 
@@ -396,15 +395,12 @@ def start_attempt(case, *, oracle_enabled=False):
             progress = read_object(run/'progress.json')
             if not metrics['rounds'] and progress:
                 metrics['rounds'] = progress.get('rounds', [])
-            # Export only an archived, validated candidate, never an unvalidated edit.
+            # Record only an archived, validated candidate, never an unvalidated edit.
             candidates = sorted((run/'rounds').glob('*/candidate.patch'))
             if candidates:
                 patch = candidates[-1].read_bytes()
-                outputs = ROOT/OUTPUTS_NAME
-                outputs.mkdir(exist_ok=True)
-                (outputs/f'{case}.patch').write_bytes(patch)
                 metrics['patch_sha256'] = hashlib.sha256(patch).hexdigest()
-                metrics['patch_path'] = str(outputs/f'{case}.patch')
+                metrics['patch_path'] = str(candidates[-1])
             metrics['source_cleanup'] = cleanup_case_source(run)
             runtime.cleanup_builds()
         except OSError as exc:

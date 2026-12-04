@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "1bef50bdd9622a1969608d1090b2b4a588d0c6ac",
+  "title": "KASAN: null-ptr-deref Read in filp_close",
+  "display-title": "KASAN: null-ptr-deref Read in filp_close",
+  "status": "fixed",
+  "subsystems": [
+    "fs"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=10e1a00b500000",
+      "c-reproducer": "/text?tag=ReproC&x=1128e41f500000",
+      "kernel-config": "/text?tag=KernelConfig&x=db720fe37a6a41d8",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=5e60366d56c630e32befce7ef05c569e04391ca3",
+      "kernel-source-commit": "5e60366d56c630e32befce7ef05c569e04391ca3",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/04201c0669446145fd9c347c5538da0ca13ff29b",
+      "syzkaller-commit": "04201c0669446145fd9c347c5538da0ca13ff29b",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1402eadf500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

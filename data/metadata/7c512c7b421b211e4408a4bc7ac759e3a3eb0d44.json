@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "7c512c7b421b211e4408a4bc7ac759e3a3eb0d44",
+  "title": "memory leak in qrtr_create",
+  "display-title": "memory leak in qrtr_create",
+  "status": "fixed",
+  "subsystems": [
+    "arm-msm",
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in qrtr_create",
+      "syz-reproducer": "/text?tag=ReproSyz&x=103c58a0d00000",
+      "c-reproducer": "/text?tag=ReproC&x=1040bc54d00000",
+      "kernel-config": "/text?tag=KernelConfig&x=e7e6ee96c9292f22",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=13391c60da3308ed9980de0168f74cce6c62ac1d",
+      "kernel-source-commit": "13391c60da3308ed9980de0168f74cce6c62ac1d",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/55a7d4dfd9532ea2839895ddd562d1f9253f46d2",
+      "syzkaller-commit": "55a7d4dfd9532ea2839895ddd562d1f9253f46d2",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=14f87d44d00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

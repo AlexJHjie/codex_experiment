@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "f1d54f488af5e3967ea8e664e514cb1c2820db45",
+  "title": "kernel BUG in __clear_extent_bit",
+  "display-title": "kernel BUG in __clear_extent_bit",
+  "status": "fixed",
+  "subsystems": [
+    "btrfs"
+  ],
+  "crashes": [
+    {
+      "title": "kernel BUG in __clear_extent_bit",
+      "syz-reproducer": "/text?tag=ReproSyz&x=103324e3880000",
+      "c-reproducer": "/text?tag=ReproC&x=12e7e1c9880000",
+      "kernel-config": "/text?tag=KernelConfig&x=8d01b6e3197974dd",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=c3eb11fbb826879be773c137f281569efce67aa8",
+      "kernel-source-commit": "c3eb11fbb826879be773c137f281569efce67aa8",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/74a66371788c1eb22bde25c9c422c7754596d7f5",
+      "syzkaller-commit": "74a66371788c1eb22bde25c9c422c7754596d7f5",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=121dc93d880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

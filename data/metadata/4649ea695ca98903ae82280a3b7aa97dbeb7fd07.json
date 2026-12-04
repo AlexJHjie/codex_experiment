@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "4649ea695ca98903ae82280a3b7aa97dbeb7fd07",
+  "title": "general protection fault in nexthop_is_blackhole",
+  "display-title": "general protection fault in nexthop_is_blackhole",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=14d75e39900000",
+      "c-reproducer": "/text?tag=ReproC&x=12aea519900000",
+      "kernel-config": "/text?tag=KernelConfig&x=bb68b9e8a8cc842f",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=c3d8f220d01220a5b253e422be407d068dc65511",
+      "kernel-source-commit": "c3d8f220d01220a5b253e422be407d068dc65511",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/cef5ae6814696260ff58c538a1b6044af90c5979",
+      "syzkaller-commit": "cef5ae6814696260ff58c538a1b6044af90c5979",
+      "compiler-description": "clang version 10.0.0 (https://github.com/llvm/llvm-project/ c2443155a0fb245c8f17f2c1c72b6ea391e86e81)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1671e90e900000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

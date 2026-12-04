@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "bf3e592d3ed61b8f86b8ffba072adcde5485a5f6",
+  "title": "inconsistent lock state in kmem_cache_alloc",
+  "display-title": "inconsistent lock state in kmem_cache_alloc",
+  "status": "fixed",
+  "subsystems": [
+    "io-uring"
+  ],
+  "crashes": [
+    {
+      "title": "inconsistent lock state in kmem_cache_alloc",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1020566c880000",
+      "c-reproducer": "/text?tag=ReproC&x=104819e4880000",
+      "kernel-config": "/text?tag=KernelConfig&x=7db7ad17eb14cb7",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=105a36f3694edc680f3e9318cdd3c03722e42554",
+      "kernel-source-commit": "105a36f3694edc680f3e9318cdd3c03722e42554",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/0042f2b4c00ce1ceeaa44a0147909fe3a6f86c5c",
+      "syzkaller-commit": "0042f2b4c00ce1ceeaa44a0147909fe3a6f86c5c",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12f56188880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

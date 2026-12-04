@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "0084fd109a7a10011e183a357715c91cff2cacb0",
+  "title": "WARNING in alloc_pages_vma",
+  "display-title": "WARNING in alloc_pages_vma",
+  "status": "fixed",
+  "subsystems": [
+    "mm"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=10f7ec15400000",
+      "c-reproducer": "/text?tag=ReproC&x=14b6796d400000",
+      "kernel-config": "/text?tag=KernelConfig&x=b9cc5a440391cbfd",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=cf76c364a1e1e5224af80edf70a1e3023e1fcf8c",
+      "kernel-source-commit": "cf76c364a1e1e5224af80edf70a1e3023e1fcf8c",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/3ab38479ab60b50d5b27332bd001c78382877ecd",
+      "syzkaller-commit": "3ab38479ab60b50d5b27332bd001c78382877ecd",
+      "compiler-description": "gcc (GCC) 8.0.1 20180413 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=157e88b3400000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "7f34dec8b4c3be61baad2f552b05d2011d64ae87",
+  "title": "UBSAN: shift-out-of-bounds in std_validate",
+  "display-title": "UBSAN: shift-out-of-bounds in std_validate",
+  "status": "fixed",
+  "subsystems": [
+    "media"
+  ],
+  "crashes": [
+    {
+      "title": "UBSAN: shift-out-of-bounds in std_validate",
+      "syz-reproducer": "/text?tag=ReproSyz&x=12166d58d00000",
+      "c-reproducer": "/text?tag=ReproC&x=14dfc294d00000",
+      "kernel-config": "/text?tag=KernelConfig&x=41e68e7e8a23ad09",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=1e2a199f6ccdc15cf111d68d212e2fd4ce65682e",
+      "kernel-source-commit": "1e2a199f6ccdc15cf111d68d212e2fd4ce65682e",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/63631df1539816bc62c7be40779c5f3e23b23b2f",
+      "syzkaller-commit": "63631df1539816bc62c7be40779c5f3e23b23b2f",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=149de968d00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

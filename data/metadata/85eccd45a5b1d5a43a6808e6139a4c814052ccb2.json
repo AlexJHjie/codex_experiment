@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "85eccd45a5b1d5a43a6808e6139a4c814052ccb2",
+  "title": "UBSAN: array-index-out-of-bounds in alg_bind",
+  "display-title": "UBSAN: array-index-out-of-bounds in alg_bind",
+  "status": "fixed",
+  "subsystems": [
+    "crypto"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=145afc2c500000",
+      "c-reproducer": "/text?tag=ReproC&x=141ad11a500000",
+      "kernel-config": "/text?tag=KernelConfig&x=e791ddf0875adf65",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=3cea11cd5e3b00d91caf0b4730194039b45c5891",
+      "kernel-source-commit": "3cea11cd5e3b00d91caf0b4730194039b45c5891",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/8bc4594f832068a30c0eff44d468311780057d1f",
+      "syzkaller-commit": "8bc4594f832068a30c0eff44d468311780057d1f",
+      "compiler-description": "clang version 11.0.0 (https://github.com/llvm/llvm-project.git ca2dcbd030eadbf0aa9b660efe864ff08af6e18b)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=142a1cfa500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

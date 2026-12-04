@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "4157935be2e32fae6b62aa95bb0a08b07160b986",
+  "title": "general protection fault in ntfs_update_mftmirr",
+  "display-title": "general protection fault in ntfs_update_mftmirr",
+  "status": "fixed",
+  "subsystems": [
+    "ntfs3"
+  ],
+  "crashes": [
+    {
+      "title": "general protection fault in ntfs_update_mftmirr",
+      "syz-reproducer": "/text?tag=ReproSyz&x=175b13c0f00000",
+      "c-reproducer": "/text?tag=ReproC&x=1502f854f00000",
+      "kernel-config": "/text?tag=KernelConfig&x=4cdc9619f45633df",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=b253435746d9a4a701b5f09211b9c14d3370d0da",
+      "kernel-source-commit": "b253435746d9a4a701b5f09211b9c14d3370d0da",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/d4befee155c308c896933484e16a54b9e3290ee8",
+      "syzkaller-commit": "d4befee155c308c896933484e16a54b9e3290ee8",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=14faabd0f00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

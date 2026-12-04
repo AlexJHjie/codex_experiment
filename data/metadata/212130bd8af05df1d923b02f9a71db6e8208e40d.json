@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "212130bd8af05df1d923b02f9a71db6e8208e40d",
+  "title": "possible deadlock in blkdev_put",
+  "display-title": "possible deadlock in blkdev_put (3)",
+  "status": "fixed",
+  "subsystems": [
+    "block"
+  ],
+  "crashes": [
+    {
+      "title": "possible deadlock in blkdev_put",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1704bd29700000",
+      "c-reproducer": "/text?tag=ReproC&x=14f78d41700000",
+      "kernel-config": "/text?tag=KernelConfig&x=aba0ab2928a512c2",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=f0e18b03fcafd8344539101f564ae358950ae892",
+      "kernel-source-commit": "f0e18b03fcafd8344539101f564ae358950ae892",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/9e8eaa75a18a5cf8102e862be692c0781759e51b",
+      "syzkaller-commit": "9e8eaa75a18a5cf8102e862be692c0781759e51b",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=157c4ca9700000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

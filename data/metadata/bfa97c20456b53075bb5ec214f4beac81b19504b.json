@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "bfa97c20456b53075bb5ec214f4beac81b19504b",
+  "title": "memory leak in nfcmrvl_nci_register_dev",
+  "display-title": "memory leak in nfcmrvl_nci_register_dev",
+  "status": "fixed",
+  "subsystems": [
+    "usb"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=119df6a3500000",
+      "c-reproducer": "/text?tag=ReproC&x=1147e40b500000",
+      "kernel-config": "/text?tag=KernelConfig&x=f182e38c52a35dc6",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=dea8dcf2a9fa8cc540136a6cd885c3beece16ec3",
+      "kernel-source-commit": "dea8dcf2a9fa8cc540136a6cd885c3beece16ec3",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/8259d56c46408d79f7a64443f7c25dcafb1cdc45",
+      "syzkaller-commit": "8259d56c46408d79f7a64443f7c25dcafb1cdc45",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1462942b500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "64182208616de0ae5ebd9b1652cb213485d61fce",
+  "title": "memory leak in nfc_genl_se_io",
+  "display-title": "memory leak in nfc_genl_se_io",
+  "status": "fixed",
+  "subsystems": [
+    "net",
+    "nfc"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in nfc_genl_se_io",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1273b13f480000",
+      "c-reproducer": "/text?tag=ReproC&x=1223934f480000",
+      "kernel-config": "/text?tag=KernelConfig&x=74b547d21d6e842b",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=ceaa837f96adb69c0df0397937cd74991d5d821a",
+      "kernel-source-commit": "ceaa837f96adb69c0df0397937cd74991d5d821a",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/4d66ad72335dded5c9a6652adf7b767b2dbd1de4",
+      "syzkaller-commit": "4d66ad72335dded5c9a6652adf7b767b2dbd1de4",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=14eff957480000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

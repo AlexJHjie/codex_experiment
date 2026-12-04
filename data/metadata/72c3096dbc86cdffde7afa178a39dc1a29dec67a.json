@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "72c3096dbc86cdffde7afa178a39dc1a29dec67a",
+  "title": "possible deadlock in do_user_addr_fault",
+  "display-title": "possible deadlock in do_user_addr_fault",
+  "status": "fixed",
+  "subsystems": [
+    "exfat"
+  ],
+  "crashes": [
+    {
+      "title": "possible deadlock in do_user_addr_fault",
+      "syz-reproducer": "/text?tag=ReproSyz&x=144ccf79280000",
+      "c-reproducer": "/text?tag=ReproC&x=135fab79280000",
+      "kernel-config": "/text?tag=KernelConfig&x=3c980bfe8b399968",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=f8dba31b0a826e691949cd4fdfa5c30defaac8c5",
+      "kernel-source-commit": "f8dba31b0a826e691949cd4fdfa5c30defaac8c5",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/a4ae4f428721da42ac15f07d6f3b54584dedee27",
+      "syzkaller-commit": "a4ae4f428721da42ac15f07d6f3b54584dedee27",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=13ba1a7d280000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

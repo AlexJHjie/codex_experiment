@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "e2fdad19640cdf94dec600b3c67260b6095e5f7d",
+  "title": "KASAN: slab-out-of-bounds Read in io_uring_show_fdinfo",
+  "display-title": "KASAN: slab-out-of-bounds Read in io_uring_show_fdinfo",
+  "status": "fixed",
+  "subsystems": [
+    "io-uring"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: use-after-free Read in io_uring_show_fdinfo",
+      "syz-reproducer": "/text?tag=ReproSyz&x=108b448a880000",
+      "c-reproducer": "/text?tag=ReproC&x=13a0403a880000",
+      "kernel-config": "/text?tag=KernelConfig&x=e2021a61197ebe02",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=a6afa4199d3d038fbfdff5511f7523b0e30cb774",
+      "kernel-source-commit": "a6afa4199d3d038fbfdff5511f7523b0e30cb774",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/aea5da898f473385f3b66c94f8aa49ca9a1c9744",
+      "syzkaller-commit": "aea5da898f473385f3b66c94f8aa49ca9a1c9744",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12d6807c880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

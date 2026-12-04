@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "1bb51491ca5df96a5f724899d1dbb87afda61419",
+  "title": "KASAN: slab-use-after-free Read in hci_conn_hash_flush",
+  "display-title": "KASAN: slab-use-after-free Read in hci_conn_hash_flush",
+  "status": "fixed",
+  "subsystems": [
+    "bluetooth"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: slab-use-after-free Read in hci_conn_hash_flush",
+      "syz-reproducer": "/text?tag=ReproSyz&x=121cf70c280000",
+      "c-reproducer": "/text?tag=ReproC&x=12ace9d8280000",
+      "kernel-config": "/text?tag=KernelConfig&x=d56ffc213bf6bf4a",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=58390c8ce1bddb6c623f62e7ed36383e7fa5c02f",
+      "kernel-source-commit": "58390c8ce1bddb6c623f62e7ed36383e7fa5c02f",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/62df2017e3b1edd786a4c737bd4ccba2b4581d88",
+      "syzkaller-commit": "62df2017e3b1edd786a4c737bd4ccba2b4581d88",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1770f3c8280000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

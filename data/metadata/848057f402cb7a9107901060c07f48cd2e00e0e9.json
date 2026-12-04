@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "848057f402cb7a9107901060c07f48cd2e00e0e9",
+  "title": "memory leak in __proc_create",
+  "display-title": "memory leak in __proc_create",
+  "status": "fixed",
+  "subsystems": [
+    "scsi",
+    "usb"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in __proc_create",
+      "syz-reproducer": "/text?tag=ReproSyz&x=17500b98c80000",
+      "kernel-config": "/text?tag=KernelConfig&x=337fc5840f41dbbe",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=8ca09d5fa3549d142c2080a72a4c70ce389163cd",
+      "kernel-source-commit": "8ca09d5fa3549d142c2080a72a4c70ce389163cd",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/ffaa5c552d93a977259a79c7a485b18f7235a71c",
+      "syzkaller-commit": "ffaa5c552d93a977259a79c7a485b18f7235a71c",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=115582ccc80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "a59816f87c8e514d1b5ed891ae85341fbef1e553",
+  "title": "KASAN: use-after-free Read in bio_poll",
+  "display-title": "KASAN: use-after-free Read in bio_poll",
+  "status": "fixed",
+  "subsystems": [
+    "block"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: use-after-free Read in bio_poll",
+      "syz-reproducer": "/text?tag=ReproSyz&x=12311571f00000",
+      "c-reproducer": "/text?tag=ReproC&x=177a2e86f00000",
+      "kernel-config": "/text?tag=KernelConfig&x=79caa0035f59d385",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=c5eb0a61238dd6faf37f58c9ce61c9980aaffd7a",
+      "kernel-source-commit": "c5eb0a61238dd6faf37f58c9ce61c9980aaffd7a",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/8b277b8e2ac2f385eec24532a4786cc4ad12e9ae",
+      "syzkaller-commit": "8b277b8e2ac2f385eec24532a4786cc4ad12e9ae",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=15aac0faf00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "cfec079d55325bc20e929c60cc2dca149448f9b1",
+  "title": "memory leak in watch_queue_set_size",
+  "display-title": "memory leak in watch_queue_set_size",
+  "status": "fixed",
+  "subsystems": [
+    "kernel"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in watch_queue_set_size",
+      "syz-reproducer": "/text?tag=ReproSyz&x=15dc9c95700000",
+      "c-reproducer": "/text?tag=ReproC&x=15dd7871700000",
+      "kernel-config": "/text?tag=KernelConfig&x=6c80259f3b3fdf91",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=34e047aa16c0123bbae8e2f6df33e5ecc1f56601",
+      "kernel-source-commit": "34e047aa16c0123bbae8e2f6df33e5ecc1f56601",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/e2d91b1d0dd8c8b4760986ec8114469246022bb8",
+      "syzkaller-commit": "e2d91b1d0dd8c8b4760986ec8114469246022bb8",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=16bccd33700000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

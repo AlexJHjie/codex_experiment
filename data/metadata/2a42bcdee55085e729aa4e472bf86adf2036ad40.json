@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "2a42bcdee55085e729aa4e472bf86adf2036ad40",
+  "title": "BUG: Dentry still in use [unmount of hugetlbfs hugetlbfs]",
+  "display-title": "BUG: Dentry still in use [unmount of hugetlbfs hugetlbfs]",
+  "status": "fixed",
+  "subsystems": [
+    "fs"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=155b6009a00000",
+      "c-reproducer": "/text?tag=ReproC&x=16c16121a00000",
+      "kernel-config": "/text?tag=KernelConfig&x=d16883d6c7f0d717",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=9e0babf2c06c73cda2c0cd37a1653d823adb40ec",
+      "kernel-source-commit": "9e0babf2c06c73cda2c0cd37a1653d823adb40ec",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/442206d76b974cca2d83ec763d4cf5ee829eb7d6",
+      "syzkaller-commit": "442206d76b974cca2d83ec763d4cf5ee829eb7d6",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=115210c6a00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

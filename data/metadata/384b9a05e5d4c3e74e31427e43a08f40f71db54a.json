@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "384b9a05e5d4c3e74e31427e43a08f40f71db54a",
+  "title": "KASAN: slab-use-after-free Read in afs_dynroot_test_super",
+  "display-title": "KASAN: slab-use-after-free Read in afs_dynroot_test_super",
+  "status": "fixed",
+  "subsystems": [
+    "afs"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: slab-use-after-free Read in afs_dynroot_test_super",
+      "syz-reproducer": "/text?tag=ReproSyz&x=115b0c70680000",
+      "c-reproducer": "/text?tag=ReproC&x=170267b7a80000",
+      "kernel-config": "/text?tag=KernelConfig&x=4940ad7c14cda5c7",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=1c59d383390f970b891b503b7f79b63a02db2ec5",
+      "kernel-source-commit": "1c59d383390f970b891b503b7f79b63a02db2ec5",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/7ba13a158b1ad89a23920bb64208ba34fed27b08",
+      "syzkaller-commit": "7ba13a158b1ad89a23920bb64208ba34fed27b08",
+      "compiler-description": "Debian clang version 15.0.6, GNU ld (GNU Binutils for Debian) 2.40",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=14f87cc0680000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "c7c63c2548579c7e4718d2f8bc079a6e152e4ac8",
+  "title": "KASAN: use-after-free Read in nf_hook_entries_grow",
+  "display-title": "KASAN: use-after-free Read in nf_hook_entries_grow",
+  "status": "fixed",
+  "subsystems": [
+    "netfilter"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: use-after-free Read in nf_hook_entries_grow",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1781a643b00000",
+      "c-reproducer": "/text?tag=ReproC&x=15130199b00000",
+      "kernel-config": "/text?tag=KernelConfig&x=10f3f669b8093e95",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=9eaa88c7036eda3f6c215f87ca693594cf90559b",
+      "kernel-source-commit": "9eaa88c7036eda3f6c215f87ca693594cf90559b",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/44068e196185e2f5a7c94629b6245cdde008b140",
+      "syzkaller-commit": "44068e196185e2f5a7c94629b6245cdde008b140",
+      "compiler-description": "Debian clang version 11.0.1-2, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=126dd47eb00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

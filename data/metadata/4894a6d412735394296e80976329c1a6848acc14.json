@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "4894a6d412735394296e80976329c1a6848acc14",
+  "title": "KASAN: invalid-free in init_file",
+  "display-title": "KASAN: invalid-free in init_file",
+  "status": "fixed",
+  "subsystems": [
+    "overlayfs"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: invalid-free in init_file",
+      "syz-reproducer": "/text?tag=ReproSyz&x=130a5670a80000",
+      "c-reproducer": "/text?tag=ReproC&x=11aac680a80000",
+      "kernel-config": "/text?tag=KernelConfig&x=33c8c2baba1cfc7e",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=1ef6663a587ba3e57dc5065a477db1c64481eedd",
+      "kernel-source-commit": "1ef6663a587ba3e57dc5065a477db1c64481eedd",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/4cd5bb25a2752a9a5b25597d1da34656681f07a6",
+      "syzkaller-commit": "4cd5bb25a2752a9a5b25597d1da34656681f07a6",
+      "compiler-description": "Debian clang version 15.0.7, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12a091bf280000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

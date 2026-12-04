@@ -1,0 +1,6 @@
+{
+  "case_id": "e0083a52ae0eb23d3186173d403646079b45c715",
+  "files": [
+    "drivers/usb/core/hcd.c"
+  ]
+}

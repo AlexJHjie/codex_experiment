@@ -1,0 +1,8 @@
+{
+  "case_id": "14f3125f37b7c76896b25c222159f6c205ff7e08",
+  "files": [
+    "net/wireless/core.h",
+    "net/wireless/nl80211.c",
+    "net/wireless/util.c"
+  ]
+}

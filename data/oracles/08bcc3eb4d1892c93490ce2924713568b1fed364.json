@@ -1,0 +1,7 @@
+{
+  "case_id": "08bcc3eb4d1892c93490ce2924713568b1fed364",
+  "files": [
+    "fs/f2fs/f2fs.h",
+    "fs/f2fs/inline.c"
+  ]
+}

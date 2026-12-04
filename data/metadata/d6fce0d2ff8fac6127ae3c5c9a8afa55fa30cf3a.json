@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "d6fce0d2ff8fac6127ae3c5c9a8afa55fa30cf3a",
+  "title": "general protection fault in ieee80211_subif_start_xmit",
+  "display-title": "general protection fault in ieee80211_subif_start_xmit",
+  "status": "fixed",
+  "subsystems": [
+    "wireless"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1229d0fd500000",
+      "c-reproducer": "/text?tag=ReproC&x=11a963d1500000",
+      "kernel-config": "/text?tag=KernelConfig&x=b81aff78c272da44",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=80145ac2f739558e66bd8789df3414bc0e111c58",
+      "kernel-source-commit": "80145ac2f739558e66bd8789df3414bc0e111c58",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/e34b696c0d7c04dbc824dee8b5123969bbca19b7",
+      "syzkaller-commit": "e34b696c0d7c04dbc824dee8b5123969bbca19b7",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=15193615500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "4b5b6bdc090752dbcdd7e220a4703fed752cdfe7",
+  "title": "general protection fault in nilfs_clear_dirty_page",
+  "display-title": "general protection fault in nilfs_clear_dirty_page",
+  "status": "fixed",
+  "subsystems": [
+    "nilfs"
+  ],
+  "crashes": [
+    {
+      "title": "general protection fault in nilfs_clear_dirty_page",
+      "syz-reproducer": "/text?tag=ReproSyz&x=13e9d48b280000",
+      "c-reproducer": "/text?tag=ReproC&x=12d7fa63280000",
+      "kernel-config": "/text?tag=KernelConfig&x=7474de833c217bf4",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=022ce8862dff83c859089cd14bc4dca0733e2f90",
+      "kernel-source-commit": "022ce8862dff83c859089cd14bc4dca0733e2f90",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/49519f067f7fc9bfbf869e6851a4d398a9f7863f",
+      "syzkaller-commit": "49519f067f7fc9bfbf869e6851a4d398a9f7863f",
+      "compiler-description": "Debian clang version 15.0.7, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12b59663280000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

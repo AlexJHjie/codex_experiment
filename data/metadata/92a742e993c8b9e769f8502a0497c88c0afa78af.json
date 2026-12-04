@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "92a742e993c8b9e769f8502a0497c88c0afa78af",
+  "title": "memory leak in gs_usb_probe",
+  "display-title": "memory leak in gs_usb_probe",
+  "status": "fixed",
+  "subsystems": [
+    "can",
+    "usb"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in gs_usb_probe",
+      "syz-reproducer": "/text?tag=ReproSyz&x=12e96e1d700000",
+      "c-reproducer": "/text?tag=ReproC&x=12f8b513700000",
+      "kernel-config": "/text?tag=KernelConfig&x=9ca2a67ddb20027f",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=52deda9551a01879b3562e7b41748e85c591f14c",
+      "kernel-source-commit": "52deda9551a01879b3562e7b41748e85c591f14c",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/89bc860804252dbacb8c2bea60b9204859f4afd7",
+      "syzkaller-commit": "89bc860804252dbacb8c2bea60b9204859f4afd7",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=11b6732b700000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

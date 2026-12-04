@@ -1,0 +1,6 @@
+{
+  "case_id": "6922c8c31f1fdd120d1cef3f58b319b6dd1d8c00",
+  "files": [
+    "drivers/misc/vmw_vmci/vmci_queue_pair.c"
+  ]
+}

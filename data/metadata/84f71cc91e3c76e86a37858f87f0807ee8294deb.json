@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "84f71cc91e3c76e86a37858f87f0807ee8294deb",
+  "title": "memory leak in bcsp_recv",
+  "display-title": "memory leak in bcsp_recv",
+  "status": "fixed",
+  "subsystems": [
+    "bluetooth"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=143fcb8aa00000",
+      "c-reproducer": "/text?tag=ReproC&x=137bd84ca00000",
+      "kernel-config": "/text?tag=KernelConfig&x=61dd9e15a761691d",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=c50bbf615f2f0028ad1771506ef8807130ccc2ce",
+      "kernel-source-commit": "c50bbf615f2f0028ad1771506ef8807130ccc2ce",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/85c573157db1baae51178263fe3289c8329e6dc2",
+      "syzkaller-commit": "85c573157db1baae51178263fe3289c8329e6dc2",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=11fd0c9aa00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

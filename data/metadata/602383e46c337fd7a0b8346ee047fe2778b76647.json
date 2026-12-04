@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "602383e46c337fd7a0b8346ee047fe2778b76647",
+  "title": "possible deadlock in send_sigurg",
+  "display-title": "possible deadlock in send_sigurg (2)",
+  "status": "fixed",
+  "subsystems": [
+    "fs"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=15197862500000",
+      "c-reproducer": "/text?tag=ReproC&x=13c59f6c500000",
+      "kernel-config": "/text?tag=KernelConfig&x=61033507391c77ff",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=4ef8451b332662d004df269d4cdeb7d9f31419b5",
+      "kernel-source-commit": "4ef8451b332662d004df269d4cdeb7d9f31419b5",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/cba33199be220cbf61f7c0c8223d88a25a913d6f",
+      "syzkaller-commit": "cba33199be220cbf61f7c0c8223d88a25a913d6f",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=128f3e1a500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

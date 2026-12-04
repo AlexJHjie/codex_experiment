@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "5d48b50ed679f22d7d4a4b578da8559d34b104ac",
+  "title": "general protection fault in percpu_ref_put",
+  "display-title": "general protection fault in percpu_ref_put",
+  "status": "fixed",
+  "subsystems": [
+    "cgroups"
+  ],
+  "crashes": [
+    {
+      "title": "general protection fault in percpu_ref_put",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1395c6f1300000",
+      "c-reproducer": "/text?tag=ReproC&x=11568cad300000",
+      "kernel-config": "/text?tag=KernelConfig&x=ccfb8533b1cbe3b1",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=4357f03d6611753936e4d52fc251b54a6afb1b54",
+      "kernel-source-commit": "4357f03d6611753936e4d52fc251b54a6afb1b54",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/70b76c1d627711cc3ef109af16d6cb7429a61fe3",
+      "syzkaller-commit": "70b76c1d627711cc3ef109af16d6cb7429a61fe3",
+      "compiler-description": "Debian clang version 11.0.1-2, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=124eb1f3300000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

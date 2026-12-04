@@ -1,0 +1,4 @@
+{
+  "repro.syz": "/text?tag=ReproSyz&x=158c0fa2a80000",
+  "crash.report": "/text?tag=CrashReport&x=11c4f646a80000"
+}

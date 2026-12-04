@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "c94c1c23e829d5ac97995d51219f0c5a0cd1fa54",
+  "title": "memory leak in mcba_usb_probe",
+  "display-title": "memory leak in mcba_usb_probe",
+  "status": "fixed",
+  "subsystems": [
+    "usb"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=14fe2b9b500000",
+      "c-reproducer": "/text?tag=ReproC&x=13bd2287500000",
+      "kernel-config": "/text?tag=KernelConfig&x=37c889fb8b2761af",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=467f8165a2b0e6accf3d0dd9c8089b1dbde29f7f",
+      "kernel-source-commit": "467f8165a2b0e6accf3d0dd9c8089b1dbde29f7f",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/04201c0669446145fd9c347c5538da0ca13ff29b",
+      "syzkaller-commit": "04201c0669446145fd9c347c5538da0ca13ff29b",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=10ae7923500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

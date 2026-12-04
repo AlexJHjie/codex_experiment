@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "cdc284a3166b0aa5c8797071e971fd0606769e61",
+  "title": "memory leak in virtual_ncidev_write",
+  "display-title": "memory leak in virtual_ncidev_write",
+  "status": "fixed",
+  "subsystems": [
+    "net",
+    "nfc"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in virtual_ncidev_write",
+      "syz-reproducer": "/text?tag=ReproSyz&x=14bea8d9880000",
+      "c-reproducer": "/text?tag=ReproC&x=10015c4e880000",
+      "kernel-config": "/text?tag=KernelConfig&x=435fb8cdd395f932",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=cc675d22e422442f6d230654a55a5fc5682ea018",
+      "kernel-source-commit": "cc675d22e422442f6d230654a55a5fc5682ea018",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/3a127a3157fd19caabb023978737471213127590",
+      "syzkaller-commit": "3a127a3157fd19caabb023978737471213127590",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=144d2759880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

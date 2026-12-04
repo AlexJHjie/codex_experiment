@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "b54ce858dfdc3312ec8d2ad304d7002982b50ca6",
+  "title": "memory leak in gadget_setup",
+  "display-title": "memory leak in gadget_setup",
+  "status": "fixed",
+  "subsystems": [
+    "usb"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=16ead664500000",
+      "c-reproducer": "/text?tag=ReproC&x=16a44cc4500000",
+      "kernel-config": "/text?tag=KernelConfig&x=504c0405f28172a",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=96485e4462604744d66bf4301557d996d80b85eb",
+      "kernel-source-commit": "96485e4462604744d66bf4301557d996d80b85eb",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/4e740c00a474b578896830c7d27d90d9474364bb",
+      "syzkaller-commit": "4e740c00a474b578896830c7d27d90d9474364bb",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=17776040500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

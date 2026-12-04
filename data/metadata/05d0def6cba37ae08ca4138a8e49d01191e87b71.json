@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "05d0def6cba37ae08ca4138a8e49d01191e87b71",
+  "title": "memory leak in lapb_register",
+  "display-title": "memory leak in lapb_register",
+  "status": "fixed",
+  "subsystems": [
+    "x25"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=11ea4654a00000",
+      "c-reproducer": "/text?tag=ReproC&x=100f6f44a00000",
+      "kernel-config": "/text?tag=KernelConfig&x=61dd9e15a761691d",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=f49aa1de98363b6c5fba4637678d6b0ba3d18065",
+      "kernel-source-commit": "f49aa1de98363b6c5fba4637678d6b0ba3d18065",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/8285069f89c9942f65ce760a8f0a5a12254bfeeb",
+      "syzkaller-commit": "8285069f89c9942f65ce760a8f0a5a12254bfeeb",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1423518aa00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

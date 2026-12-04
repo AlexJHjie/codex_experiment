@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "b96fbfdb1cf23b90ac7ee98b9c66235110e4a943",
+  "title": "UBSAN: shift-out-of-bounds in sfq_init",
+  "display-title": "UBSAN: shift-out-of-bounds in sfq_init",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1136680f500000",
+      "c-reproducer": "/text?tag=ReproC&x=14383487500000",
+      "kernel-config": "/text?tag=KernelConfig&x=f7c39e7211134bc0",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=a409ed156a90093a03fe6a93721ddf4c591eac87",
+      "kernel-source-commit": "a409ed156a90093a03fe6a93721ddf4c591eac87",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/04201c0669446145fd9c347c5538da0ca13ff29b",
+      "syzkaller-commit": "04201c0669446145fd9c347c5538da0ca13ff29b",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=10d64333500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

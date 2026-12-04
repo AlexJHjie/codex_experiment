@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "17535f4bf5b322437f7c639b59161ce343fc55a9",
+  "title": "KASAN: null-ptr-deref Read in refcount_sub_and_test_checked",
+  "display-title": "KASAN: null-ptr-deref Read in refcount_sub_and_test_checked (2)",
+  "status": "fixed",
+  "subsystems": [
+    "media"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=16d20893400000",
+      "c-reproducer": "/text?tag=ReproC&x=118f5a2b400000",
+      "kernel-config": "/text?tag=KernelConfig&x=4a0a89f12ca9b0f5",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=ccda4af0f4b92f7b4c308d3acc262f4a7e3affad",
+      "kernel-source-commit": "ccda4af0f4b92f7b4c308d3acc262f4a7e3affad",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/5f5f6d14e80b8bd6b42db961118e902387716bcb",
+      "syzkaller-commit": "5f5f6d14e80b8bd6b42db961118e902387716bcb",
+      "compiler-description": "gcc (GCC) 8.0.1 20180413 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=101b826d400000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

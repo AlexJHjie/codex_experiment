@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "949ecf93b67ab1df8f890571d24ef9db50872c96",
+  "title": "unregister_netdevice: waiting for DEV to become free",
+  "display-title": "unregister_netdevice: waiting for DEV to become free (4)",
+  "status": "fixed",
+  "subsystems": [
+    "origin:upstream",
+    "fat",
+    "hfsplus",
+    "bfs",
+    "vfs",
+    "gfs2",
+    "udf",
+    "xfs",
+    "reiserfs",
+    "sysv",
+    "btrfs",
+    "f2fs",
+    "missing-backport",
+    "origin:upstream",
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=15859986900000",
+      "c-reproducer": "/text?tag=ReproC&x=1228fea1900000",
+      "kernel-config": "/text?tag=KernelConfig&x=bb68b9e8a8cc842f",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=18445bf405cb331117bc98427b1ba6f12418ad17",
+      "kernel-source-commit": "18445bf405cb331117bc98427b1ba6f12418ad17",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/e1c29030da37d46475ab5babe68abc4afe085799",
+      "syzkaller-commit": "e1c29030da37d46475ab5babe68abc4afe085799",
+      "compiler-description": "clang version 10.0.0 (https://github.com/llvm/llvm-project/ c2443155a0fb245c8f17f2c1c72b6ea391e86e81)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=14c6a929900000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

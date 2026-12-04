@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "d58fe2a53afa4ffbfaf3df368acb70d137e46c9f",
+  "title": "UBSAN: array-index-out-of-bounds in f2fs_iget",
+  "display-title": "UBSAN: array-index-out-of-bounds in f2fs_iget",
+  "status": "fixed",
+  "subsystems": [
+    "f2fs"
+  ],
+  "crashes": [
+    {
+      "title": "UBSAN: array-index-out-of-bounds in f2fs_iget",
+      "syz-reproducer": "/text?tag=ReproSyz&x=158c0fa2a80000",
+      "c-reproducer": "/text?tag=ReproC&x=151ccab6a80000",
+      "kernel-config": "/text?tag=KernelConfig&x=6d0f369ef5fb88c9",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=831fe284d8275987596b7d640518dddba5735f61",
+      "kernel-source-commit": "831fe284d8275987596b7d640518dddba5735f61",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/35d9ecc508aef508b67ee7986a7abb0864e74f8e",
+      "syzkaller-commit": "35d9ecc508aef508b67ee7986a7abb0864e74f8e",
+      "compiler-description": "Debian clang version 15.0.6, GNU ld (GNU Binutils for Debian) 2.40",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=11c4f646a80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "36a409539269df8733aaba8c3b36cf2fc7091cf7",
+  "title": "memory leak in regulatory_hint_core",
+  "display-title": "memory leak in regulatory_hint_core",
+  "status": "fixed",
+  "subsystems": [
+    "wireless"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in regulatory_hint_core",
+      "syz-reproducer": "/text?tag=ReproSyz&x=124b8de2880000",
+      "c-reproducer": "/text?tag=ReproC&x=12ae6a4a880000",
+      "kernel-config": "/text?tag=KernelConfig&x=d2f454d7d3b63980",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=aae703b02f92bde9264366c545e87cec451de471",
+      "kernel-source-commit": "aae703b02f92bde9264366c545e87cec451de471",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/b31320fc8f3519e40494f64ebf77c13d16284bfd",
+      "syzkaller-commit": "b31320fc8f3519e40494f64ebf77c13d16284bfd",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=125d9886880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

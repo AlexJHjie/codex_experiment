@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "4e787d7ede986c6bdabd8a46e10dcee11b5768c7",
+  "title": "memory leak in video_usercopy",
+  "display-title": "memory leak in video_usercopy",
+  "status": "fixed",
+  "subsystems": [
+    "media"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=14d18f9b500000",
+      "c-reproducer": "/text?tag=ReproC&x=106a2c13500000",
+      "kernel-config": "/text?tag=KernelConfig&x=37c889fb8b2761af",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=a409ed156a90093a03fe6a93721ddf4c591eac87",
+      "kernel-source-commit": "a409ed156a90093a03fe6a93721ddf4c591eac87",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/04201c0669446145fd9c347c5538da0ca13ff29b",
+      "syzkaller-commit": "04201c0669446145fd9c347c5538da0ca13ff29b",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=14122f17500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

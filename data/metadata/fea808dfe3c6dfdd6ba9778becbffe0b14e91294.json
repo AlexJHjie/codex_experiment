@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "fea808dfe3c6dfdd6ba9778becbffe0b14e91294",
+  "title": "memory leak in xskq_create",
+  "display-title": "memory leak in xskq_create",
+  "status": "fixed",
+  "subsystems": [
+    "bpf",
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1180a237500000",
+      "c-reproducer": "/text?tag=ReproC&x=114067cf500000",
+      "kernel-config": "/text?tag=KernelConfig&x=4305fa9ea70c7a9f",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=a68a0262abdaa251e12c53715f48e698a18ef402",
+      "kernel-source-commit": "a68a0262abdaa251e12c53715f48e698a18ef402",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/c090b4da255257841173fb4eb18c19d69b293180",
+      "syzkaller-commit": "c090b4da255257841173fb4eb18c19d69b293180",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1672cb9b500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

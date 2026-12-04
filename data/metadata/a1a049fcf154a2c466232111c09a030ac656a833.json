@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "a1a049fcf154a2c466232111c09a030ac656a833",
+  "title": "divide error in encrypt_packet",
+  "display-title": "divide error in encrypt_packet",
+  "status": "fixed",
+  "subsystems": [
+    "wireguard"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=16328aa1e00000",
+      "c-reproducer": "/text?tag=ReproC&x=1019aae6e00000",
+      "kernel-config": "/text?tag=KernelConfig&x=735296e4dd620b10",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=0bf999f9c5e74c7ecf9dafb527146601e5c848b9",
+      "kernel-source-commit": "0bf999f9c5e74c7ecf9dafb527146601e5c848b9",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/c5ed587f4af5e639f7373d8ebf10ac049cb9c71b",
+      "syzkaller-commit": "c5ed587f4af5e639f7373d8ebf10ac049cb9c71b",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=175cfc09e00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

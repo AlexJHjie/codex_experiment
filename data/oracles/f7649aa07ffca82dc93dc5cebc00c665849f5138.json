@@ -1,0 +1,9 @@
+{
+  "case_id": "f7649aa07ffca82dc93dc5cebc00c665849f5138",
+  "files": [
+    "security/keys/keyring.c",
+    "security/keys/proc.c",
+    "security/keys/request_key.c",
+    "security/keys/request_key_auth.c"
+  ]
+}

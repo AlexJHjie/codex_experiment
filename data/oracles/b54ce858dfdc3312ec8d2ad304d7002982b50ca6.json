@@ -1,0 +1,6 @@
+{
+  "case_id": "b54ce858dfdc3312ec8d2ad304d7002982b50ca6",
+  "files": [
+    "drivers/usb/gadget/legacy/raw_gadget.c"
+  ]
+}

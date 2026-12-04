@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "82136e2452d5e1ea212f5bf76fcd8db36512f981",
+  "title": "WARNING in erofs_iget",
+  "display-title": "WARNING in erofs_iget",
+  "status": "fixed",
+  "subsystems": [
+    "erofs",
+    "mm"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in erofs_iget",
+      "syz-reproducer": "/text?tag=ReproSyz&x=16fea393080000",
+      "c-reproducer": "/text?tag=ReproC&x=1501b0c5080000",
+      "kernel-config": "/text?tag=KernelConfig&x=892a57667b7af6cf",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=42cf58c272ee1dae902e8cc1166c246589abd1d8",
+      "kernel-source-commit": "42cf58c272ee1dae902e8cc1166c246589abd1d8",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/28811d0ac5274e8b3730fcf2ad0634d723fcd878",
+      "syzkaller-commit": "28811d0ac5274e8b3730fcf2ad0634d723fcd878",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1662e2f5080000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

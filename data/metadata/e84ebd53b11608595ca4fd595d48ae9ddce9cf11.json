@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "e84ebd53b11608595ca4fd595d48ae9ddce9cf11",
+  "title": "KASAN: slab-out-of-bounds Write in process_preds",
+  "display-title": "KASAN: slab-out-of-bounds Write in process_preds",
+  "status": "fixed",
+  "subsystems": [
+    "trace"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=10f76d6b800000",
+      "c-reproducer": "/text?tag=ReproC&x=169c4f1b800000",
+      "kernel-config": "/text?tag=KernelConfig&x=ef07076ec3277c56",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=b284d4d5a6785f8cd07eda2646a95782373cd01e",
+      "kernel-source-commit": "b284d4d5a6785f8cd07eda2646a95782373cd01e",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/8b8de4271424f3341b8a4c78e7d1856ba05a8632",
+      "syzkaller-commit": "8b8de4271424f3341b8a4c78e7d1856ba05a8632",
+      "compiler-description": "gcc (GCC) 8.0.1 20180301 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1280c83b800000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

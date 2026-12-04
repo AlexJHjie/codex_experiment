@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "75fe6df4627d7e49fca2e0a73dfc12f5fac4588f",
+  "title": "general protection fault in smc_setsockopt",
+  "display-title": "general protection fault in smc_setsockopt",
+  "status": "fixed",
+  "subsystems": [
+    "net",
+    "s390"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=13c6553b800000",
+      "c-reproducer": "/text?tag=ReproC&x=172bddbb800000",
+      "kernel-config": "/text?tag=KernelConfig&x=191a2635dcad1c46",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=83beed7b2b26f232d782127792dd0cd4362fdc41",
+      "kernel-source-commit": "83beed7b2b26f232d782127792dd0cd4362fdc41",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/ca03d6881a7d4c39ef72950dae72dbdbe886f959",
+      "syzkaller-commit": "ca03d6881a7d4c39ef72950dae72dbdbe886f959",
+      "compiler-description": "gcc (GCC) 8.0.1 20180413 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1537bd3b800000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

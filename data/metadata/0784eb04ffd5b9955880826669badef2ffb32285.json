@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "0784eb04ffd5b9955880826669badef2ffb32285",
+  "title": "general protection fault in btrfs_finish_ordered_extent",
+  "display-title": "general protection fault in btrfs_finish_ordered_extent",
+  "status": "fixed",
+  "subsystems": [
+    "btrfs"
+  ],
+  "crashes": [
+    {
+      "title": "general protection fault in btrfs_finish_ordered_extent",
+      "syz-reproducer": "/text?tag=ReproSyz&x=12f5014ca80000",
+      "c-reproducer": "/text?tag=ReproC&x=14f5adb0a80000",
+      "kernel-config": "/text?tag=KernelConfig&x=29fd3392a08741ef",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=3f01e9fed8454dcd89727016c3e5b2fbb8f8e50c",
+      "kernel-source-commit": "3f01e9fed8454dcd89727016c3e5b2fbb8f8e50c",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/d47e94ee5842166fa9b91e7affdeaa8dc4cfcd39",
+      "syzkaller-commit": "d47e94ee5842166fa9b91e7affdeaa8dc4cfcd39",
+      "compiler-description": "Debian clang version 15.0.7, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=16b15364a80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

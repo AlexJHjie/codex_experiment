@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "6922c8c31f1fdd120d1cef3f58b319b6dd1d8c00",
+  "title": "general protection fault in qp_release_pages",
+  "display-title": "general protection fault in qp_release_pages",
+  "status": "fixed",
+  "subsystems": [
+    "kernel"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=113937fb900000",
+      "c-reproducer": "/text?tag=ReproC&x=1049031b900000",
+      "kernel-config": "/text?tag=KernelConfig&x=c06bcf3cc963d91c",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=3dd0130f2430decf0cb001b452824515436986d2",
+      "kernel-source-commit": "3dd0130f2430decf0cb001b452824515436986d2",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/4a77ae0bdc5cd75ebe88ce7c896aae6bbf457a29",
+      "syzkaller-commit": "4a77ae0bdc5cd75ebe88ce7c896aae6bbf457a29",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=107c9cab900000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

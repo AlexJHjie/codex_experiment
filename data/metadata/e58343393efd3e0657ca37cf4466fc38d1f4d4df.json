@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "e58343393efd3e0657ca37cf4466fc38d1f4d4df",
+  "title": "general protection fault in release_udmabuf",
+  "display-title": "general protection fault in release_udmabuf",
+  "status": "fixed",
+  "subsystems": [
+    "dri",
+    "media"
+  ],
+  "crashes": [
+    {
+      "title": "general protection fault in release_udmabuf",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1601336b080000",
+      "c-reproducer": "/text?tag=ReproC&x=16d3292d080000",
+      "kernel-config": "/text?tag=KernelConfig&x=924833c12349a8c0",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=7ebfc85e2cd7b08f518b526173e9a33b56b3913b",
+      "kernel-source-commit": "7ebfc85e2cd7b08f518b526173e9a33b56b3913b",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/8dfcaa3d2828a113ae780da01f5f73ad64710e31",
+      "syzkaller-commit": "8dfcaa3d2828a113ae780da01f5f73ad64710e31",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=10a642d3080000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

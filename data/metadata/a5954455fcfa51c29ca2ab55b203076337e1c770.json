@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "a5954455fcfa51c29ca2ab55b203076337e1c770",
+  "title": "INFO: trying to register non-static key in __flush_work",
+  "display-title": "INFO: trying to register non-static key in __flush_work",
+  "status": "fixed",
+  "subsystems": [
+    "dri"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1174a1dd400000",
+      "c-reproducer": "/text?tag=ReproC&x=1336e38b400000",
+      "kernel-config": "/text?tag=KernelConfig&x=91a256823ef17263",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=5694cecdb092656a822287a6691aa7ce668c8160",
+      "kernel-source-commit": "5694cecdb092656a822287a6691aa7ce668c8160",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/8a41a0ad8ed91a6c7a65663b1bacaf6d79cde558",
+      "syzkaller-commit": "8a41a0ad8ed91a6c7a65663b1bacaf6d79cde558",
+      "compiler-description": "gcc (GCC) 8.0.1 20180413 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1268c93b400000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

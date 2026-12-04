@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "fe36c362e30b849dad0ab99e2d1f09b82fc72883",
+  "title": "memory leak in tcf_pedit_init",
+  "display-title": "memory leak in tcf_pedit_init",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in tcf_pedit_init",
+      "syz-reproducer": "/text?tag=ReproSyz&x=17f1b964280000",
+      "c-reproducer": "/text?tag=ReproC&x=12154054280000",
+      "kernel-config": "/text?tag=KernelConfig&x=5046ebeca744dd40",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=22b8cc3e78f5448b4c5df00303817a9137cd663f",
+      "kernel-source-commit": "22b8cc3e78f5448b4c5df00303817a9137cd663f",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/62df2017e3b1edd786a4c737bd4ccba2b4581d88",
+      "syzkaller-commit": "62df2017e3b1edd786a4c737bd4ccba2b4581d88",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=17f859d7c80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "1665a0a4a1d6d4d3f61624353f8a9e5dbfff67bd",
+  "title": "possible deadlock in __inet_inherit_port",
+  "display-title": "possible deadlock in __inet_inherit_port",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "possible deadlock in __inet_inherit_port",
+      "syz-reproducer": "/text?tag=ReproSyz&x=129b286e880000",
+      "c-reproducer": "/text?tag=ReproC&x=174de265880000",
+      "kernel-config": "/text?tag=KernelConfig&x=24d192d47d02d9e1",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=81ac25651a62c958bb0e074e0d4e25060ea557dd",
+      "kernel-source-commit": "81ac25651a62c958bb0e074e0d4e25060ea557dd",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/4ba8ab94b872006785aeb11e8c22c9dd578b3d1e",
+      "syzkaller-commit": "4ba8ab94b872006785aeb11e8c22c9dd578b3d1e",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1382cb49880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

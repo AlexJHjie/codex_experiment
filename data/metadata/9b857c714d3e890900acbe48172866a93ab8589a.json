@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "9b857c714d3e890900acbe48172866a93ab8589a",
+  "title": "WARNING in snd_pcm_plugin_build_mulaw",
+  "display-title": "WARNING in snd_pcm_plugin_build_mulaw",
+  "status": "fixed",
+  "subsystems": [
+    "sound"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=11a95f41900000",
+      "c-reproducer": "/text?tag=ReproC&x=11a452f2900000",
+      "kernel-config": "/text?tag=KernelConfig&x=891ca5711a9f1650",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=15bc20c6af4ceee97a1f90b43c0e386643c071b4",
+      "kernel-source-commit": "15bc20c6af4ceee97a1f90b43c0e386643c071b4",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/816e0689d7d9d8321f8bf360740f0e516aee15ca",
+      "syzkaller-commit": "816e0689d7d9d8321f8bf360740f0e516aee15ca",
+      "compiler-description": "clang version 10.0.0 (https://github.com/llvm/llvm-project/ c2443155a0fb245c8f17f2c1c72b6ea391e86e81)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=10d995d5900000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "e0640a911365faa499433155c3d5d5b674b36a83",
+  "title": "WARNING in cttimeout_default_get",
+  "display-title": "WARNING in cttimeout_default_get",
+  "status": "fixed",
+  "subsystems": [
+    "netfilter"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=129e0893400000",
+      "c-reproducer": "/text?tag=ReproC&x=125f66a3400000",
+      "kernel-config": "/text?tag=KernelConfig&x=4a0a89f12ca9b0f5",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=da5322e65940e4e8426613a8ff3d99a08b350a52",
+      "kernel-source-commit": "da5322e65940e4e8426613a8ff3d99a08b350a52",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/3a41052e6ac804456a3db6fcbf2f8b43b5c00b4f",
+      "syzkaller-commit": "3a41052e6ac804456a3db6fcbf2f8b43b5c00b4f",
+      "compiler-description": "gcc (GCC) 8.0.1 20180413 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=13ae6533400000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

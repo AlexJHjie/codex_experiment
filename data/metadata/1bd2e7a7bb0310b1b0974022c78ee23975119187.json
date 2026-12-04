@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "1bd2e7a7bb0310b1b0974022c78ee23975119187",
+  "title": "inconsistent lock state in rxrpc_put_client_connection_id",
+  "display-title": "inconsistent lock state in rxrpc_put_client_connection_id",
+  "status": "fixed",
+  "subsystems": [
+    "net",
+    "afs"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=14317dbee00000",
+      "c-reproducer": "/text?tag=ReproC&x=145a44f6e00000",
+      "kernel-config": "/text?tag=KernelConfig&x=f22d38d7f9a488a8",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=6992ca0dd017ebaa2bf8e9dcc49f1c3b7033b082",
+      "kernel-source-commit": "6992ca0dd017ebaa2bf8e9dcc49f1c3b7033b082",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/662cf49ae315772e243d80a1c87dcdee1a304196",
+      "syzkaller-commit": "662cf49ae315772e243d80a1c87dcdee1a304196",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=11ceb8f6e00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "2dbce17f865f34c37da63de733f31001f293d78f",
+  "title": "BUG: Dentry still in use [unmount of sysfs sysfs]",
+  "display-title": "BUG: Dentry still in use [unmount of sysfs sysfs]",
+  "status": "fixed",
+  "subsystems": [
+    "kernfs"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=13ba6a56a00000",
+      "c-reproducer": "/text?tag=ReproC&x=1118bf7aa00000",
+      "kernel-config": "/text?tag=KernelConfig&x=fa9f7e1b6a8bb586",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=0011572c883082a95e02d47f45fc4a42dc0e8634",
+      "kernel-source-commit": "0011572c883082a95e02d47f45fc4a42dc0e8634",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/442206d76b974cca2d83ec763d4cf5ee829eb7d6",
+      "syzkaller-commit": "442206d76b974cca2d83ec763d4cf5ee829eb7d6",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=14fc8fb6a00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

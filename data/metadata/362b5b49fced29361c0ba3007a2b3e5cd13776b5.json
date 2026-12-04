@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "362b5b49fced29361c0ba3007a2b3e5cd13776b5",
+  "title": "BUG: corrupted list in rdma_listen",
+  "display-title": "BUG: corrupted list in rdma_listen (2)",
+  "status": "fixed",
+  "subsystems": [
+    "rdma"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: use-after-free Read in rdma_listen",
+      "syz-reproducer": "/text?tag=ReproSyz&x=137e0c77b00000",
+      "c-reproducer": "/text?tag=ReproC&x=140b1eaa700000",
+      "kernel-config": "/text?tag=KernelConfig&x=266de9da75c71a45",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=555f3d7be91a873114c9656069f1a9fa476ec41a",
+      "kernel-source-commit": "555f3d7be91a873114c9656069f1a9fa476ec41a",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/0b33604d8e2793b82ec89abecf82d92b82e3d410",
+      "syzkaller-commit": "0b33604d8e2793b82ec89abecf82d92b82e3d410",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12c26d78700000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

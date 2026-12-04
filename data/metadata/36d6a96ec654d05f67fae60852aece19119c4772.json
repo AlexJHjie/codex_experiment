@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "36d6a96ec654d05f67fae60852aece19119c4772",
+  "title": "general protection fault in nfc_alloc_send_skb",
+  "display-title": "general protection fault in nfc_alloc_send_skb",
+  "status": "fixed",
+  "subsystems": [
+    "net",
+    "nfc"
+  ],
+  "crashes": [
+    {
+      "title": "general protection fault in nfc_alloc_send_skb",
+      "syz-reproducer": "/text?tag=ReproSyz&x=133e5e2bb00000",
+      "c-reproducer": "/text?tag=ReproC&x=152e6571b00000",
+      "kernel-config": "/text?tag=KernelConfig&x=dc943eeb68074e3",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=eec4df26e24e978e49ccf9bcf49ca0f2ccdaeffe",
+      "kernel-source-commit": "eec4df26e24e978e49ccf9bcf49ca0f2ccdaeffe",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/2e49f10dbbcec83bf0aa7651c827503e1faec44c",
+      "syzkaller-commit": "2e49f10dbbcec83bf0aa7651c827503e1faec44c",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=135e61edb00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

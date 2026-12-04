@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "64bdf1f25f8db3d754e7b56c4d0f63a17edd8839",
+  "title": "WARNING in j1939_xtp_rx_abort_one",
+  "display-title": "WARNING in j1939_xtp_rx_abort_one",
+  "status": "fixed",
+  "subsystems": [],
+  "crashes": [
+    {
+      "title": "WARNING in j1939_xtp_rx_abort_one",
+      "syz-reproducer": "/text?tag=ReproSyz&x=15874fda300000",
+      "c-reproducer": "/text?tag=ReproC&x=10a507b6300000",
+      "kernel-config": "/text?tag=KernelConfig&x=6cc86e19161c9d37",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=c7d102232649226a69dddd58a4942cf13cff4f7c",
+      "kernel-source-commit": "c7d102232649226a69dddd58a4942cf13cff4f7c",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/6c236867ce33c0c16b102e02a08226d7eb9b2046",
+      "syzkaller-commit": "6c236867ce33c0c16b102e02a08226d7eb9b2046",
+      "compiler-description": "Debian clang version 11.0.1-2, GNU ld (GNU Binutils for Debian) 2.35.1",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=16c5ccae300000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

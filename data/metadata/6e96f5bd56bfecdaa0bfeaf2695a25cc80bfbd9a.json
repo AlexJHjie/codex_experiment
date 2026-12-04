@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "6e96f5bd56bfecdaa0bfeaf2695a25cc80bfbd9a",
+  "title": "general protection fault in ip_set_comment_free",
+  "display-title": "general protection fault in ip_set_comment_free",
+  "status": "fixed",
+  "subsystems": [
+    "netfilter"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=12df0376e00000",
+      "c-reproducer": "/text?tag=ReproC&x=14d225c9e00000",
+      "kernel-config": "/text?tag=KernelConfig&x=cf8e288883e40aba",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=d5d359b0ac3ffc319ca93c46a4cfd87093759ad6",
+      "kernel-source-commit": "d5d359b0ac3ffc319ca93c46a4cfd87093759ad6",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/2e95ab335759ed7e1c246c2057c84d813a2c29e1",
+      "syzkaller-commit": "2e95ab335759ed7e1c246c2057c84d813a2c29e1",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=10153335e00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "bb3342477c4669ef082c7056b6e2be4f903e646e",
+  "title": "INFO: trying to register non-static key in nilfs_bmap_lookup_at_level",
+  "display-title": "INFO: trying to register non-static key in nilfs_bmap_lookup_at_level",
+  "status": "fixed",
+  "subsystems": [
+    "nilfs"
+  ],
+  "crashes": [
+    {
+      "title": "INFO: trying to register non-static key in nilfs_bmap_lookup_at_level",
+      "syz-reproducer": "/text?tag=ReproSyz&x=14e930c0880000",
+      "c-reproducer": "/text?tag=ReproC&x=157ce604880000",
+      "kernel-config": "/text?tag=KernelConfig&x=ba0d23aa7e1ffaf5",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=3800a713b6070d4f03fb43613a7b7d536a99b2b7",
+      "kernel-source-commit": "3800a713b6070d4f03fb43613a7b7d536a99b2b7",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/10323ddf71b1e5ea30453d7bf17f0815d9e0514a",
+      "syzkaller-commit": "10323ddf71b1e5ea30453d7bf17f0815d9e0514a",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=16b7b7ef080000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

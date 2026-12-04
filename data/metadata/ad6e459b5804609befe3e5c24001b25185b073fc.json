@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "ad6e459b5804609befe3e5c24001b25185b073fc",
+  "title": "KASAN: use-after-free Read in netdev_name_node_lookup_rcu",
+  "display-title": "KASAN: use-after-free Read in netdev_name_node_lookup_rcu",
+  "status": "fixed",
+  "subsystems": [
+    "wireguard"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=14a1bf1d100000",
+      "c-reproducer": "/text?tag=ReproC&x=1514a06b100000",
+      "kernel-config": "/text?tag=KernelConfig&x=bf3aec367b9ab569",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=1590a2e1c681b0991bd42c992cabfd380e0338f2",
+      "kernel-source-commit": "1590a2e1c681b0991bd42c992cabfd380e0338f2",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/ffec44b5d1e024359410f6ba8d5e965973ede8f5",
+      "syzkaller-commit": "ffec44b5d1e024359410f6ba8d5e965973ede8f5",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=131c38f5100000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

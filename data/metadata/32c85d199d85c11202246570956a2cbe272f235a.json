@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "32c85d199d85c11202246570956a2cbe272f235a",
+  "title": "WARNING in restore_regulatory_settings",
+  "display-title": "WARNING in restore_regulatory_settings",
+  "status": "fixed",
+  "subsystems": [
+    "wireless"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=11538115e00000",
+      "c-reproducer": "/text?tag=ReproC&x=11d6ee3ee00000",
+      "kernel-config": "/text?tag=KernelConfig&x=42c82694f792b2f5",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=c79f46a282390e0f5b306007bf7b11a46d529538",
+      "kernel-source-commit": "c79f46a282390e0f5b306007bf7b11a46d529538",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/438e1227121e9d4bbca7b12b6e1b715524d512c2",
+      "syzkaller-commit": "438e1227121e9d4bbca7b12b6e1b715524d512c2",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=14048ec6e00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

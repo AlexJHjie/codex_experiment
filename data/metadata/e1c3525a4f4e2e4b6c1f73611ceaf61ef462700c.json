@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "e1c3525a4f4e2e4b6c1f73611ceaf61ef462700c",
+  "title": "KASAN: slab-out-of-bounds Read in thrustmaster_probe",
+  "display-title": "KASAN: slab-out-of-bounds Read in thrustmaster_probe",
+  "status": "fixed",
+  "subsystems": [
+    "input",
+    "usb"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: slab-out-of-bounds Read in thrustmaster_probe",
+      "syz-reproducer": "/text?tag=ReproSyz&x=175ecbf2700000",
+      "c-reproducer": "/text?tag=ReproC&x=109973f2700000",
+      "kernel-config": "/text?tag=KernelConfig&x=a78b064590b9f912",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=c5d9ae265b105d9a67575fb67bd4650a6fc08e25",
+      "kernel-source-commit": "c5d9ae265b105d9a67575fb67bd4650a6fc08e25",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/8b9ca619df135211a89cc19719f2705d0016045d",
+      "syzkaller-commit": "8b9ca619df135211a89cc19719f2705d0016045d",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=17cce422700000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "d524c1aac21f8ea2759b6314c2e48bfa230c38b0",
+  "title": "WARNING in rds_rdma_extra_size",
+  "display-title": "WARNING in rds_rdma_extra_size",
+  "status": "fixed",
+  "subsystems": [
+    "mm"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1351c11f500000",
+      "c-reproducer": "/text?tag=ReproC&x=1710cb50d00000",
+      "kernel-config": "/text?tag=KernelConfig&x=8aa30b9da402d224",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=6207214a70bfaec7b41f39502353fd3ca89df68c",
+      "kernel-source-commit": "6207214a70bfaec7b41f39502353fd3ca89df68c",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/b1c228e1773559f05fa98950902ab025d6ab946e",
+      "syzkaller-commit": "b1c228e1773559f05fa98950902ab025d6ab946e",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12e0532b500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

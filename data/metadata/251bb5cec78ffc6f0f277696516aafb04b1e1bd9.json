@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "251bb5cec78ffc6f0f277696516aafb04b1e1bd9",
+  "title": "WARNING in bpf_verifier_vlog",
+  "display-title": "WARNING in bpf_verifier_vlog",
+  "status": "fixed",
+  "subsystems": [
+    "bpf"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in bpf_verifier_vlog",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1798cab7080000",
+      "c-reproducer": "/text?tag=ReproC&x=16ccbdc5080000",
+      "kernel-config": "/text?tag=KernelConfig&x=f4d613baa509128c",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=7e18e42e4b280c85b76967a9106a13ca61c16179",
+      "kernel-source-commit": "7e18e42e4b280c85b76967a9106a13ca61c16179",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/28811d0ac5274e8b3730fcf2ad0634d723fcd878",
+      "syzkaller-commit": "28811d0ac5274e8b3730fcf2ad0634d723fcd878",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=118ef71b080000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "6bb7224cd01f8742533b486573005f65d512fdf6",
+  "title": "memory leak in sctp_sched_prio_set",
+  "display-title": "memory leak in sctp_sched_prio_set",
+  "status": "fixed",
+  "subsystems": [
+    "sctp"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in sctp_sched_prio_set",
+      "syz-reproducer": "/text?tag=ReproSyz&x=17daf0af700000",
+      "c-reproducer": "/text?tag=ReproC&x=10ae4d5cf00000",
+      "kernel-config": "/text?tag=KernelConfig&x=2197cd22d3971cc5",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=b2d229d4ddb17db541098b83524d901257e93845",
+      "kernel-source-commit": "b2d229d4ddb17db541098b83524d901257e93845",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/8bcc32a67bc7180173447e1a78c03dae096b4231",
+      "syzkaller-commit": "8bcc32a67bc7180173447e1a78c03dae096b4231",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1710e898f00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

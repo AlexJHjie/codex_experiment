@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "bf7780df648105d40e1fdbb0566defda3605ed93",
+  "title": "kernel BUG in __skb_gso_segment",
+  "display-title": "kernel BUG in __skb_gso_segment",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "kernel BUG in __skb_gso_segment",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1724add5f00000",
+      "c-reproducer": "/text?tag=ReproC&x=1324cbf9f00000",
+      "kernel-config": "/text?tag=KernelConfig&x=9b19cdd2d45cc221",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=2c5ca23f7414eb2c782f945aa417cfab7b5c88dd",
+      "kernel-source-commit": "2c5ca23f7414eb2c782f945aa417cfab7b5c88dd",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/af70c3a9d26d6637e932facd13b1e55dd96270b5",
+      "syzkaller-commit": "af70c3a9d26d6637e932facd13b1e55dd96270b5",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=17147541f00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

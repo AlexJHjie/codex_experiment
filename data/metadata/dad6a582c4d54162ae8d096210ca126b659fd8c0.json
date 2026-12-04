@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "dad6a582c4d54162ae8d096210ca126b659fd8c0",
+  "title": "KASAN: slab-out-of-bounds Read in hfs_cat_keycmp",
+  "display-title": "KASAN: slab-out-of-bounds Read in hfs_cat_keycmp",
+  "status": "fixed",
+  "subsystems": [
+    "hfs"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: slab-out-of-bounds Read in hfs_cat_keycmp",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1261813b880000",
+      "c-reproducer": "/text?tag=ReproC&x=114306af880000",
+      "kernel-config": "/text?tag=KernelConfig&x=f3de84cba2ef4a23",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=3a28c2c89f4b412b648761430720d40a8dc326ef",
+      "kernel-source-commit": "3a28c2c89f4b412b648761430720d40a8dc326ef",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/67be1ae742603edad9c97d30b6ed69f9bbe2ffa8",
+      "syzkaller-commit": "67be1ae742603edad9c97d30b6ed69f9bbe2ffa8",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=10aa7b57880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

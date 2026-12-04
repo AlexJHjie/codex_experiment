@@ -1,0 +1,8 @@
+{
+  "case_id": "bfa97c20456b53075bb5ec214f4beac81b19504b",
+  "files": [
+    "include/net/nfc/nci_core.h",
+    "net/nfc/nci/core.c",
+    "net/nfc/nci/hci.c"
+  ]
+}

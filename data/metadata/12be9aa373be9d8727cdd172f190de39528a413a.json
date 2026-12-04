@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "12be9aa373be9d8727cdd172f190de39528a413a",
+  "title": "general protection fault in selinux_socket_recvmsg",
+  "display-title": "general protection fault in selinux_socket_recvmsg",
+  "status": "fixed",
+  "subsystems": [
+    "selinux"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=13eeacba100000",
+      "c-reproducer": "/text?tag=ReproC&x=167163e6100000",
+      "kernel-config": "/text?tag=KernelConfig&x=b3368ce0cc5f5ace",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=051143e1602d90ea71887d92363edd539d411de5",
+      "kernel-source-commit": "051143e1602d90ea71887d92363edd539d411de5",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/9682898d6f14dd27f95c419d059fd867bb91b22b",
+      "syzkaller-commit": "9682898d6f14dd27f95c419d059fd867bb91b22b",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=110b3d22100000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

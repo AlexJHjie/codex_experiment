@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "01383b29d139cf9c9f9d9bd6e9947474ffe657a6",
+  "title": "WARNING in __gup_longterm_locked",
+  "display-title": "WARNING in __gup_longterm_locked",
+  "status": "fixed",
+  "subsystems": [
+    "mm"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in __gup_longterm_locked",
+      "syz-reproducer": "/text?tag=ReproSyz&x=12e5b04f280000",
+      "c-reproducer": "/text?tag=ReproC&x=102dff80a80000",
+      "kernel-config": "/text?tag=KernelConfig&x=7406f415f386e786",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=f8566aa4f1766bb0267b7a0ed89c1d2c4a82ee1a",
+      "kernel-source-commit": "f8566aa4f1766bb0267b7a0ed89c1d2c4a82ee1a",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/bfc478367b83b3fda580f54964aa9f3651beeb3d",
+      "syzkaller-commit": "bfc478367b83b3fda580f54964aa9f3651beeb3d",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=14477dd0a80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

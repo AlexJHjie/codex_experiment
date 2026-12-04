@@ -1,0 +1,9 @@
+{
+  "case_id": "223c64b1a2c03f0d67d64fdf69606ee2d5e26672",
+  "files": [
+    "net/batman-adv/bridge_loop_avoidance.c",
+    "net/batman-adv/main.c",
+    "net/batman-adv/network-coding.c",
+    "net/batman-adv/translation-table.c"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "1c77e2dda8a84073f16043ab0978a6ad5b820f34",
+  "title": "KASAN: use-after-free Read in batadv_interface_tx",
+  "display-title": "KASAN: use-after-free Read in batadv_interface_tx",
+  "status": "fixed",
+  "subsystems": [
+    "batman"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=11aa3b57400000",
+      "c-reproducer": "/text?tag=ReproC&x=12c907ed400000",
+      "kernel-config": "/text?tag=KernelConfig&x=53a2f2aa0b1f7606",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=903b77c631673eeec9e9114e9524171cdf9a2646",
+      "kernel-source-commit": "903b77c631673eeec9e9114e9524171cdf9a2646",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/a40793d7a5ec79bb550bc8599221880e6aba071b",
+      "syzkaller-commit": "a40793d7a5ec79bb550bc8599221880e6aba071b",
+      "compiler-description": "gcc (GCC) 8.0.1 20180413 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=152e0b00c00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

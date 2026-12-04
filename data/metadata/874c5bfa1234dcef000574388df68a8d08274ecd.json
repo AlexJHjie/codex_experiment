@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "874c5bfa1234dcef000574388df68a8d08274ecd",
+  "title": "KASAN: use-after-free Read in hfsplus_release_folio",
+  "display-title": "KASAN: use-after-free Read in hfsplus_release_folio",
+  "status": "fixed",
+  "subsystems": [
+    "hfs"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: use-after-free Read in hfsplus_release_folio",
+      "syz-reproducer": "/text?tag=ReproSyz&x=16d9a63f880000",
+      "c-reproducer": "/text?tag=ReproC&x=16335357880000",
+      "kernel-config": "/text?tag=KernelConfig&x=5a194ed4fc682723",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=830b3c68c1fb1e9176028d02ef86f3cf76aa2476",
+      "kernel-source-commit": "830b3c68c1fb1e9176028d02ef86f3cf76aa2476",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/67be1ae742603edad9c97d30b6ed69f9bbe2ffa8",
+      "syzkaller-commit": "67be1ae742603edad9c97d30b6ed69f9bbe2ffa8",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1292b207880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

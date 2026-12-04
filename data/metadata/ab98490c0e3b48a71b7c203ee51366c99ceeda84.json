@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "ab98490c0e3b48a71b7c203ee51366c99ceeda84",
+  "title": "memory leak in nf_tables_parse_netdev_hooks",
+  "display-title": "memory leak in nf_tables_parse_netdev_hooks (2)",
+  "status": "fixed",
+  "subsystems": [
+    "netfilter"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=15acfa81e00000",
+      "c-reproducer": "/text?tag=ReproC&x=172f9d09e00000",
+      "kernel-config": "/text?tag=KernelConfig&x=6951e37c8d613538",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=63623fd44972d1ed2bfb6e0fb631dfcf547fd1e7",
+      "kernel-source-commit": "63623fd44972d1ed2bfb6e0fb631dfcf547fd1e7",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/c88c7b75a4e022b758f4b0f1bf3db8ebb2fb25e6",
+      "syzkaller-commit": "c88c7b75a4e022b758f4b0f1bf3db8ebb2fb25e6",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1114ac55e00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

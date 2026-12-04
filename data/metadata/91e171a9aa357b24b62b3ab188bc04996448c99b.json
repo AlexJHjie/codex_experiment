@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "91e171a9aa357b24b62b3ab188bc04996448c99b",
+  "title": "WARNING: suspicious RCU usage in in6_dump_addrs",
+  "display-title": "WARNING: suspicious RCU usage in in6_dump_addrs",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING: suspicious RCU usage in in6_dump_addrs",
+      "syz-reproducer": "/text?tag=ReproSyz&x=10ee3a87f00000",
+      "c-reproducer": "/text?tag=ReproC&x=1235d2a0080000",
+      "kernel-config": "/text?tag=KernelConfig&x=7f18d63dadbcb795",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=b13baccc3850ca8b8cccbf8ed9912dbaa0fdf7f3",
+      "kernel-source-commit": "b13baccc3850ca8b8cccbf8ed9912dbaa0fdf7f3",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/0d5abf15b74358009a02efb629f7bc7c84841a1f",
+      "syzkaller-commit": "0d5abf15b74358009a02efb629f7bc7c84841a1f",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=139d94fdf00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

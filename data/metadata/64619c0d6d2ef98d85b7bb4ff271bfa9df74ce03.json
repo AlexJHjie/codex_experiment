@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "64619c0d6d2ef98d85b7bb4ff271bfa9df74ce03",
+  "title": "kernel BUG in ext4_mb_use_inode_pa",
+  "display-title": "kernel BUG in ext4_mb_use_inode_pa",
+  "status": "fixed",
+  "subsystems": [
+    "ext4"
+  ],
+  "crashes": [
+    {
+      "title": "kernel BUG in ext4_mb_use_inode_pa",
+      "syz-reproducer": "/text?tag=ReproSyz&x=119bc15c880000",
+      "c-reproducer": "/text?tag=ReproC&x=13d97bc0880000",
+      "kernel-config": "/text?tag=KernelConfig&x=48b99eaecc2b324f",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=4fe89d07dcc2804c8b562f6c7896a45643d34b2f",
+      "kernel-source-commit": "4fe89d07dcc2804c8b562f6c7896a45643d34b2f",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/feb5635181eb12a6e3516172a3f5af06a3bc93e1",
+      "syzkaller-commit": "feb5635181eb12a6e3516172a3f5af06a3bc93e1",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=14b025c0880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

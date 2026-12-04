@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "b72d20070b541e44e5b91326de68930e51654c81",
+  "title": "KASAN: slab-out-of-bounds Read in selinux_xfrm_alloc_user",
+  "display-title": "KASAN: slab-out-of-bounds Read in selinux_xfrm_alloc_user",
+  "status": "fixed",
+  "subsystems": [
+    "selinux"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1160f46de00000",
+      "c-reproducer": "/text?tag=ReproC&x=107c7c97e00000",
+      "kernel-config": "/text?tag=KernelConfig&x=27392dd2975fd692",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=906c40438bb669b253d0daeaf5f37a9f78a81b41",
+      "kernel-source-commit": "906c40438bb669b253d0daeaf5f37a9f78a81b41",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/05736b290dd5af17adbb0fb5ea67405a0167a7c8",
+      "syzkaller-commit": "05736b290dd5af17adbb0fb5ea67405a0167a7c8",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=118a0825e00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

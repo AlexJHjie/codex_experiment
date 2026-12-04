@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "cdaf5ed409125df023889aefe50b4cc4a41c0973",
+  "title": "WARNING in do_symlinkat",
+  "display-title": "WARNING in do_symlinkat",
+  "status": "fixed",
+  "subsystems": [
+    "ntfs3"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in do_symlinkat",
+      "syz-reproducer": "/text?tag=ReproSyz&x=11621288480000",
+      "c-reproducer": "/text?tag=ReproC&x=148ad5a8480000",
+      "kernel-config": "/text?tag=KernelConfig&x=68e0be42c8ee4bb4",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=1b929c02afd37871d5afb9d498426f83432e71c2",
+      "kernel-source-commit": "1b929c02afd37871d5afb9d498426f83432e71c2",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/44712fbc6b687170984c3562336a415b56d82607",
+      "syzkaller-commit": "44712fbc6b687170984c3562336a415b56d82607",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=13188832480000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

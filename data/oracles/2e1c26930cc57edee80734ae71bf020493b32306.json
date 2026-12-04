@@ -1,0 +1,11 @@
+{
+  "case_id": "2e1c26930cc57edee80734ae71bf020493b32306",
+  "files": [
+    "include/net/seg6.h",
+    "net/core/filter.c",
+    "net/ipv6/ipv6_sockglue.c",
+    "net/ipv6/seg6.c",
+    "net/ipv6/seg6_iptunnel.c",
+    "net/ipv6/seg6_local.c"
+  ]
+}

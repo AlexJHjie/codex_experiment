@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "0b6b2d6d6cefa8b462930e55be699efba635788f",
+  "title": "WARNING in __nf_unregister_net_hook",
+  "display-title": "WARNING in __nf_unregister_net_hook (4)",
+  "status": "fixed",
+  "subsystems": [
+    "netfilter"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in __nf_unregister_net_hook",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1400bf0f300000",
+      "c-reproducer": "/text?tag=ReproC&x=144eaf17300000",
+      "kernel-config": "/text?tag=KernelConfig&x=9290a409049988d4",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=02d5e016800d082058b3d3b7c3ede136cdc6ddcb",
+      "kernel-source-commit": "02d5e016800d082058b3d3b7c3ede136cdc6ddcb",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/be530f6c7e0a2e1f66d03a5ad71d209302219d37",
+      "syzkaller-commit": "be530f6c7e0a2e1f66d03a5ad71d209302219d37",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1715a6db300000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "7be7d262d5aae39f2dd7683de0ba6646857007bc",
+  "title": "memory leak in virtio_transport_send_pkt_info",
+  "display-title": "memory leak in virtio_transport_send_pkt_info",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in virtio_transport_send_pkt_info",
+      "syz-reproducer": "/text?tag=ReproSyz&x=135dd494d00000",
+      "c-reproducer": "/text?tag=ReproC&x=128787e7500000",
+      "kernel-config": "/text?tag=KernelConfig&x=162a0109d6ff731f",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=9f29bd8b2e7132b409178d1367dae1813017bd0e",
+      "kernel-source-commit": "9f29bd8b2e7132b409178d1367dae1813017bd0e",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/d4f4eca56fbea6f58a4d5adfd19cb5e0dc32fe46",
+      "syzkaller-commit": "d4f4eca56fbea6f58a4d5adfd19cb5e0dc32fe46",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=11b6d920d00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

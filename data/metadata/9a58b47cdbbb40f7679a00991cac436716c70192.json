@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "9a58b47cdbbb40f7679a00991cac436716c70192",
+  "title": "KASAN: slab-out-of-bounds Read in udf_get_filelongad",
+  "display-title": "KASAN: slab-out-of-bounds Read in udf_get_filelongad",
+  "status": "fixed",
+  "subsystems": [
+    "udf"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: slab-out-of-bounds Read in udf_get_filelongad",
+      "syz-reproducer": "/text?tag=ReproSyz&x=16f936b7880000",
+      "c-reproducer": "/text?tag=ReproC&x=119cda43880000",
+      "kernel-config": "/text?tag=KernelConfig&x=4edf421741552bc3",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=3ecc37918c80ffdbfa8f08d3e75a0a9fca1c1979",
+      "kernel-source-commit": "3ecc37918c80ffdbfa8f08d3e75a0a9fca1c1979",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/67be1ae742603edad9c97d30b6ed69f9bbe2ffa8",
+      "syzkaller-commit": "67be1ae742603edad9c97d30b6ed69f9bbe2ffa8",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12cc2ab7880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

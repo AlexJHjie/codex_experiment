@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "39b560f8c5d46a5c107b83c6a1e8ae4051826de0",
+  "title": "general protection fault in pse_prepare_data",
+  "display-title": "general protection fault in pse_prepare_data",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "general protection fault in pse_prepare_data",
+      "syz-reproducer": "/text?tag=ReproSyz&x=13470244880000",
+      "c-reproducer": "/text?tag=ReproC&x=146e88b4880000",
+      "kernel-config": "/text?tag=KernelConfig&x=df75278aabf0681a",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=55be6084c8e0e0ada9278c2ab60b7a584378efda",
+      "kernel-source-commit": "55be6084c8e0e0ada9278c2ab60b7a584378efda",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/67cb024cd1a3c95e311263a5c95e957f9abfd8ca",
+      "syzkaller-commit": "67cb024cd1a3c95e311263a5c95e957f9abfd8ca",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1620db62880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

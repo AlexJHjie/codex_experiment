@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "29c5543922b443b1843b38f1334976b6305e30c9",
+  "title": "memory leak in usb_urb_init",
+  "display-title": "memory leak in usb_urb_init",
+  "status": "fixed",
+  "subsystems": [
+    "media",
+    "usb"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1509c9c0d00000",
+      "c-reproducer": "/text?tag=ReproC&x=12e15e0b500000",
+      "kernel-config": "/text?tag=KernelConfig&x=1dcbf163b62a8256",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=f6e1ea19649216156576aeafa784e3b4cee45549",
+      "kernel-source-commit": "f6e1ea19649216156576aeafa784e3b4cee45549",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/79264ae39c1ef4b4875ab67d6f0c8c3e75aa6a34",
+      "syzkaller-commit": "79264ae39c1ef4b4875ab67d6f0c8c3e75aa6a34",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=141f4d2f500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

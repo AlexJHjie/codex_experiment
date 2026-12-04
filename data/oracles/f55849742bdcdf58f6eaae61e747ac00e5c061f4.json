@@ -1,0 +1,8 @@
+{
+  "case_id": "f55849742bdcdf58f6eaae61e747ac00e5c061f4",
+  "files": [
+    "mm/hugetlb.c",
+    "mm/memory.c",
+    "mm/mprotect.c"
+  ]
+}

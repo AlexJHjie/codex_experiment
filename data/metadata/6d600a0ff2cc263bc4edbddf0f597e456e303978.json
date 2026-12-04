@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "6d600a0ff2cc263bc4edbddf0f597e456e303978",
+  "title": "WARNING: bad usercopy in fanotify_read",
+  "display-title": "WARNING: bad usercopy in fanotify_read",
+  "status": "fixed",
+  "subsystems": [
+    "hardening",
+    "mm"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1287516f200000",
+      "c-reproducer": "/text?tag=ReproC&x=17ee410b200000",
+      "kernel-config": "/text?tag=KernelConfig&x=e9d91b7192a5e96e",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=12ad143e1b803e541e48b8ba40f550250259ecdd",
+      "kernel-source-commit": "12ad143e1b803e541e48b8ba40f550250259ecdd",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/12365b99ce83b8a58433eaedbe412dff563ef8fb",
+      "syzkaller-commit": "12365b99ce83b8a58433eaedbe412dff563ef8fb",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1660002b200000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

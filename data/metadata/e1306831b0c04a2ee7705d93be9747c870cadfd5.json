@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "e1306831b0c04a2ee7705d93be9747c870cadfd5",
+  "title": "INFO: rcu detected stall in sys_setxattr",
+  "display-title": "INFO: rcu detected stall in sys_setxattr (2)",
+  "status": "fixed",
+  "subsystems": [
+    "fs"
+  ],
+  "crashes": [
+    {
+      "title": "INFO: rcu detected stall in sys_setxattr",
+      "syz-reproducer": "/text?tag=ReproSyz&x=104a88e8f00000",
+      "c-reproducer": "/text?tag=ReproC&x=132a840cf00000",
+      "kernel-config": "/text?tag=KernelConfig&x=6cb89c879305f336",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=b2d229d4ddb17db541098b83524d901257e93845",
+      "kernel-source-commit": "b2d229d4ddb17db541098b83524d901257e93845",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/8bcc32a67bc7180173447e1a78c03dae096b4231",
+      "syzkaller-commit": "8bcc32a67bc7180173447e1a78c03dae096b4231",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1387e194f00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

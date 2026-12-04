@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "37556d70764e226e660023fad17c9c0316cb6f1d",
+  "title": "KASAN: use-after-free Read in move_expired_inodes",
+  "display-title": "KASAN: use-after-free Read in move_expired_inodes (2)",
+  "status": "fixed",
+  "subsystems": [
+    "exfat"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: use-after-free Read in move_expired_inodes",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1724028a880000",
+      "c-reproducer": "/text?tag=ReproC&x=17419234880000",
+      "kernel-config": "/text?tag=KernelConfig&x=d19f5d16783f901",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=493ffd6605b2d3d4dc7008ab927dba319f36671f",
+      "kernel-source-commit": "493ffd6605b2d3d4dc7008ab927dba319f36671f",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/5bcf0c31a14edd29532df8af88f246446873fe93",
+      "syzkaller-commit": "5bcf0c31a14edd29532df8af88f246446873fe93",
+      "compiler-description": "Debian clang version 13.0.1-++20220126092033+75e33f71c2da-1~exp1~20220126212112.63, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=13a916c6880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

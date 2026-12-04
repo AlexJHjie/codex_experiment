@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "d2ad6548d6f4f8f52f8fa250310fb027f04cfd18",
+  "title": "general protection fault in nl802154_trigger_scan",
+  "display-title": "general protection fault in nl802154_trigger_scan",
+  "status": "fixed",
+  "subsystems": [
+    "wpan"
+  ],
+  "crashes": [
+    {
+      "title": "general protection fault in nl802154_trigger_scan",
+      "syz-reproducer": "/text?tag=ReproSyz&x=1597f254c80000",
+      "c-reproducer": "/text?tag=ReproC&x=15053e40c80000",
+      "kernel-config": "/text?tag=KernelConfig&x=81f5afa0c201c8de",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=f3a2439f20d918930cc4ae8f76fe1c1afd26958f",
+      "kernel-source-commit": "f3a2439f20d918930cc4ae8f76fe1c1afd26958f",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/e792ae78c524597ed9bdc16cf10503e2c0079be5",
+      "syzkaller-commit": "e792ae78c524597ed9bdc16cf10503e2c0079be5",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12efbe60c80000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

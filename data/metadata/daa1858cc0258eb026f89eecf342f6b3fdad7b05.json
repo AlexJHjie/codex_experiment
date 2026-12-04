@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "daa1858cc0258eb026f89eecf342f6b3fdad7b05",
+  "title": "general protection fault in em_cmp_match",
+  "display-title": "general protection fault in em_cmp_match",
+  "status": "fixed",
+  "subsystems": [
+    "net"
+  ],
+  "crashes": [
+    {
+      "title": "general protection fault in em_cmp_match",
+      "syz-reproducer": "/text?tag=ReproSyz&x=128f80ed880000",
+      "c-reproducer": "/text?tag=ReproC&x=16096513880000",
+      "kernel-config": "/text?tag=KernelConfig&x=4edf421741552bc3",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=296a7b7eb79246912de31ee799cb85220931231a",
+      "kernel-source-commit": "296a7b7eb79246912de31ee799cb85220931231a",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/67be1ae742603edad9c97d30b6ed69f9bbe2ffa8",
+      "syzkaller-commit": "67be1ae742603edad9c97d30b6ed69f9bbe2ffa8",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=14bc84af880000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "71f39cec3c870f687b26c5595d7a8608849f37ba",
+  "title": "BUG: unable to handle kernel NULL pointer dereference in call_rcu",
+  "display-title": "BUG: unable to handle kernel NULL pointer dereference in call_rcu",
+  "status": "fixed",
+  "subsystems": [
+    "kernel"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=11830e93500000",
+      "c-reproducer": "/text?tag=ReproC&x=13d92057500000",
+      "kernel-config": "/text?tag=KernelConfig&x=bf519e1e96191576",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=614cb5894306cfa2c7d9b6168182876ff5948735",
+      "kernel-source-commit": "614cb5894306cfa2c7d9b6168182876ff5948735",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/04201c0669446145fd9c347c5538da0ca13ff29b",
+      "syzkaller-commit": "04201c0669446145fd9c347c5538da0ca13ff29b",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=16a1e40b500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

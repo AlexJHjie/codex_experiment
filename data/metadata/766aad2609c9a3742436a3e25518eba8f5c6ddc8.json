@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "766aad2609c9a3742436a3e25518eba8f5c6ddc8",
+  "title": "WARNING in usbtmc_ioctl/usb_submit_urb",
+  "display-title": "WARNING in usbtmc_ioctl/usb_submit_urb",
+  "status": "fixed",
+  "subsystems": [
+    "usb"
+  ],
+  "crashes": [
+    {
+      "title": "WARNING in usbtmc_ioctl/usb_submit_urb",
+      "syz-reproducer": "/text?tag=ReproSyz&x=172cdd12700000",
+      "c-reproducer": "/text?tag=ReproC&x=170790e6700000",
+      "kernel-config": "/text?tag=KernelConfig&x=4b9a7fa580ff2b33",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=2293be58d6a18cab800e25e42081bacb75c05752",
+      "kernel-source-commit": "2293be58d6a18cab800e25e42081bacb75c05752",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/45a13a7381e60020d94d037d88a75727984b7a9a",
+      "syzkaller-commit": "45a13a7381e60020d94d037d88a75727984b7a9a",
+      "compiler-description": "Debian clang version 11.0.1-2, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=12912a82700000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

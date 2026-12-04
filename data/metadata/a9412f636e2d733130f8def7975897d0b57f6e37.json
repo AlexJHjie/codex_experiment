@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "a9412f636e2d733130f8def7975897d0b57f6e37",
+  "title": "memory leak in autofs_wait",
+  "display-title": "memory leak in autofs_wait",
+  "status": "fixed",
+  "subsystems": [
+    "autofs"
+  ],
+  "crashes": [
+    {
+      "title": "memory leak in autofs_wait",
+      "syz-reproducer": "/text?tag=ReproSyz&x=152799c5f00000",
+      "c-reproducer": "/text?tag=ReproC&x=128ba38df00000",
+      "kernel-config": "/text?tag=KernelConfig&x=50f4d49cdcacc43c",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=3b5e1590a26713a8c76896f0f1b99f52ec24e72f",
+      "kernel-source-commit": "3b5e1590a26713a8c76896f0f1b99f52ec24e72f",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/7268fa62257981feeebc89e55b5ce45294beff8c",
+      "syzkaller-commit": "7268fa62257981feeebc89e55b5ce45294beff8c",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=120c9181f00000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

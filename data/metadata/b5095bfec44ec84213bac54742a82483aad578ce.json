@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "b5095bfec44ec84213bac54742a82483aad578ce",
+  "title": "possible deadlock in seq_read",
+  "display-title": "possible deadlock in seq_read",
+  "status": "fixed",
+  "subsystems": [
+    "fs"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=155e73df200000",
+      "c-reproducer": "/text?tag=ReproC&x=179f7643200000",
+      "kernel-config": "/text?tag=KernelConfig&x=8dcdce25ea72bedf",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=8c2ffd9174779014c3fe1f96d9dc3641d9175f00",
+      "kernel-source-commit": "8c2ffd9174779014c3fe1f96d9dc3641d9175f00",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/55684ce16ba7a9f7050fc1bba1cdff5d4ed5420d",
+      "syzkaller-commit": "55684ce16ba7a9f7050fc1bba1cdff5d4ed5420d",
+      "compiler-description": "gcc (GCC) 9.0.0 20181231 (experimental)",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=169a358b200000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

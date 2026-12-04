@@ -1,0 +1,6 @@
+{
+  "case_id": "b5ecc684bb9e49db213e88f69d4ce80f7e20238d",
+  "files": [
+    "drivers/nfc/virtual_ncidev.c"
+  ]
+}

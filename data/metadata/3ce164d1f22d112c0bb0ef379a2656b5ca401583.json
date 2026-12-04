@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "3ce164d1f22d112c0bb0ef379a2656b5ca401583",
+  "title": "memory leak in wacom_probe",
+  "display-title": "memory leak in wacom_probe",
+  "status": "fixed",
+  "subsystems": [
+    "input",
+    "usb"
+  ],
+  "crashes": [
+    {
+      "title": "",
+      "syz-reproducer": "/text?tag=ReproSyz&x=16339ad6500000",
+      "c-reproducer": "/text?tag=ReproC&x=1409f511500000",
+      "kernel-config": "/text?tag=KernelConfig&x=a3f13716fa0212fd",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=eccc876724927ff3b9ff91f36f7b6b159e948f0c",
+      "kernel-source-commit": "eccc876724927ff3b9ff91f36f7b6b159e948f0c",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/cca8798699baeeccbf80af23d234ac19a5d667aa",
+      "syzkaller-commit": "cca8798699baeeccbf80af23d234ac19a5d667aa",
+      "compiler-description": "gcc (GCC) 10.1.0-syz 20200507",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=1614a5aa500000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}

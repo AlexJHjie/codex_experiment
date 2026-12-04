@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "95277dbea9484baea60662d0243a93011a21ceb5",
+  "title": "KASAN: vmalloc-out-of-bounds Read in __ebt_unregister_table",
+  "display-title": "KASAN: vmalloc-out-of-bounds Read in __ebt_unregister_table",
+  "status": "fixed",
+  "subsystems": [
+    "bridge",
+    "netfilter"
+  ],
+  "crashes": [
+    {
+      "title": "KASAN: vmalloc-out-of-bounds Read in __ebt_unregister_table",
+      "syz-reproducer": "/text?tag=ReproSyz&x=14123acf480000",
+      "c-reproducer": "/text?tag=ReproC&x=143058d7480000",
+      "kernel-config": "/text?tag=KernelConfig&x=fe56f7d193926860",
+      "kernel-source-git": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/?id=3ac88fa4605ec98e545fb3ad0154f575fda2de5f",
+      "kernel-source-commit": "3ac88fa4605ec98e545fb3ad0154f575fda2de5f",
+      "syzkaller-git": "https://github.com/google/syzkaller/commits/851bc19a3c4615f6653414b6deec9b9e84c8ca58",
+      "syzkaller-commit": "851bc19a3c4615f6653414b6deec9b9e84c8ca58",
+      "compiler-description": "gcc (Debian 10.2.1-6) 10.2.1 20210110, GNU ld (GNU Binutils for Debian) 2.35.2",
+      "architecture": "amd64",
+      "crash-report-link": "/text?tag=CrashReport&x=11f667db480000"
+    }
+  ],
+  "fix-commits": [],
+  "parent_of_fix_commit": null
+}
