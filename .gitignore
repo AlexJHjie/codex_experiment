@@ -7,8 +7,7 @@ private/
 work/
 !work/cache/downloads
 platform/toolchains/
-/report/
-/outputs-multiround/
+report/
 data/
 tests/
 .codex-cli/
