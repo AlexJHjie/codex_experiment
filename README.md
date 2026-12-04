@@ -1,95 +1,108 @@
 # Codex CLI KBenchSYZ 修复实验
 
-该项目仅支持用 codex 生成补丁，而不能构建内核和创建 QUME 进行动态验证。
+使用 Codex CLI 生成 Linux 内核修复补丁，由 `platform/` 构建内核并在 QEMU 中验证。每个 case 先检查未打补丁的基线，基线通过后最多验证 3 轮候选补丁，修复成功即结束。
 
-## 安装
+## 环境配置
 
-在支持 Bubblewrap 用户命名空间的 Linux 环境中运行。安装系统依赖（Ubuntu / Debian）：
+以下命令均在项目根目录执行。主机需要 Ubuntu x86_64、支持用户命名空间的 Bubblewrap，以及可用的 Docker。Conda 只是推荐的环境管理方式；GCC/G++ 和 Make 用于构建 syzkaller，Go 可由 Conda 或系统环境提供。
+
+### 1. 创建本项目的 Conda 环境
+
+项目使用独立的 `kcodex` 环境，其中固定 Python、Go 和 platform 依赖：
+
+```bash
+conda env create -f environment.yml
+conda activate kcodex
+
+python --version
+go version
+python -c "import src.controller; from platform.src.syzrun.api import RunOptions; print('environment OK')"
+```
+
+已有同名环境时更新依赖：
+
+```bash
+conda env update -n kcodex -f environment.yml --prune
+conda activate kcodex
+```
+
+后续命令可在任意已安装项目依赖的 Python 环境中执行；如果使用 Conda，请先激活对应环境，环境名不作限制。`run.sh` 只检查 `python` 命令是否存在。
+
+### 2. 安装宿主机依赖
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y python3 git bubblewrap
+sudo apt-get install -y python3 git bubblewrap curl openssh-client patch build-essential qemu-system-x86
+docker info
 ```
 
-实验固定使用 **`codex-cli 0.162.0-alpha.17.2`**，默认路径为项目内的 `.codex-cli/0.162.0-alpha.17.2/x86_64-unknown-linux-musl/bin/codex`。版本、SHA-256 和官方 npm 包来源记录在 `cli-lock.json`；启动时校验版本和哈希，不会自动切换到系统或 VS Code 的其他版本。
+- 准备 `.codex-cli/` 中的 Codex CLI，版本和校验值见 [cli-lock.json](cli-lock.json)。
+- 准备包含 case 所需提交的 `private/linux.git`，以及 `data/manifest.json` 和对应的案例输入。如果尚未导出数据，可运行 `./run.sh export --cache "$PWD/work/cache/downloads"`。
+- 已有 `platform/toolchains/` 和 `work/cache/rootfs/` 可直接使用。需要从头准备时运行 `./platform/scripts/start.sh all`。
 
-以下命令均在 `codex_experiment` 目录下执行。
+### 3. 准备平台资产和 Docker 镜像
 
-## 配置
-
-首次使用时复制配置模板；已有 `.env` 时直接编辑：
+本机缺少构建镜像时执行以下命令。v2 用作默认镜像，部分 case 使用 v1。
 
 ```bash
-cp .env.example .env
+docker build -t syzrun-kernel-build:v1 platform/containers/kernel-build-v1
+docker build -t syzrun-kernel-build:v2 platform/containers/kernel-build-v2
 ```
 
-填写 `.env` 中的四个必填项：
+首次配置时执行 `cp .env.example .env`，然后填写模型服务配置。`PLATFORM_KERNEL_BUILD_IMAGE` 保持为已构建的镜像名。模型服务需兼容 Responses API，程序会在 `OPENAI_BASE_URL` 后追加 `/responses`。
 
 ```dotenv
-OPENAI_API_KEY=你的API密钥
-OPENAI_BASE_URL=https://你的API地址/v1
+OPENAI_API_KEY="你的 API 密钥"
+OPENAI_BASE_URL=https://your-endpoint.example/v1
 CODEX_MODEL=gpt-6.1-sol
 CODEX_REASONING_EFFORT=medium
+PLATFORM_KERNEL_BUILD_IMAGE=syzrun-kernel-build:v2
+# 无可用 KVM 时，取消下一行注释以使用软件虚拟化
+# PLATFORM_DISABLE_KVM=1
 ```
 
-API 需兼容 Codex CLI 的 Responses 协议，程序会在地址后追加 `/responses`。公网地址使用 HTTPS；私网或回环 IP 可使用 HTTP。同名环境变量优先于 `.env`。
+## 运行
 
-运行前需准备好：
-
-- `private/linux.git`：包含故障提交的本地 Linux Git 镜像。
-- `data/manifest.json` 及对应的元数据、崩溃报告和 reproducer；使用 `--oracle` 时还需对应的 Oracle 文件。
-
-已有数据可直接使用。`config.json` 固定为每个 case 一次尝试、1200 秒，不编译、不重放；修改这些设置会被控制器拒绝。
-
-## 实验设置：防作弊隔离环境
-
-隔离由 `isolation.py` 实现，使用 **Bubblewrap（`bwrap`）和 Codex CLI 自带命令沙箱**，不使用 Docker。
-
-- **外层**：Linux 的 Bubblewrap（bwrap）—— 隔离文件系统和进程，只放入当前案例的源码、输入及必要运行程序。
-- **内层**：Codex CLI 命令沙箱 —— 限制工具执行的命令，禁止命令联网，限制写入范围。
-
-```dot
-实验中的 Codex 主要能看到：
-/input/                 当前案例输入，只读
-/workspace/source/      故障源码，可修改
-/workspace/source/.git/ 合成基线的 Git 信息，只读
-/tmp/                   临时目录
+```bash
+./run.sh verify
+./run.sh list
 ```
 
-项目的 data/、其他案例、旧补丁、宿主机上的密钥等没有挂载进去，因此不能直接读取。Codex 自身调用模型 API 则由外部代理转发，不是让它执行的 Shell 命令联网。
+从列表选择一个标记为 `ready` 且未尝试过的 case，将 `CASE_ID` 替换为实际 ID。以下两条运行命令任选一条。
 
-## 使用
+```bash
+./run.sh run CASE_ID            # 默认无 Oracle
+./run.sh run CASE_ID --oracle   # 提供官方补丁涉及的文件路径
+```
 
-1. 检查运行环境并列出 case：
+批量运行时，设置 `START_ID` 后，以下命令从该 ID（含该 ID）开始，按列表顺序执行未尝试的 `ready` case，默认无 Oracle。单个 case 返回非零退出码时，打印提示并继续。
 
-   ```bash
-   ./run.sh verify
-   ./run.sh list
-   ```
+```bash
+START_ID="0084fd109a7a10011e183a357715c91cff2cacb0"
+started=0
+while read -r case_id status; do
+  if (( ! started )); then
+    [[ "$case_id" == "$START_ID" ]] || continue
+    started=1
+  fi
+  [[ "$status" == ready ]] || continue
+  [[ -e "work/runs/$case_id/attempt.started" || -e "work/$case_id/runs/attempt.started" || -e "runs/$case_id/attempt.started" ]] && continue
+  if ! ./run.sh run "$case_id" </dev/null; then
+    printf 'Case %s 返回非零退出码，继续。\n' "$case_id" >&2
+  fi
+done < <(./run.sh list)
 
-2. 选择标记为 `ready` 且尚未尝试的 case，将 `CASE_ID` 替换为实际 ID：
+if (( ! started )); then
+  printf '未找到起始 ID %s。\n' "$START_ID" >&2
+  exit 1
+fi
+```
 
-   ```bash
-   # 单条 case，默认不提供 Oracle
-   ./run.sh run CASE_ID
+每个 case 只允许尝试一次。`./run.sh selftest` 使用临时源码和本地模拟 API 检查 Codex CLI、隔离与进程清理。
 
-   # 提供原官方补丁修改的文件路径提示（原实验方式）
-   ./run.sh run CASE_ID --oracle
+## 查看结果
 
-   # 批量执行，默认不提供 Oracle；如需提供，在 run 命令末尾加 --oracle
-   for case_id in $(./run.sh list | awk '$2 == "ready" {print $1}'); do
-   [ ! -f "runs/$case_id/attempt.started" ] || continue
-   ./run.sh run "$case_id"
-   done
-   ```
-
-3. 查看结果：
-
-   - `outputs/CASE_ID.patch`：候选补丁。
-   - `runs/CASE_ID/metrics.json`：状态、耗时和运行指标。
-   - `runs/CASE_ID/events.jsonl`：会话和工具日志。
-   - `logs/results.jsonl`：各 case 的汇总结果。
-
-每个 case 只能尝试一次，失败或超时也计入。运行结束后会删除该 case 的源码目录，保留补丁和日志。候选补丁未经编译或重放验证。
-
-默认模式不向 `/input` 复制 `oracle.json`，提示词也不提及 Oracle；指定 `--oracle` 才提供文件和读取说明。`data/oracles/` 可以保留，无需重新导出数据。
+- `work/runs/CASE_ID/report.json` 记录基线、逐轮结果和最终状态。
+- `work/runs/CASE_ID/log/` 保存隔离检查、基线和每轮日志。
+- `outputs-multiround/CASE_ID.patch` 保存最后一份候选补丁，验证结果以报告为准。
+- `work/logs/` 保存跨 case 汇总 `multiround-results.jsonl` 和自测结果 `selftest.json`。

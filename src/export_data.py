@@ -7,7 +7,7 @@ from pathlib import Path, PurePosixPath
 import re
 import shutil
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 TOP = ('version', 'id', 'title', 'display-title', 'status', 'subsystems')
 CRASH = ('title', 'syz-reproducer', 'c-reproducer', 'kernel-config',
          'kernel-source-git', 'kernel-source-commit', 'syzkaller-git',

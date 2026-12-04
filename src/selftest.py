@@ -9,7 +9,7 @@ import time
 import tempfile
 
 from .broker import Broker
-from .controller import ROOT, dump, get_model_settings
+from .controller import PROJECT_LOG_DIR, ROOT, dump, get_model_settings
 from .history import export_snapshot, git
 from .isolation import exec_command, outer_command, verify
 
@@ -29,8 +29,8 @@ def stream_response(index, item, model):
 
 def selftest():
     selection = get_model_settings(ROOT/'.env')
-    logs = ROOT/'logs'
-    logs.mkdir(exist_ok=True)
+    logs = PROJECT_LOG_DIR
+    logs.mkdir(parents=True, exist_ok=True)
     (logs/'selftest-requests.jsonl').write_text('')
     report = {'external_api_calls': 0, 'real_model_inference': False, **selection}
     with tempfile.TemporaryDirectory(prefix='codex-harness-test-') as tmp:

@@ -17,7 +17,7 @@ DISABLED_FEATURES = (
 
 
 def codex_path():
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     lock = json.loads((root/'cli-lock.json').read_text())
     resolved = Path(os.environ.get('CODEX_CLI_PATH') or root/lock['binary_path']).expanduser().resolve()
     if not resolved.is_file() or not os.access(resolved, os.X_OK):

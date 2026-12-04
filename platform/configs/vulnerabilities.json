@@ -1,0 +1,621 @@
+{
+  "vulnerabilities": {
+    "4649ea695ca98903ae82280a3b7aa97dbeb7fd07": {
+      "qemu_append": "no-kvmapf"
+    },
+    "9b857c714d3e890900acbe48172866a93ab8589a": {
+      "qemu_append": "no-kvmapf"
+    },
+    "fc06b7648458c074fcb68b09007fdc1877827791": {
+      "qemu_append": "no-kvmapf"
+    },
+    "44fa54548362cb84e26da7c1bbd356c86c54f36d": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "bf967d2c5ba62946c61152534c8b84823d848f05": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0",
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-minimal/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-minimal/id_rsa"
+      },
+      "qemu_args": [ "-smp", "4" ],
+      "execprog_args": [ "-threaded=0", "-collide=0", "-procs=8", "-repeat=0", "-sandbox=none" ]
+    },
+    "64bdf1f25f8db3d754e7b56c4d0f63a17edd8839": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "c4fd25bc9502e9924e2b0850151cbbf707fb2c31": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "0264f823322ea8600fbe3fb7e9e016569ca542d8": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": [ "systemd.unified_cgroup_hierarchy=0", "hung_task_panic=0" ],
+      "execprog_args": [ "-threaded=0" ],
+      "repro_timeout": 180,
+      "target_crash": {
+        "report_types": [ "KASAN" ],
+        "subtypes": [ "use-after-free" ],
+        "functions": [ "__vb2_cleanup_fileio" ]
+      }
+    },
+    "0cd33d8e114be941da0773f8980488e1ca71ed58": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "0ec05481e31f2772a2c6f16aecb38f48467da26e": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "17d5de7f1fcab794cb8c40032f893f52de899324": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "1c77e2dda8a84073f16043ab0978a6ad5b820f34": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "316ecfd071c79a4654861c1cf6a93d4ac0693de0": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "6408a8ba0fa0e3940c5c2dfa40e808cbf4228689": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "6e5e224656a49e9167742ed797391bad751c812a": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "75fe6df4627d7e49fca2e0a73dfc12f5fac4588f": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "89740d8d8416726adeba5953543037142b3b20be": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "a5954455fcfa51c29ca2ab55b203076337e1c770": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "a8afc55e6cd0cac79fd97a5c0d2272751dc558fc": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0",
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-hungtask/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-hungtask/id_rsa"
+      },
+      "execprog_args": [ "-procs=1", "-repeat=1", "-debug" ],
+      "repro_timeout": 180
+    },
+    "b5095bfec44ec84213bac54742a82483aad578ce": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0",
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-minimal/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-minimal/id_rsa"
+      },
+      "execprog_args": [ "-threaded=1", "-procs=4", "-repeat=0", "-debug" ],
+      "qemu_args": [ "-smp", "4" ]
+    },
+    "e0640a911365faa499433155c3d5d5b674b36a83": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "feb49e622c3d0ca5ff931e55e2310f96a4d0231e": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "0084fd109a7a10011e183a357715c91cff2cacb0": {
+      "build_env": {
+        "KCFLAGS": "-fcf-protection=none"
+      },
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "0518799fc2250353125d212fc510c44adbde73c3": {
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-firmware/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-firmware/id_rsa"
+      }
+    },
+    "7a56fd91f3db3a79c974b34e1aac3879898d6f29": {
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "d5cd7bc74de1e50a5139d45189395427cc5c3f63": {
+      "execprog_args": "-disable=cgroups"
+    },
+    "2db2545ff94291fabe4a5dd4ee182db44ef35d4b": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "panic_on_warn=0",
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-minimal/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-minimal/id_rsa"
+      }
+    },
+    "05d0def6cba37ae08ca4138a8e49d01191e87b71": {
+      "execprog_args": "-disable=cgroups"
+    },
+    "6fe3c93209dfd48301d1cad0ab1efd53c87462e1": {
+      "target_crash": {
+        "report_types": [ "KASAN", "GPF" ],
+        "functions": [ "idempotent", "init_module_from_file" ],
+        "match": "any"
+      }
+    },
+    "a1a049fcf154a2c466232111c09a030ac656a833": {
+      "execprog_args": "-disable=cgroups"
+    },
+    "f7649aa07ffca82dc93dc5cebc00c665849f5138": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "make_args": [ "HOSTCFLAGS=-Wno-error", "WERROR=0" ],
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0",
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-legacy-env/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-legacy-env/id_rsa"
+      }
+    },
+    "093e7092e01bed192b564b04528826cc6f1dbf91": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "12be9aa373be9d8727cdd172f190de39528a413a": {
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "17535f4bf5b322437f7c639b59161ce343fc55a9": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "1bc76a5779300075e3466a0e2abcd753df212779": {
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "1bef50bdd9622a1969608d1090b2b4a588d0c6ac": {
+      "qemu_append": [ "systemd.unified_cgroup_hierarchy=0", "panic_on_warn=0" ]
+    },
+    "52eac4b79cfb13db9907627c1afc185252168cdc": {
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "59997d828822e7dc674e4715a5bd454d9dc1742f": {
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "5d48b50ed679f22d7d4a4b578da8559d34b104ac": {
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0",
+      "qemu_args": [ "-smp", "4" ],
+      "execprog_args": [ "-threaded=0", "-enable=net_dev,close_fds" ]
+    },
+    "6922c8c31f1fdd120d1cef3f58b319b6dd1d8c00": {
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "6d600a0ff2cc263bc4edbddf0f597e456e303978": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-minimal/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-minimal/id_rsa"
+      }
+    },
+    "6e96f5bd56bfecdaa0bfeaf2695a25cc80bfbd9a": {
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0",
+      "qemu_args": [ "-smp", "4" ],
+      "execprog_args": "-disable=close_fds"
+    },
+    "71f39cec3c870f687b26c5595d7a8608849f37ba": {
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "7d0e7e183df07b0c306cca5dfd022a64c302dd4f": {
+      "qemu_append": [ "systemd.unified_cgroup_hierarchy=0", "audit=1" ],
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-rsyslog/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-rsyslog/id_rsa",
+        "ssh_user": "root"
+      }
+    },
+    "9e18fe37d8af37d2b7da77206058aa78c2a1a9df": {
+      "qemu_append": "nomodeset"
+    },
+    "9d6af32008ffd651175d152c5bea92cf767ae38c": {
+      "execprog_args": "-disable=all"
+    },
+    "b5d799a2cc619607ed6e322f97f78eaf534451e1": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "b72d20070b541e44e5b91326de68930e51654c81": {
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "b7575418eb496c7def8d76caff2c1c8755682e90": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "e84ebd53b11608595ca4fd595d48ae9ddce9cf11": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "e9f526f59d5b25decd3b91d4270b5da2aa23c8f6": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "ec324fb855382395411b32d87a6eafd5da721ecc": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "f9cfa5c5564ffc453258d835293bf6e9881c5b1c": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "26cb120b31cd24d984fc16da67f50fb375c432a7": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "35ca150acc791b7283bb643a0edbbc185aa4a69e": {
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "85eccd45a5b1d5a43a6808e6139a4c814052ccb2": {
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "fea1767458f80cd02b783a4a317e76c229ffddab": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "8dba39eccdf108d625bf6acb2bea1aa0c7e1fd61": {
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "990d1ea15a57bc6fa79779c7c6d36be2a423bc06": {
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "19526c104e66c633a05949201c4c09a3ec8c5644": {
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-scsi/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-scsi/id_rsa",
+        "interface": "scsi",
+        "root_device": "/dev/sda1"
+      },
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0"
+    },
+    "17ba20e86ace8566cff1a3ace9042a779bd8bb7c": {
+      "execprog_args": "-disable=cgroups",
+      "qemu_args": [ "-device", "virtio-rng-pci" ],
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-hungtask/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-hungtask/id_rsa",
+        "ssh_user": "root"
+      }
+    },
+    "1860a98f3556d97065ad773d095aa1d7eb5fbafa": {
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-syzbot-stretch/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-syzbot-stretch/id_rsa",
+        "ssh_user": "root"
+      },
+      "execprog_args": [ "-repeat=100", "-procs=16", "-disable=net_reset" ],
+      "repro_timeout": 180
+    },
+    "19a04b43c75ed1092021010419b5e560a8172c4f": {
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0",
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-syzbot-stretch/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-syzbot-stretch/id_rsa",
+        "ssh_user": "root"
+      }
+    },
+    "1bb51491ca5df96a5f724899d1dbb87afda61419": {
+      "execprog_args": [ "-procs=6", "-debug" ]
+    },
+    "32577e96d88447ded2d3b76d71254fb855245837": {
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0",
+      "execprog_args": "-disable=cgroups",
+      "target_crash": {
+        "report_types": [ "KASAN" ],
+        "subtypes": [ "use-after-free", "slab-out-of-bounds" ],
+        "functions": [ "bit_putcs" ],
+        "match": "any"
+      }
+    },
+    "32c85d199d85c11202246570956a2cbe272f235a": {
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-syzbot-stretch/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-syzbot-stretch/id_rsa",
+        "ssh_user": "root"
+      },
+      "qemu_append": [ "systemd.unified_cgroup_hierarchy=0", "panic_on_warn=1" ],
+      "qemu_args": [ "-device", "pci-testdev,addr=0x10" ],
+      "execprog_args": [ "-threaded=0", "-enable=devlink_pci" ],
+      "target_crash": {
+        "report_types": [ "WARNING" ],
+        "functions": [ "restore_regulatory_settings" ]
+      }
+    },
+    "36d6a96ec654d05f67fae60852aece19119c4772": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "make_args": [ "HOSTCFLAGS=-Wno-error", "WERROR=0" ]
+    },
+    "39ab3e5efebf884fd72eef1df306285bffcdaa56": {
+      "qemu_args": [ "-m", "4096", "-smp", "4" ]
+    },
+    "3dc1e16188e3fa22917a642188e4f08cbfc894a4": {
+      "qemu_args": [ "-serial", "mon:stdio", "-serial", "null", "-serial", "null", "-serial", "null" ],
+      "execprog_args": "-debug",
+      "target_crash": {
+        "report_types": [ "KASAN", "OOPS", "BUG" ],
+        "functions": [ "__wake_up_common", "add_wait_queue", "__add_wait_queue", "tty_release" ],
+        "match": "any"
+      }
+    },
+    "43332d148577054abb1088752ddad8730beee2f9": {
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-syzbot-stretch/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-syzbot-stretch/id_rsa",
+        "ssh_user": "root"
+      },
+      "qemu_args": [ "-smp", "4" ],
+      "execprog_args": "-disable=all",
+      "repro_timeout": 180,
+      "target_crash": {
+        "report_types": [ "KASAN" ],
+        "subtypes": [ "use-after-free" ],
+        "functions": [ "io_wq_worker_wake" ]
+      }
+    },
+    "47ff89a13ed39d393e043ec2715452a5b23ce8b2": {
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-hungtask/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-hungtask/id_rsa",
+        "ssh_user": "root"
+      },
+      "execprog_args": [ "-disable=close_fds", "-procs=8", "-repeat=0" ],
+      "qemu_args": [ "-smp", "1" ],
+      "qemu_append": [ "sysctl.vm.dirty_writeback_centisecs=50", "sysctl.vm.dirty_expire_centisecs=50", "sysctl.vm.dirty_background_ratio=1" ]
+    },
+    "49b6f675bead6969f913a3f7dcef4d28fdd13296": {
+      "target_crash": {
+        "report_types": [ "BUG", "KASAN", "GPF" ],
+        "functions": [ "validate_mm", "mt_validate", "mt_validate_nulls" ],
+        "match": "any"
+      }
+    },
+    "4d35dd2768109c21f717806fb4274293758d65cf": {
+      "execprog_args": "-disable=close_fds",
+      "target_crash": {
+        "report_types": [ "KASAN", "BUG", "GPF" ],
+        "functions": [ "mt_validate_nulls", "validate_mm", "mt_validate" ],
+        "match": "any"
+      }
+    },
+    "4892aaa2ef26ab83c6b974f1db422f526f9aaec0": {
+      "qemu_append": [ "systemd.unified_cgroup_hierarchy=0", "nomodeset" ],
+      "execprog_args": "-disable=cgroups",
+      "target_crash": {
+        "report_types": [ "KASAN", "OOPS" ],
+        "functions": [ "bitfill_aligned", "bit_clear_margins" ],
+        "match": "any"
+      }
+    },
+    "36a409539269df8733aaba8c3b36cf2fc7091cf7": {
+      "target_crash": {
+        "report_types": [ "MEMORY_LEAK" ],
+        "functions": [ "tcindex_set_parms", "tcindex_change" ],
+        "match": "any"
+      }
+    },
+    "4b5b6bdc090752dbcdd7e220a4703fed752cdfe7": {
+      "execprog_args": [ "-procs=6", "-disable=all" ],
+      "repro_timeout": 180
+    },
+    "4e787d7ede986c6bdabd8a46e10dcee11b5768c7": {
+      "execprog_args": "-disable=cgroups",
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-vim2m/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-vim2m/id_rsa",
+        "ssh_user": "root"
+      }
+    },
+    "5091eca677b6821339a9491de5b4151c5be85ae7": {
+      "execprog_args": [ "-disable=cgroups", "-repeat=0", "-procs=1" ],
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-usbautopm/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-usbautopm/id_rsa",
+        "ssh_user": "root"
+      }
+    },
+    "544afab64e441605326c54f7c2d4aa9bab2419ff": {
+      "kernel-build-image": "syzrun-kernel-build:v1",
+      "make_args": [ "HOSTCFLAGS=-Wno-error", "WERROR=0" ],
+      "execprog_args": [ "-repeat=100", "-procs=8" ]
+    },
+    "59174b68c3c9d5d3ecc323e0b0a0c5466b0e7d18": {
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-hungtask/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-hungtask/id_rsa",
+        "ssh_user": "root"
+      }
+    },
+    "5e2e50e2c145ca06459e9e0900c20eefd1a0877e": {
+      "execprog_args": "-repeat=0"
+    },
+    "641c688b5c5a0c80d5d5832c5cd9f361c1cbb0a9": {
+      "execprog_args": [ "-procs=4", "-disable=close_fds" ]
+    },
+    "66fe8eb71f455a245547576eb8d36fec957d2424": {
+      "qemu_args": [ "-smp", "4" ],
+      "target_crash": {
+        "report_types": [ "MEMORY_LEAK" ],
+        "functions": [
+          "usb_alloc_dev",
+          "hub_port_connect",
+          "hub_port_connect_change",
+          "port_event",
+          "hub_event",
+          "usb_set_configuration"
+        ],
+        "match": "any"
+      }
+    },
+    "724cf869d3bb512081588651530d8071a4b61ceb": {
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-syzbot-stretch/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-syzbot-stretch/id_rsa",
+        "ssh_user": "root"
+      },
+      "qemu_args": [ "-smp", "4" ],
+      "execprog_args": "-enable=sysctl",
+      "target_crash": {
+        "report_types": [ "GPF" ],
+        "functions": [ "start_transaction" ]
+      }
+    },
+    "738a1a0b5b9b8ece2bbf714f2e244358be2523c3": {
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-hungtask/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-hungtask/id_rsa",
+        "ssh_user": "root"
+      }
+    },
+    "7b2aea1ce02f87c175f94492d21d04a34bc99b5e": {
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-hungtask/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-hungtask/id_rsa",
+        "ssh_user": "root"
+      },
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0",
+      "execprog_args": "-disable=close_fds"
+    },
+    "7ba391f8e821454d748011f0dbd3ed0f862dfb78": {
+      "make_args": "WERROR=0",
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-minimal/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-minimal/id_rsa",
+        "ssh_user": "root"
+      },
+      "qemu_append": [ "systemd.unified_cgroup_hierarchy=0", "panic_on_warn=1" ],
+      "qemu_args": [ "-smp", "2" ],
+      "execprog_args": [ "-disable=all" ],
+      "target_crash": {
+        "report_types": [ "WARNING" ],
+        "functions": [ "__might_sleep", "io_sync_cancel" ]
+      }
+    },
+    "80cd1e9033a1460be92ea438e6c5b8e0ef52101a": {
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-syzbot-stretch/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-syzbot-stretch/id_rsa",
+        "ssh_user": "root"
+      },
+      "qemu_append": [ "systemd.unified_cgroup_hierarchy=0", "panic_on_warn=0" ],
+      "qemu_args": [ "-cpu", "qemu64,+aes,+pclmulqdq", "-smp", "8" ],
+      "execprog_args": [ "-enable=tun,net_dev,net_reset,cgroups,binfmt_misc,close_fds" ],
+      "target_crash": {
+        "report_types": [ "WARNING" ],
+        "functions": [ "tipc_l2_send_msg" ]
+      }
+    },
+    "8137f770127ad3ae80cc615fbb3b3bdf71c5e17e": {
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-hungtask/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-hungtask/id_rsa",
+        "ssh_user": "root"
+      }
+    },
+    "8b72c13e9214edd7b500ce751886d847742a18ef": {
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-evdev3/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-evdev3/id_rsa",
+        "ssh_user": "root"
+      }
+    },
+    "8d31c0d56f794feb72c2d359795c74908dab34c0": {
+      "qemu_append": "systemd.unified_cgroup_hierarchy=0",
+      "execprog_args": [ "-disable=cgroups", "-procs=8" ],
+      "qemu_args": [ "-machine", "q35", "-m", "6144" ]
+    },
+    "949ecf93b67ab1df8f890571d24ef9db50872c96": {
+      "qemu_args": [ "-smp", "1" ],
+      "execprog_args": "-disable=cgroups"
+    },
+    "9e03d0567a2ff908a4bcf8bc378c03be4afdd75d": {
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-hungtask/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-hungtask/id_rsa",
+        "ssh_user": "root"
+      }
+    },
+    "a59816f87c8e514d1b5ed891ae85341fbef1e553": {
+      "qemu_args": [ "-m", "1024" ]
+    },
+    "b5ecc684bb9e49db213e88f69d4ce80f7e20238d": {
+      "execprog_args": "-disable=close_fds",
+      "target_crash": {
+        "alternatives": [
+          {
+            "report_types": [ "WARNING" ],
+            "subtypes": [ "possible circular locking dependency detected; locks=['nci_mutex', '&ndev->req_lock']; states=[]" ],
+            "functions": [ "virtual_nci_close" ]
+          },
+          {
+            "report_types": [ "WARNING" ],
+            "subtypes": [ "possible circular locking dependency detected; locks=['&ndev->req_lock', '&genl_data->genl_data_mutex']; states=[]" ],
+            "functions": [ "nci_start_poll" ]
+          }
+        ]
+      }
+    },
+    "bf3e592d3ed61b8f86b8ffba072adcde5485a5f6": {
+      "target_crash": {
+        "report_types": [ "WARNING" ],
+        "functions": [ "kmem_cache_alloc" ]
+      }
+    },
+    "cdaf5ed409125df023889aefe50b4cc4a41c0973": {
+      "execprog_args": [ "-procs=16", "-repeat=0" ]
+    },
+    "d21cb12ee03822236d82ba4e83a1f8968e7832fb": {
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-base/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-base/id_rsa",
+        "ssh_user": "root"
+      },
+      "execprog_args": [ "-disable=close_fds", "-threaded=0", "-repeat=0" ],
+      "target_crash": {
+        "report_types": [ "KASAN" ],
+        "subtypes": [ "null-ptr-deref" ],
+        "functions": [ "filemap_fault" ]
+      }
+    },
+    "d6fce0d2ff8fac6127ae3c5c9a8afa55fa30cf3a": {
+      "qemu_args": [ "-smp", "4" ],
+      "execprog_args": "-disable=cgroups"
+    },
+    "d905b9cf668a6fd23e8268008fff061b302d6fb5": {
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-syzbot-stretch/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-syzbot-stretch/id_rsa",
+        "ssh_user": "root"
+      },
+      "execprog_args": [ "-output", "-procs=6", "-repeat=0" ]
+    },
+    "e675fbaf856bd1465eed8b8f51ae182b58b8d656": {
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-syzbot-stretch/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-syzbot-stretch/id_rsa",
+        "ssh_user": "root"
+      },
+      "execprog_args": [ "-disable=close_fds", "-procs=16", "-repeat=0" ]
+    },
+    "ee9018bd8989530a2dbdd62436efd8b1c3ecd3e5": {
+      "rootfs": {
+        "image": "cache/rootfs/rootfs-hungtask/rootfs.img",
+        "ssh_key": "cache/rootfs/rootfs-hungtask/id_rsa",
+        "ssh_user": "root"
+      }
+    },
+    "f080ff8eb73ae6a29960594307de8e732db389d3": {
+      "execprog_args": "-disable=all"
+    },
+    "f41839fbe9126fba553e1c791cd8c62584a2376f": {
+      "qemu_args": [ "-smp", "1" ],
+      "execprog_args": "-disable=all"
+    }
+  }
+}
